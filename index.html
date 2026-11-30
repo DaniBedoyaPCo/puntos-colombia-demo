@@ -1329,6 +1329,7 @@
     const shopCatalog=$('.shop-catalog'),shopCenter=$('.shop-center'),shopFeature=$('.shop-feature'),shopPhoto=$('.shop-feature-image'),shopPages=$('.shop-pages');
     const shopNumber=new Intl.NumberFormat('es-CO');
     let shopBalance=0,shopSelected=null,shopPhotoIndex=0,shopInputTimer,shopPhotoVersion=0,shopPhotoAnimation,shopLastPhotoAt=0,shopPhotosPaused=false;
+    let shopInteraction='mouse',shopExitTimer;
     const shopButtons=shopProducts.map(product=>{
       const button=document.createElement('button');button.type='button';button.className='shop-product';button.hidden=true;
       button.dataset.product=product.id;button.dataset.figmaNode=product.figmaNode;button.style.setProperty('--column',product.column);button.style.setProperty('--row',product.row);
@@ -1340,12 +1341,12 @@
         if(event.pointerType!=='mouse'||event.buttons!==0)return;
         if(shopInputTimer)updateShop();
         if(button.hidden||product.points>shopBalance)return;
-        selectShopProduct(product,false,true);
+        selectShopProduct(product,'mouse');
       });
       button.addEventListener('click',event=>{
         if(shopInputTimer)updateShop();
         if(product.points>shopBalance)return;
-        selectShopProduct(product,event.detail===0);
+        selectShopProduct(product,event.detail===0?'keyboard':event.pointerType==='touch'?'touch':'mouse');
       });
       button.addEventListener('keydown',event=>{
         const available=shopButtons.filter(item=>!item.hidden),index=available.indexOf(button);let next;
@@ -1405,10 +1406,12 @@
       const preload=new Image();preload.src=photo.src;
       preload.decode().then(apply,apply);
     }
-    function selectShopProduct(product,keyboard=false,hover=false){
+    function selectShopProduct(product,interaction='mouse'){
+      clearTimeout(shopExitTimer);shopExitTimer=null;shopInteraction=interaction;
+      const keyboard=interaction==='keyboard';
       if(shopSelected===product){if(keyboard)shopFeature.focus({preventScroll:true});return;}
       const changed=shopSelected!==product;shopPhotosPaused=false;updateShopPhotoToggle();shopSelected=product;setShopMode('detail');shopFeature.dataset.generic=String(!product.seller);
-      if(!hover&&innerWidth>760){const rect=shopCenter.getBoundingClientRect(),top=siteHeader.getBoundingClientRect().bottom+16;if(rect.top<top||rect.bottom>innerHeight-16)window.scrollBy({top:rect.top-top,behavior:'instant'});}
+      if(interaction!=='mouse'&&innerWidth>760){const rect=shopCenter.getBoundingClientRect(),top=siteHeader.getBoundingClientRect().bottom+16;if(rect.top<top||rect.bottom>innerHeight-16)window.scrollBy({top:rect.top-top,behavior:'instant'});}
       shopButtons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(shopProducts[i]===product));button.tabIndex=shopProducts[i]===product?0:-1;});
       $('.shop-product-name').textContent=product.name;
       $('.shop-product-seller').textContent=product.seller?'Vendido por: '+product.seller:product.category;
@@ -1428,13 +1431,35 @@
       shopStatus.textContent=product.name+'. Desde '+shopNumber.format(product.points)+' Puntos'+(product.cash?' más $'+shopNumber.format(product.cash):'. Valor de ejemplo')+'.';
       if(keyboard)shopFeature.focus({preventScroll:true});
     }
-    function closeShopDetail(edit=false){
+    function closeShopDetail(edit=false,restoreFocus=true){
+      clearTimeout(shopExitTimer);shopExitTimer=null;
       if(!shopSelected){if(edit){shopPoints.focus({preventScroll:true});shopPoints.select();}return;}
       const button=shopButtons[shopProducts.indexOf(shopSelected)];shopSelected=null;shopPhotoVersion++;shopPhotoAnimation?.cancel();setShopMode('ready');
       shopButtons.forEach(item=>item.setAttribute('aria-pressed','false'));
       shopStatus.textContent='Pasa el cursor sobre otro producto, selecciónalo con el teclado o cambia la cantidad de Puntos.';
-      if(edit){shopPoints.focus({preventScroll:true});shopPoints.select();}else button.focus({preventScroll:true});
+      if(edit){shopPoints.focus({preventScroll:true});shopPoints.select();}else if(restoreFocus)button.focus({preventScroll:true});
     }
+    // Al terminar de explorar, recupera la instrucción sin cambiar los Puntos ni mover el foco.
+    const shopInteractionSelector='.shop-product,.shop-results,.shop-gallery-tools,.shop-edit';
+    const shopInteractionRegions=[...shopButtons,shopResults,$('.shop-gallery-tools'),$('.shop-edit')];
+    function cancelShopReset(){clearTimeout(shopExitTimer);shopExitTimer=null;}
+    function scheduleShopReset(){
+      if(shopExitTimer||!shopSelected||shopInteraction==='touch')return;
+      shopExitTimer=setTimeout(()=>{
+        shopExitTimer=null;
+        if(shopInteractionRegions.some(element=>!element.hidden&&element.matches(':hover')))return;
+        if(shopInteraction==='keyboard'&&document.activeElement.closest(shopInteractionSelector))return;
+        closeShopDetail(false,false);
+      },140);
+    }
+    shopInteractionRegions.forEach(element=>{
+      element.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')cancelShopReset();});
+      element.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse')scheduleShopReset();});
+      element.addEventListener('focusout',scheduleShopReset);
+    });
+    document.addEventListener('pointerdown',event=>{
+      if(shopSelected&&!event.target.closest(shopInteractionSelector))closeShopDetail(false,false);
+    });
     shopPoints.addEventListener('input',()=>{
       const raw=shopPoints.value.replace(/[^0-9]/g,'').slice(0,9);shopPoints.value=raw;shopPoints.style.width=Math.max(4,raw.length)+'ch';
       clearTimeout(shopInputTimer);shopInputTimer=setTimeout(updateShop,220);
@@ -1448,6 +1473,7 @@
     $('.shop-previous').addEventListener('click',()=>{pauseShopPhotos();showShopPhoto(shopPhotoIndex-1);});
     $('.shop-next').addEventListener('click',()=>{pauseShopPhotos();showShopPhoto(shopPhotoIndex+1);});
     $('.shop-converter').addEventListener('keydown',event=>{
+      if(shopSelected)shopInteraction='keyboard';
       if(event.target===shopPoints)return;
       if(event.key==='Escape'){event.preventDefault();closeShopDetail();}
       if((shopResults.contains(event.target)||$('.shop-detail-toolbar').contains(event.target))&&(event.key==='ArrowLeft'||event.key==='ArrowRight')&&shopSelected?.photos.length>1){event.preventDefault();pauseShopPhotos();showShopPhoto(shopPhotoIndex+(event.key==='ArrowRight'?1:-1));}
