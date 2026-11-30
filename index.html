@@ -648,6 +648,46 @@
       .reward-card.is-mobile-current .reward-front{visibility:hidden}
       .reward-back .pill{padding:8px 14px;font-size:14px;line-height:20px;gap:8px}
     }
+    /* Superficie y auto-layout de Figma; sin perspectiva ni intercambio de caras. */
+    .reward-artwork{position:absolute;inset:0;border-radius:24.615px;overflow:hidden;background:#7d45f4;box-shadow:inset 0 0 0 0 #9268ff;transition:box-shadow 300ms ease-out}
+    .reward-photo,.reward-detail-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 300ms ease-out}
+    .reward-photo{opacity:1}.reward-detail-photo{opacity:0}
+    .reward-shade{position:absolute;inset:0;background:linear-gradient(180.147deg,#000 0%,#6660 31.697%);transition:opacity 300ms ease-out;opacity:1}
+    .reward-artwork:after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inherit}
+    .reward-front,.reward-back{backface-visibility:visible;-webkit-backface-visibility:visible;transform:none}
+    .reward-front{transition:transform 300ms ease-out}
+    .reward-title{background:none;transition:opacity 300ms ease-out,font-size 300ms ease-out,line-height 300ms ease-out}
+    .reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing]) .reward-title{font-size:24px;line-height:32px}
+    .reward-back{background:transparent;box-shadow:none}
+    .reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing]) .reward-artwork{box-shadow:inset 0 0 0 4.615px #9268ff}
+    .reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing]) .reward-photo{opacity:.1}
+    .reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing]) .reward-artwork.has-detail-photo .reward-photo{opacity:0}
+    .reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing]) .reward-detail-photo{opacity:.1}
+    .reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing]) .reward-shade{opacity:0}
+    .reward-card[data-instant=true] :is(.reward-inner,.reward-front,.reward-content,.reward-title,.reward-artwork,.reward-photo,.reward-detail-photo){transition:none}
+    @media(min-width:761px){
+      .rewards{overflow-anchor:none}
+      .reward-carousel{min-height:0}
+      .reward-window{width:100%;max-width:none;height:auto;padding:0 max(20px,calc((100% - 1373px)/2));overflow-x:auto;overflow-y:hidden}
+      .reward-track{width:max-content;min-width:0;height:360px;gap:97px;align-items:center;justify-content:center;margin-inline:auto;transition:height 300ms ease-out}
+      .reward-track:has(.reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing])){height:468px}
+      .reward-card{width:231.414px;height:360px;perspective:none;transition:width 300ms ease-out,height 300ms ease-out}
+      .reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing]){width:300px;height:468px}
+      .reward-inner{left:0;top:0;translate:0 0;width:100%;height:100%;transform:rotateY(180deg);transform-origin:50% 50%;transform-style:preserve-3d;transition:transform 300ms ease-out}
+      .reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing]) .reward-inner{width:100%;height:100%;transform:rotateY(0)}
+      .reward-front{transform:scaleX(-1)}
+      .reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing]) .reward-front{transform:scaleX(1)}
+      .reward-back .pill{height:60px;padding:15px 27px}
+      .reward-card[data-instant=true],.reward-track[data-instant=true]{transition:none}
+    }
+    html[data-reduced-motion=true] .reward-front{transform:none}
+    html[data-reduced-motion=true] .reward-photo{transform:scaleX(-1)}
+    html[data-reduced-motion=true] .reward-card[data-state=active] .reward-photo{transform:none}
+    @media(max-width:760px){
+      .reward-front{visibility:visible}
+      .reward-photo,html[data-reduced-motion=true] .reward-photo{transform:none}
+      .reward-card:not(.is-mobile-current) .reward-inner{scale:.77;translate:0 54px}
+    }
   </style>
 </head>
 <body id="inicio">
@@ -1377,12 +1417,12 @@
     const rewardTrack=$('#reward-track');
     rewardData.forEach((r,i)=>{
       const card=document.createElement('article');card.className='reward-card';card.tabIndex=0;card.dataset.state='idle';card.setAttribute('role','group');card.setAttribute('aria-label',r.title+'. Pulsa Enter para alternar el detalle y Escape para cerrarlo.');
-      card.innerHTML=`<div class="reward-inner"><div class="reward-front"><img src="${r.image}" alt="${r.alt}"><h3 class="reward-title">${r.title}</h3></div><div class="reward-back" id="reward-detail-${i}" aria-hidden="true" inert><img class="reward-back-photo" src="${r.activeImage||r.image}" alt=""><div class="reward-content"><div><h3>${r.title}</h3><p>${r.description}</p></div><a class="pill" href="${r.href}">${r.cta}<img src="assets/reward-arrow.3827b40c5f57.svg" alt=""></a></div></div></div>`;
+      card.innerHTML=`<div class="reward-inner"><div class="reward-artwork${r.activeImage?' has-detail-photo':''}" aria-hidden="true"><img class="reward-photo" src="${r.image}" alt="">${r.activeImage?`<img class="reward-detail-photo" src="${r.activeImage}" alt="">`:''}<span class="reward-shade"></span></div><div class="reward-front"><h3 class="reward-title">${r.title}</h3></div><div class="reward-back" id="reward-detail-${i}" aria-hidden="true" inert><div class="reward-content"><div><h3>${r.title}</h3><p>${r.description}</p></div><a class="pill" href="${r.href}">${r.cta}<img src="assets/reward-arrow.3827b40c5f57.svg" alt=""></a></div></div></div>`;
       card.setAttribute('aria-controls','reward-detail-'+i);rewardTrack.append(card);
     });
     // La secuencia de Figma se interrumpe y revierte desde el estado actual.
-    const rewardTimers=new WeakMap();let activeRewardCard=null;
-    function cancelRewardSequence(card){clearTimeout(rewardTimers.get(card));rewardTimers.delete(card);}
+    const rewardRuns=new WeakMap();let activeRewardCard=null;
+    function cancelRewardSequence(card){const run=(rewardRuns.get(card)||0)+1;rewardRuns.set(card,run);return run;}
     function setRewardState(card,state){
       card.dataset.state=state;
       const visible=state==='revealing'||state==='active',back=$('.reward-back',card);
@@ -1390,33 +1430,48 @@
       $('.reward-front',card).setAttribute('aria-hidden',String(visible));
       card.classList.toggle('open',visible);
     }
-    function scheduleRewardState(card,state,delay,after){
-      rewardTimers.set(card,setTimeout(()=>{rewardTimers.delete(card);setRewardState(card,state);after?.();},delay));
+    function rewardPhase(card,state){
+      // Espera las transiciones que realmente se dibujan; una inversión conserva su progreso.
+      void card.offsetWidth;
+      setRewardState(card,state);
+      void card.offsetWidth;
+      const selector=state==='hiding'?'.reward-title':state==='revealing'||state==='concealing'?'.reward-content':'.reward-inner,.reward-front,.reward-title,.reward-artwork,.reward-photo,.reward-detail-photo';
+      const nodes=[...$$(selector,card),...(['turning','returning'].includes(state)?[card,rewardTrack]:[])];
+      const transitions=nodes.flatMap(node=>node.getAnimations()).filter(animation=>'transitionProperty' in animation);
+      return Promise.all(transitions.map(animation=>animation.finished.catch(()=>{})));
     }
-    function revealReward(card,immediate=false){
+    async function revealReward(card,immediate=false){
       if(compactHome.matches)return;
       if(activeRewardCard&&activeRewardCard!==card){
         if(activeRewardCard.contains(document.activeElement)&&!immediate)return;
-        concealReward(activeRewardCard);
+        concealReward(activeRewardCard,immediate);
       }
       activeRewardCard=card;card.dataset.dismissed='false';
       if(['hiding','turning','revealing','active'].includes(card.dataset.state)&&!immediate)return;
-      cancelRewardSequence(card);
-      card.dataset.instant=String(immediate||motionPreference.matches);
+      const previous=card.dataset.state,run=cancelRewardSequence(card);
+      card.dataset.instant=String(immediate||motionPreference.matches);rewardTrack.dataset.instant=card.dataset.instant;
       if(immediate||motionPreference.matches){setRewardState(card,'active');return;}
-      const turning=()=>{setRewardState(card,'turning');scheduleRewardState(card,'revealing',300,()=>scheduleRewardState(card,'active',500));};
-      if(card.dataset.state==='idle'){setRewardState(card,'hiding');rewardTimers.set(card,setTimeout(turning,300));}
-      else turning();
+      if(previous==='idle'){
+        await rewardPhase(card,'hiding');if(rewardRuns.get(card)!==run)return;
+      }
+      if(previous!=='concealing'){
+        await rewardPhase(card,'turning');if(rewardRuns.get(card)!==run)return;
+      }
+      await rewardPhase(card,'revealing');if(rewardRuns.get(card)!==run)return;
+      setRewardState(card,'active');
     }
-    function concealReward(card,immediate=false){
+    async function concealReward(card,immediate=false){
       if(compactHome.matches)return;
-      cancelRewardSequence(card);if(activeRewardCard===card)activeRewardCard=null;
-      card.dataset.instant=String(immediate||motionPreference.matches);
+      if(!immediate&&['idle','returning','concealing'].includes(card.dataset.state))return;
+      const previous=card.dataset.state,run=cancelRewardSequence(card);
+      if(activeRewardCard===card)activeRewardCard=null;
+      card.dataset.instant=String(immediate||motionPreference.matches);rewardTrack.dataset.instant=card.dataset.instant;
       if(immediate||motionPreference.matches){setRewardState(card,'idle');return;}
-      if(['idle','returning'].includes(card.dataset.state)){setRewardState(card,'idle');return;}
-      const returning=()=>{setRewardState(card,'returning');scheduleRewardState(card,'idle',300);};
-      if(['revealing','active'].includes(card.dataset.state)){setRewardState(card,'concealing');rewardTimers.set(card,setTimeout(returning,300));}
-      else returning();
+      if(['revealing','active'].includes(previous)){
+        await rewardPhase(card,'concealing');if(rewardRuns.get(card)!==run)return;
+      }
+      await rewardPhase(card,'returning');if(rewardRuns.get(card)!==run)return;
+      setRewardState(card,'idle');
     }
     $$('.reward-card').forEach(card=>{
       card.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')revealReward(card);});
@@ -1659,6 +1714,7 @@
     window.addEventListener('resize',invalidateAppGeometry);
     window.addEventListener('pageshow',invalidateAppGeometry);
     new ResizeObserver(invalidateAppGeometry).observe(appSection);
+    new ResizeObserver(invalidateAppGeometry).observe(rewardTrack);
     document.fonts.ready.then(invalidateAppGeometry);
     educationMotion.addEventListener('change',requestAppRevealUpdate);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)finishAppMorph();else requestAppRevealUpdate();});
