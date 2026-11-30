@@ -404,7 +404,10 @@
     #shop-points::placeholder{color:#98a2b3;opacity:1}
     #shop-points:focus{border-color:#7d45f4;outline:2px solid #6821d9;outline-offset:2px}
     .shop-copy>p{font-size:16px;line-height:24px;color:#101828}
-    .shop-instruction{display:flex;flex-direction:column;align-items:center;gap:16px}.shop-instruction img{width:40px;height:40px}
+    .shop-instruction{display:flex;flex-direction:column;align-items:center;gap:8px}.shop-instruction img{width:40px;height:40px}
+    .shop-instruction p{font-size:16px;line-height:24px;color:#101828}
+    .shop-board[data-mode=ready] .shop-copy{gap:40px}
+    .shop-board[data-mode=ready] #shop-description{display:none}
     .shop-board[data-active=true]{border:0}
     .shop-board[data-active=true] .shop-ring{display:none}
     .shop-board[data-active=true] .shop-catalog{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:16px}
@@ -819,7 +822,7 @@
           <form class="shop-copy" novalidate>
             <h2 id="shop-title"><label for="shop-points">Si tienes</label><input id="shop-points" name="points" type="text" inputmode="numeric" autocomplete="off" maxlength="11" placeholder="0000" aria-label="Cantidad de Puntos" aria-describedby="shop-description shop-catalog-note"><span>Puntos...</span></h2>
             <p id="shop-description">¡Ingresa los Puntos que tienes y descubre productos para ti!</p>
-            <div class="shop-instruction" hidden><img src="assets/shop-c019a.621c15d0fea8.svg" alt=""><p>Selecciona un producto para verlo<br>más grande y conocer sus detalles.</p></div>
+            <div class="shop-instruction" hidden><img src="assets/shop-c019a.621c15d0fea8.svg" alt=""><p>Arrastra el cursor sobre cualquier producto<br>para ver información relevante</p></div>
             <button hidden type="submit">Explorar productos con mis Puntos</button>
           </form>
           <div class="shop-results" hidden>
@@ -1332,6 +1335,13 @@
       button.setAttribute('aria-label',product.name+', desde '+shopNumber.format(product.points)+' Puntos'+(product.cash?' + $'+shopNumber.format(product.cash):', valor de ejemplo'));
       button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','shop-product-detail');button.tabIndex=-1;
       const img=document.createElement('img');img.src=product.image;img.alt='';img.style.cssText=product.crop;img.draggable=false;button.append(img);
+      // El movimiento real evita seleccionar tarjetas que pasan bajo un cursor quieto al hacer scroll con teclado.
+      button.addEventListener('pointermove',event=>{
+        if(event.pointerType!=='mouse'||event.buttons!==0)return;
+        if(shopInputTimer)updateShop();
+        if(button.hidden||product.points>shopBalance)return;
+        selectShopProduct(product,false,true);
+      });
       button.addEventListener('click',event=>{
         if(shopInputTimer)updateShop();
         if(product.points>shopBalance)return;
@@ -1378,7 +1388,7 @@
       const mode=!raw||!shopBalance?'idle':eligible.length?'ready':'empty';setShopMode(mode);
       $('.shop-instruction').hidden=mode!=='ready';
       $('#shop-description').textContent=mode==='ready'?eligible.length+' productos disponibles con '+shopNumber.format(shopBalance)+' Puntos.':mode==='empty'?'Prueba con 500 Puntos o más para explorar este catálogo de demostración.':'¡Ingresa los Puntos que tienes y descubre productos para ti!';
-      shopStatus.textContent=mode==='ready'?eligible.length+' productos de demostración disponibles. Selecciona uno para ver sus detalles.':mode==='empty'?'No hay productos de demostración para este valor. Prueba con 500 Puntos o más.':'';
+      shopStatus.textContent=mode==='ready'?eligible.length+' productos de demostración disponibles. Pasa el cursor sobre un producto o selecciónalo con el teclado para ver sus detalles.':mode==='empty'?'No hay productos de demostración para este valor. Prueba con 500 Puntos o más.':'';
       if(mode==='ready'&&previous!=='ready')animateShopContent(shopCatalog,500,'ease-out');
     }
     function showShopPhoto(index,animate=true){
@@ -1395,9 +1405,10 @@
       const preload=new Image();preload.src=photo.src;
       preload.decode().then(apply,apply);
     }
-    function selectShopProduct(product,keyboard=false){
+    function selectShopProduct(product,keyboard=false,hover=false){
+      if(shopSelected===product){if(keyboard)shopFeature.focus({preventScroll:true});return;}
       const changed=shopSelected!==product;shopPhotosPaused=false;updateShopPhotoToggle();shopSelected=product;setShopMode('detail');shopFeature.dataset.generic=String(!product.seller);
-      if(innerWidth>760){const rect=shopCenter.getBoundingClientRect(),top=siteHeader.getBoundingClientRect().bottom+16;if(rect.top<top||rect.bottom>innerHeight-16)window.scrollBy({top:rect.top-top,behavior:'instant'});}
+      if(!hover&&innerWidth>760){const rect=shopCenter.getBoundingClientRect(),top=siteHeader.getBoundingClientRect().bottom+16;if(rect.top<top||rect.bottom>innerHeight-16)window.scrollBy({top:rect.top-top,behavior:'instant'});}
       shopButtons.forEach((button,i)=>{button.setAttribute('aria-pressed',String(shopProducts[i]===product));button.tabIndex=shopProducts[i]===product?0:-1;});
       $('.shop-product-name').textContent=product.name;
       $('.shop-product-seller').textContent=product.seller?'Vendido por: '+product.seller:product.category;
@@ -1421,7 +1432,7 @@
       if(!shopSelected){if(edit){shopPoints.focus({preventScroll:true});shopPoints.select();}return;}
       const button=shopButtons[shopProducts.indexOf(shopSelected)];shopSelected=null;shopPhotoVersion++;shopPhotoAnimation?.cancel();setShopMode('ready');
       shopButtons.forEach(item=>item.setAttribute('aria-pressed','false'));
-      shopStatus.textContent='Selecciona otro producto o cambia la cantidad de Puntos.';
+      shopStatus.textContent='Pasa el cursor sobre otro producto, selecciónalo con el teclado o cambia la cantidad de Puntos.';
       if(edit){shopPoints.focus({preventScroll:true});shopPoints.select();}else button.focus({preventScroll:true});
     }
     shopPoints.addEventListener('input',()=>{
