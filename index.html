@@ -177,9 +177,8 @@
     .education-progress{display:flex;align-items:center;justify-content:center;height:40px}.education-step{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:20px;flex:none;background:#fff}.step-dot{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:20px;border:2px solid #eaecf0}.step-dot img{width:12px;height:12px}.education-step.is-current{box-shadow:0 0 0 4px #f4ebff}.education-step.is-current .step-dot{background:#ded6ff;border-color:#6821d9}.education-line{width:80px;height:2px;background:#eaecf0}
     .rewards{gap:54px}.reward-carousel{height:444px;display:flex;flex-direction:column;gap:40px;overflow:visible}.reward-carousel h2{text-align:center}.reward-window{width:calc(100% - 2*var(--gutter));max-width:1216.656px;margin:auto;height:360px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}.reward-window::-webkit-scrollbar{display:none}.reward-track{height:360px;display:flex;justify-content:space-between;gap:32px}
     .reward-card{position:relative;flex:none;width:231.414px;height:360px;border:0;border-radius:24.615px;perspective:1200px;cursor:pointer}.reward-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s ease}.reward-front,.reward-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24.615px;overflow:hidden}.reward-front>img{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.reward-back{transform:rotateY(180deg);background:#fff;border:1px solid #d0d5dd;padding:18.414px;display:flex;flex-direction:column;justify-content:space-between}.reward-back h3{font-size:18.414px;line-height:24.552px;font-weight:600;color:#1d2939}.reward-back p{font-size:12.276px;line-height:18.414px;color:#475467;margin-top:6.138px}.reward-back .pill{font-size:13.811px;line-height:21.483px;gap:9.207px;padding:12.276px 21.483px;align-self:flex-start}.reward-back .pill img{width:18.414px;height:18.414px}
-    .reward-card.open .reward-inner,.reward-card:focus-within .reward-inner{transform:rotateY(180deg)}.reward-card:focus-visible{outline:3px solid #9e77ed;outline-offset:3px}.reward-window.is-dragging{cursor:grabbing;user-select:none}
+    .reward-card:focus-visible{outline:3px solid #9e77ed;outline-offset:3px}.reward-window.is-dragging{cursor:grabbing;user-select:none}
     .footer{margin-top:54px}
-    @media(hover:hover){.reward-card:hover .reward-inner{transform:rotateY(180deg)}}
     @media(max-width:1250px){.brand-grid{grid-template-columns:repeat(7,minmax(0,1fr)) 26.7%;gap:8px}.brand-slot--all{height:100%}.all-brands{padding:18px}.all-brands h2{font-size:28px;line-height:36px}.education-cards{width:calc(100% - 64px);gap:24px}.education-card{padding:20px;gap:20px}.education-card h3{font-size:30px;line-height:38px}.education-card p{font-size:18px;line-height:28px}.education-card .pill,.education-card .yellow-button{font-size:15px;line-height:24px;padding:12px 18px}.reward-card{width:calc((100% - 72px)/4)}.reward-track{gap:24px}}
     @media(max-width:1000px){.promotions{height:360px}.brand-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.brand-slot--all{grid-column:5;grid-row:1 / span 3;height:100%}.brand-slot:not(.brand-slot--all):nth-child(n+5){grid-column:auto}.brand-logo{transform:scale(.9)}.all-brands{padding:16px}.all-brands h2{font-size:24px;line-height:32px}.education-cards{width:calc(100% - 48px);gap:16px}.education-card{padding:18px;gap:20px}.education-card h3{font-size:28px;line-height:36px}.education-card p{font-size:16px;line-height:24px}.education-card .pill,.education-card .yellow-button{font-size:13px;line-height:20px;padding:12px 14px;gap:6px}.education-card a img,.education-card button img{width:20px;height:20px}.reward-track{width:max-content;gap:32px}.reward-card{width:231.414px}.reward-window{cursor:grab}}
     @media(max-width:760px){.floating-app{display:none}main{gap:32px}.promotions{height:320px}.carousel-dots{width:auto}.product-shortcuts{width:calc(100% - 32px);gap:8px}.product-scroll{gap:10px}.brand-grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px;gap:10px}.brand-slot--all{grid-column:1/-1;grid-row:auto;min-height:160px;height:auto}.all-brands{gap:24px;padding:24px}.all-brands h2{font-size:28px;line-height:36px;max-width:280px}.education{min-height:0;gap:24px;padding:32px 0}.education-stage>h2{font-size:28px;line-height:36px;margin:0 20px}.education-cards{display:flex;flex-direction:column;width:calc(100% - 40px);gap:20px;padding:0}.education-card{min-height:0;padding:24px;gap:20px}.education-card.is-current{transform:none}.education-card h3{font-size:30px;line-height:38px}.education-card p{font-size:18px;line-height:28px}.education-card .pill,.education-card .yellow-button{font-size:16px;line-height:24px;padding:12px 20px}.education-line{width:60px}.rewards{gap:32px}.reward-carousel{height:auto;gap:32px}.reward-carousel h2{font-size:26px;line-height:34px;max-width:340px;margin:auto}.reward-track{gap:20px}.reward-card{width:231.414px}.footer{margin-top:32px}}
@@ -223,9 +222,6 @@
     html[data-reduced-motion=true] .motion-pending{opacity:1}
     html[data-reduced-motion=true] .reward-inner{transform:none!important}
     html[data-reduced-motion=true] .reward-back{transform:none}
-    html[data-reduced-motion=true] .reward-card:not(.open):not(:focus-within) .reward-back{visibility:hidden}
-    html[data-reduced-motion=true] .reward-card.open .reward-front,html[data-reduced-motion=true] .reward-card:focus-within .reward-front{visibility:hidden}
-    @media(hover:hover){html[data-reduced-motion=true] .reward-card:hover .reward-back{visibility:visible}html[data-reduced-motion=true] .reward-card:hover .reward-front{visibility:hidden}}
     @media(prefers-reduced-motion:reduce){.motion-pending{opacity:1}}
     /* Home móvil — Figma 1289:33826. */
     .education-stage,.education-card-content{width:100%;display:contents}.reward-controls,.app-title-mobile{display:none}
@@ -620,6 +616,38 @@
       .app-solid,.app-wave{display:none}
     }
     @media(max-width:365px){.all-brands h2{font-size:18px;line-height:26px}}
+    /* Tarjetas interactivas — Figma 1219:30630, aplicadas a 1525:11779. */
+    .reward-inner{transition:transform 300ms ease-out,width 300ms ease-out,height 300ms ease-out}
+    .reward-title{transition:opacity 300ms ease-out}
+    .reward-card[data-state]:not([data-state=idle]):not([data-state=returning]) .reward-title{opacity:0}
+    .reward-back{border:0;background:#7d45f4;box-shadow:inset 0 0 0 4.615px #9268ff;color:#fff;padding:18.414px}
+    .reward-back-photo{position:absolute;inset:4.615px;width:calc(100% - 9.23px);height:calc(100% - 9.23px);object-fit:cover;opacity:.1;border-radius:20px;pointer-events:none}
+    .reward-content{position:relative;z-index:1;display:flex;flex:1;min-height:0;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity 300ms linear}
+    .reward-card:is([data-state=revealing],[data-state=active]) .reward-content{opacity:1;transition:opacity 500ms ease-out}
+    .reward-back h3{font-size:24px;line-height:32px;font-weight:600;color:#fff}
+    .reward-back p{font-size:16px;line-height:24px;color:#fff;margin-top:6.138px}
+    .reward-back .pill{padding:16px 28px;font-size:18px;line-height:28px;gap:12px;white-space:nowrap}
+    .reward-back .pill img{width:24px;height:24px}
+    .reward-card[data-instant=true] :is(.reward-inner,.reward-content,.reward-title){transition:none}
+    @media(min-width:761px){
+      body:has(.reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing])) .floating-app{opacity:0;visibility:hidden;pointer-events:none}
+      .reward-carousel{min-height:632px}
+      .reward-window{width:calc(100% - 2*var(--gutter) + 70px);max-width:1286.656px;height:468px;padding-inline:35px;margin:0 auto}
+      .reward-track{width:100%;min-width:max-content;height:468px;align-items:center;gap:48px}
+      .reward-card{width:231.414px;height:360px;flex:none;z-index:0}
+      .reward-card:has(.reward-back:not([inert])){z-index:2}
+      .reward-inner{position:absolute;left:50%;top:50%;translate:-50% -50%;transform:rotateY(0);width:100%;height:100%}
+      .reward-card:is([data-state=turning],[data-state=revealing],[data-state=active],[data-state=concealing]) .reward-inner{width:300px;height:468px;transform:rotateY(180deg)}
+    }
+    html[data-reduced-motion=true] .reward-front{visibility:visible}
+    html[data-reduced-motion=true] .reward-back{transform:none;visibility:hidden}
+    html[data-reduced-motion=true] .reward-card[data-state=active] .reward-front{visibility:hidden}
+    html[data-reduced-motion=true] .reward-card[data-state=active] .reward-back{visibility:visible}
+    @media(max-width:760px){
+      .reward-inner{transition:scale 300ms ease-out,translate 300ms ease-out;scale:1;translate:0 0}
+      .reward-card.is-mobile-current .reward-front{visibility:hidden}
+      .reward-back .pill{padding:8px 14px;font-size:14px;line-height:20px;gap:8px}
+    }
   </style>
 </head>
 <body id="inicio">
@@ -1342,20 +1370,59 @@
     // Cuatro tarjetas con imagen frontal y detalle al girar, según Figma 1241:33007.
     const rewardData=[
       {image:'assets/new-e2cda.98d2727ea57d.webp',alt:'Familia caminando por la playa',title:'Tu próximo destino te espera',description:'Planea el viaje perfecto y redímelo con tus Puntos.',cta:'Ir a Viajes',href:'#experiencias'},
-      {image:'assets/proposal-eed7a.7e3a2b17c431.webp',alt:'Mujer escuchando música con audífonos',title:'Eso que quieres, con tus Puntos',description:'Descubre productos para disfrutar con tus Puntos.',cta:'Ir a Tienda',href:'#ofertas'},
-      {image:'assets/new-0032d.179d40f767df.webp',alt:'Regalo envuelto con una cinta',title:'Elige un bono, regala posibilidades',description:'Explora las opciones para disfrutar o regalar.',cta:'Ver bonos',href:'#experiencias'},
-      {image:'assets/proposal-77ddd.12ac2ffcc886.webp',alt:'Mujer comprando desde su celular',title:'Compra desde cualquier parte',description:'Encuentra más formas de usar tus Puntos.',cta:'Explorar',href:'#ofertas'}
+      {image:'assets/proposal-eed7a.7e3a2b17c431.webp',alt:'Mujer escuchando música con audífonos',title:'Eso que quieres, con tus Puntos',activeImage:'assets/reward-store-active.646c40c262f4.webp',description:'Encuentra tecnología, moda y productos para tu hogar.',cta:'Ir a Tienda Online',href:'#ofertas'},
+      {image:'assets/new-0032d.179d40f767df.webp',alt:'Regalo envuelto con una cinta',title:'Elige un bono, regala posibilidades',description:'Descubre bonos digitales de tus marcas favoritas.',cta:'Ir a Bonos',href:'#experiencias'},
+      {image:'assets/proposal-77ddd.12ac2ffcc886.webp',alt:'Mujer comprando desde su celular',title:'Compra desde cualquier parte',description:'Redime tus Puntos en compras online donde y cuando quieras.',cta:'Botón de Puntos',href:'#ofertas'}
     ];
     const rewardTrack=$('#reward-track');
     rewardData.forEach((r,i)=>{
-      const card=document.createElement('article');card.className='reward-card';card.tabIndex=0;card.setAttribute('aria-label',r.alt+'. Pulsa Enter para ver el detalle.');
-      card.innerHTML=`<div class="reward-inner"><div class="reward-front"><img src="${r.image}" alt="${r.alt}"><h3 class="reward-title">${r.title}</h3></div><div class="reward-back" inert><div><h3>${r.title}</h3><p>${r.description}</p></div><a class="pill" href="${r.href}">${r.cta}<img src="assets/new-9fae7.cdc24eb91d80.svg" alt=""></a></div></div>`;
-      rewardTrack.append(card);
+      const card=document.createElement('article');card.className='reward-card';card.tabIndex=0;card.dataset.state='idle';card.setAttribute('role','group');card.setAttribute('aria-label',r.title+'. Pulsa Enter para alternar el detalle y Escape para cerrarlo.');
+      card.innerHTML=`<div class="reward-inner"><div class="reward-front"><img src="${r.image}" alt="${r.alt}"><h3 class="reward-title">${r.title}</h3></div><div class="reward-back" id="reward-detail-${i}" aria-hidden="true" inert><img class="reward-back-photo" src="${r.activeImage||r.image}" alt=""><div class="reward-content"><div><h3>${r.title}</h3><p>${r.description}</p></div><a class="pill" href="${r.href}">${r.cta}<img src="assets/reward-arrow.3827b40c5f57.svg" alt=""></a></div></div></div>`;
+      card.setAttribute('aria-controls','reward-detail-'+i);rewardTrack.append(card);
     });
-    function syncRewardFace(card){const back=$('.reward-back',card);back.inert=compactHome.matches?!card.classList.contains('is-mobile-current'):!(card.matches(':hover,:focus-within')||card.classList.contains('open'));}
+    // La secuencia de Figma se interrumpe y revierte desde el estado actual.
+    const rewardTimers=new WeakMap();let activeRewardCard=null;
+    function cancelRewardSequence(card){clearTimeout(rewardTimers.get(card));rewardTimers.delete(card);}
+    function setRewardState(card,state){
+      card.dataset.state=state;
+      const visible=state==='revealing'||state==='active',back=$('.reward-back',card);
+      back.inert=!visible;back.setAttribute('aria-hidden',String(!visible));
+      $('.reward-front',card).setAttribute('aria-hidden',String(visible));
+      card.classList.toggle('open',visible);
+    }
+    function scheduleRewardState(card,state,delay,after){
+      rewardTimers.set(card,setTimeout(()=>{rewardTimers.delete(card);setRewardState(card,state);after?.();},delay));
+    }
+    function revealReward(card,immediate=false){
+      if(compactHome.matches)return;
+      if(activeRewardCard&&activeRewardCard!==card){
+        if(activeRewardCard.contains(document.activeElement)&&!immediate)return;
+        concealReward(activeRewardCard);
+      }
+      activeRewardCard=card;card.dataset.dismissed='false';
+      if(['hiding','turning','revealing','active'].includes(card.dataset.state)&&!immediate)return;
+      cancelRewardSequence(card);
+      card.dataset.instant=String(immediate||motionPreference.matches);
+      if(immediate||motionPreference.matches){setRewardState(card,'active');return;}
+      const turning=()=>{setRewardState(card,'turning');scheduleRewardState(card,'revealing',300,()=>scheduleRewardState(card,'active',500));};
+      if(card.dataset.state==='idle'){setRewardState(card,'hiding');rewardTimers.set(card,setTimeout(turning,300));}
+      else turning();
+    }
+    function concealReward(card,immediate=false){
+      if(compactHome.matches)return;
+      cancelRewardSequence(card);if(activeRewardCard===card)activeRewardCard=null;
+      card.dataset.instant=String(immediate||motionPreference.matches);
+      if(immediate||motionPreference.matches){setRewardState(card,'idle');return;}
+      if(['idle','returning'].includes(card.dataset.state)){setRewardState(card,'idle');return;}
+      const returning=()=>{setRewardState(card,'returning');scheduleRewardState(card,'idle',300);};
+      if(['revealing','active'].includes(card.dataset.state)){setRewardState(card,'concealing');rewardTimers.set(card,setTimeout(returning,300));}
+      else returning();
+    }
     $$('.reward-card').forEach(card=>{
-      ['mouseenter','mouseleave','focusin','focusout'].forEach(event=>card.addEventListener(event,()=>queueMicrotask(()=>syncRewardFace(card))));
-      new MutationObserver(()=>syncRewardFace(card)).observe(card,{attributes:true,attributeFilter:['class']});
+      card.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')revealReward(card);});
+      card.addEventListener('pointerleave',event=>{if(event.pointerType==='mouse'&&!card.contains(document.activeElement)&&card.dataset.pinned!=='true'){card.dataset.dismissed='false';concealReward(card);}});
+      card.addEventListener('focusin',()=>{if(card.dataset.dismissed!=='true')revealReward(card,true);});
+      card.addEventListener('focusout',event=>{if(card.contains(event.relatedTarget))return;setTimeout(()=>{if(!card.contains(document.activeElement)){card.dataset.dismissed='false';if(!card.matches(':hover'))concealReward(card);}},0);});
     });
     const rewardWindow=$('.reward-window');
     const rewardControls=document.createElement('div');rewardControls.className='reward-controls';
@@ -1376,12 +1443,18 @@
     function syncMobileRewards(){
       const step=rewardCards[0].offsetWidth+parseFloat(getComputedStyle(rewardTrack).gap);
       mobileRewardIndex=Math.max(0,Math.min(rewardCards.length-1,Math.round(rewardWindow.scrollLeft/step)));
-      rewardCards.forEach((card,i)=>{card.classList.toggle('is-mobile-current',i===mobileRewardIndex);if(compactHome.matches){$('.reward-back',card).inert=i!==mobileRewardIndex;card.tabIndex=-1;}else{card.tabIndex=0;syncRewardFace(card);}});
+      rewardCards.forEach((card,i)=>{card.classList.toggle('is-mobile-current',i===mobileRewardIndex);card.tabIndex=compactHome.matches?-1:0;if(compactHome.matches){cancelRewardSequence(card);setRewardState(card,i===mobileRewardIndex?'active':'idle');}});
       rewardPages.forEach((page,i)=>page.setAttribute('aria-current',String(i===mobileRewardIndex)));
     }
-    rewardWindow.addEventListener('scroll',syncMobileRewards,{passive:true});compactHome.addEventListener('change',syncMobileRewards);
+    rewardWindow.addEventListener('scroll',syncMobileRewards,{passive:true});compactHome.addEventListener('change',()=>{rewardCards.forEach(card=>{cancelRewardSequence(card);card.dataset.pinned='false';card.dataset.dismissed='false';setRewardState(card,'idle');});activeRewardCard=null;syncMobileRewards();});
     $$('.reward-arrow',rewardControls).forEach((button,i)=>button.addEventListener('click',()=>goToMobileReward(mobileRewardIndex+(i?1:-1))));
     syncMobileRewards();
+    motionPreference.addEventListener('change',()=>{rewardCards.forEach(card=>{const open=compactHome.matches?card.classList.contains('is-mobile-current'):card===activeRewardCard;cancelRewardSequence(card);setRewardState(card,open?'active':'idle');});});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&!compactHome.matches)rewardCards.forEach(card=>{if(!card.contains(document.activeElement)){card.dataset.pinned='false';concealReward(card,true);}});});
+    document.addEventListener('pointerdown',event=>{
+      if(compactHome.matches||rewardWindow.contains(event.target))return;
+      rewardCards.forEach(card=>{card.dataset.pinned='false';if(!card.contains(document.activeElement))concealReward(card);});
+    });
     const rewardMotion=motionPreference;
     const rewardSpeed=0; // Píxeles por segundo: movimiento automático leve.
     let rewardVisible=false,rewardHovered=false,rewardFocused=false;
@@ -1453,7 +1526,7 @@
       if(e.target.closest('a'))return;
       if(!compactHome.matches&&matchMedia('(hover: none)').matches){
         const card=e.target.closest('.reward-card');
-        if(card){const open=card.classList.contains('open');$$('.reward-card').forEach(other=>other.classList.remove('open'));if(!open)card.classList.add('open');}
+        if(card){const pinned=card.dataset.pinned!=='true';card.dataset.pinned=String(pinned);if(pinned)revealReward(card,true);else{card.dataset.dismissed='true';concealReward(card,true);}}
       }
     },true);
     rewardWindow.addEventListener('keydown',e=>{
@@ -1463,7 +1536,17 @@
         const left=e.key==='Home'?0:e.key==='End'?rewardLimit():rewardWindow.scrollLeft+(e.key==='ArrowRight'?step:-step);
         rewardWindow.scrollTo({left,behavior:rewardMotion.matches?'instant':'smooth'});
       }
-      if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('reward-card')){e.preventDefault();e.target.classList.toggle('open');}if(e.key==='Escape'){e.target.closest('.reward-card')?.classList.remove('open');}
+      if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('reward-card')){
+        e.preventDefault();const card=e.target,open=card.dataset.dismissed==='true';
+        card.dataset.pinned=String(open);card.dataset.dismissed=String(!open);
+        if(open)revealReward(card,true);else concealReward(card,true);
+      }
+      if(e.key==='Escape'&&!compactHome.matches){
+        const card=e.target.closest('.reward-card');if(!card)return;
+        e.preventDefault();card.dataset.pinned='false';card.dataset.dismissed='true';
+        if(card.contains(document.activeElement)&&document.activeElement!==card)card.focus({preventScroll:true});
+        concealReward(card,true);
+      }
     });
 
 
