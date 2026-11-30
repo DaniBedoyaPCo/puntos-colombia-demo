@@ -415,22 +415,25 @@
     .shop-product[aria-pressed=true]{border:2px solid #7d45f4;background:#f4ebff}
     .shop-product:focus-visible,.shop-results button:focus-visible{outline:3px solid #6821d9;outline-offset:3px;z-index:2}
     .shop-results{position:absolute;inset:0;border-radius:inherit}
-    .shop-feature{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:#fff}
+    .shop-feature{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;padding:24px 32px}
     .shop-feature:focus-visible{outline:3px solid #6821d9;outline-offset:3px}
     .shop-feature-image{position:absolute}
-    .shop-feature:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(to top,#000 0%,#000b 22%,transparent 65%);pointer-events:none}
-    .shop-product-details{position:absolute;z-index:1;bottom:60px;left:16px;right:16px;display:flex;justify-content:center;align-items:center;gap:8px;color:#fff;font-size:14px;line-height:22px}
-    .shop-product-details>div{padding-left:8px;border-left:1px solid #ffffff70}
-    .shop-product-details h3,.shop-product-details strong{font-size:14px;line-height:22px;font-weight:600}
-    .shop-product-details p{color:#fff}
-    .shop-seller{width:40px;height:40px;border-radius:50%;flex:none;background:#fff}
-    .shop-detail-toolbar{position:absolute;z-index:2;inset:12px 12px auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;line-height:20px}
-    .shop-balance,.shop-edit{background:#ffffffed;border:1px solid var(--border);border-radius:24px;padding:6px 12px;color:#344054}
-    .shop-edit{min-height:44px;font-weight:600}.shop-edit:hover{background:#f4ebff}
-    .shop-pagination{position:absolute;z-index:2;bottom:8px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px}
-    .shop-pagination>button{display:grid;place-items:center;width:44px;height:44px;border:1px solid #ffffff70;border-radius:50%;background:#ffffffed}
-    .shop-pagination>button:hover{background:#f4ebff}.shop-pagination img{width:20px;height:20px}.shop-previous img{transform:rotate(180deg)}
-    .shop-pages{display:flex;gap:0}.shop-pages button{position:relative;width:44px;height:44px}.shop-pages button:after{content:"";position:absolute;width:8px;height:8px;top:18px;left:18px;border-radius:50%;background:#ffffff80}.shop-pages button[aria-current=true]:after{background:#fff}
+    .shop-feature:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(to top,#000,rgba(102,102,102,0) 59.615%);pointer-events:none}
+    .shop-product-details{position:relative;z-index:1;width:max-content;max-width:100%;display:flex;justify-content:center;align-items:center;gap:8px;color:#fff;font-size:16px;line-height:24px}
+    .shop-product-details>div{padding-left:8px;border-left:1px solid #d0d5dd;min-width:0}
+    .shop-product-details h3,.shop-product-details strong{font-size:inherit;line-height:inherit;font-weight:500}
+    .shop-product-details p{color:#d0d5dd}
+    .shop-product-price,.shop-earned{flex:none}
+    .shop-seller{width:40px;height:40px;border-radius:50%;flex:none}
+    .shop-detail-toolbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:13px;line-height:20px}
+    .shop-detail-actions,.shop-gallery-tools{display:flex;align-items:center;gap:8px}
+    .shop-balance{color:#475467}.shop-edit{min-height:44px;padding:6px 12px;border:1px solid var(--border);border-radius:24px;color:#344054;font-weight:600}.shop-edit:hover{background:#f4ebff}
+    .shop-gallery-tools>button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--border);border-radius:50%;background:#fff}
+    .shop-gallery-tools>button:hover{background:#f4ebff}.shop-gallery-tools img{width:20px;height:20px}.shop-previous img{transform:rotate(180deg)}
+    .shop-pagination{position:relative;z-index:1;display:flex;align-items:center;height:8px;flex:none}
+    .shop-pages{display:flex;align-items:center;height:8px}.shop-pages button{position:relative;width:24px;height:44px;flex:none}.shop-pages button:after{content:"";position:absolute;width:8px;height:8px;top:18px;left:8px;border-radius:50%;background:#ffffff4d}.shop-pages button[aria-current=true]:after{background:#eaecf0}
+    .shop-detail-toolbar button:focus-visible{outline:3px solid #6821d9;outline-offset:3px}
+    .shop-feature[data-generic=true] .shop-product-identity{border-left:0;padding-left:0}
     .shop-demo-note{margin-top:16px;font-size:12px;line-height:18px;color:#475467;text-align:center}
     body:has(.shop-board[data-active=true]) .floating-app{opacity:0;visibility:hidden;pointer-events:none}
     .shop-status{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -450,10 +453,10 @@
     }
     @media(min-width:761px) and (max-width:1100px){
       .shop-copy{width:90%;gap:12px}.shop-copy h2{font-size:26px;line-height:34px;gap:8px}.shop-copy>p{font-size:14px;line-height:22px}
-      .shop-product-details{bottom:56px;display:grid;grid-template-columns:32px 1fr 1fr;gap:4px 8px;font-size:12px;line-height:18px}
+      .shop-feature{padding:20px 16px}.shop-product-details{display:grid;grid-template-columns:32px 1fr 1fr;gap:4px 8px;font-size:12px;line-height:18px}
       .shop-seller{width:32px;height:32px}.shop-product-identity{grid-column:2/span 2}.shop-product-price{grid-column:2}
       .shop-product-details h3,.shop-product-details strong{font-size:12px;line-height:18px}.shop-product-details>div{border:0;padding:0}
-      .shop-detail-toolbar{inset:8px 8px auto;font-size:12px}.shop-balance,.shop-edit{padding-inline:8px}
+      .shop-detail-toolbar{font-size:12px}.shop-edit{padding-inline:8px}
     }
     @media(max-width:760px){
       .shop-converter{width:calc(100% - 40px)}
@@ -468,10 +471,10 @@
       .shop-board[data-active=true] .shop-center{position:sticky;top:120px;grid-column:1/-1;grid-row:1;height:clamp(310px,44svh,380px);z-index:3;box-shadow:0 4px 8px #10182814}
       .shop-product{grid-column:auto;grid-row:auto;aspect-ratio:1;border-radius:12px}
       .shop-feature-image{inset:0!important;width:100%!important;height:78%!important;object-fit:contain!important;object-position:center!important;padding:12px!important}
-      .shop-product-details{left:12px;right:12px;bottom:60px;display:grid;grid-template-columns:32px 1fr 1fr;gap:8px;font-size:12px;line-height:18px}
+      .shop-feature{padding:24px 16px}.shop-product-details{width:100%;display:grid;grid-template-columns:32px 1fr 1fr;gap:8px;font-size:12px;line-height:18px}
       .shop-seller{width:32px;height:32px}.shop-product-identity{grid-column:2/span 2}.shop-product-price{grid-column:2}
       .shop-product-details>div{padding:0;border:0}.shop-product-details h3,.shop-product-details strong{font-size:12px;line-height:18px}
-      .shop-detail-toolbar{inset:8px 8px auto;font-size:12px;gap:4px}.shop-balance,.shop-edit{padding-inline:8px}
+      .shop-detail-toolbar{font-size:12px}.shop-edit{padding-inline:8px}
       .shop-demo-note{font-size:12px;line-height:18px}
       .ad-card{height:408px;width:100%;margin:0;padding:24px;align-items:flex-end;justify-content:flex-end;gap:17.134px;background:#7d45f4}
       .ad-photo{left:0;top:-18.19%;width:100%;height:128.67%;clip-path:none;object-fit:cover}
@@ -809,6 +812,7 @@
     </nav><div class="reward-window" tabindex="0" role="region" aria-roledescription="carrusel" aria-label="Formas de disfrutar tus Puntos. Arrastra horizontalmente o usa las flechas para explorar."><div class="reward-track" id="reward-track"></div></div></div>
     </section>
     <section class="shop-converter container" id="ofertas" aria-label="Explora productos con tus Puntos" data-figma-node="1525:11784">
+      <div class="shop-detail-toolbar" hidden><span class="shop-balance"></span><div class="shop-detail-actions"><div class="shop-gallery-tools" role="group" aria-label="Controles de fotos" hidden><button type="button" class="shop-previous" aria-label="Foto anterior"><img src="assets/new-926ea.b445ddffa808.svg" alt=""></button><button type="button" class="shop-photo-toggle" aria-label="Pausar fotos" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><button type="button" class="shop-next" aria-label="Siguiente foto"><img src="assets/new-926ea.b445ddffa808.svg" alt=""></button></div><button class="shop-edit" type="button">Cambiar Puntos</button></div></div>
       <div class="shop-board" data-active="false" data-mode="idle">
         <div class="shop-ring" aria-hidden="true"><span class="shop-tile" style="--x:4.51%;--y:45.101644%;--w:10.8800%" data-figma-node="1429:14523"><img src="assets/update-47559.6748f232f85f.webp" alt="" style="object-fit:cover"></span><span class="shop-tile" style="--x:16.27%;--y:32.005979%;--w:10.8800%" data-figma-node="1429:14524"><img src="assets/update-6300d.c843d341f973.webp" alt="" style="object-fit:cover"></span><span class="shop-tile" style="--x:32.72%;--y:10.582960%;--w:10.8800%" data-figma-node="1429:14525"><img src="assets/update-cd52b.3641d1f11ac8.webp" alt="" style="left:1.92%;top:1.72%;width:96.43%;height:96.43%"></span><span class="shop-tile" style="--x:20.88%;--y:71.083707%;--w:10.8700%" data-figma-node="1429:14526"><img src="assets/update-7a465.f279a80d687b.webp" alt="" style="object-fit:cover"></span><span class="shop-tile" style="--x:80.09%;--y:10.582960%;--w:10.8700%" data-figma-node="1429:14527"><img src="assets/update-1b083.bcc572a0aca2.webp" alt="" style="left:6.55%;top:-8.23%;width:87.97%;height:116.2%"></span><span class="shop-tile" style="--x:44.56%;--y:71.083707%;--w:10.8800%" data-figma-node="1429:14528"><img src="assets/update-3b38a.b16bd9e2977e.png" alt="" style="left:9.17%;top:8.18%;width:82.38%;height:82.38%"></span><span class="shop-tile" style="--x:56.4%;--y:66.541106%;--w:10.8800%" data-figma-node="1429:14529"><img src="assets/update-0e2c7.d047a618fd3c.webp" alt="" style="left:7.82%;top:7.13%;width:85.7%;height:85.7%"></span><span class="shop-tile" style="--x:20.88%;--y:6.040359%;--w:10.8700%" data-figma-node="1429:14530"><img src="assets/update-b0519.264346dfcc55.webp" alt="" style="left:5.58%;top:20.38%;width:90.04%;height:59.01%"></span><span class="shop-tile" style="--x:56.4%;--y:10.582960%;--w:10.8800%" data-figma-node="1429:14531"><img src="assets/update-afac3.96c4ccf89ab2.webp" alt="" style="left:0.67%;top:6.1%;width:99.86%;height:87.38%"></span><span class="shop-tile" style="--x:9.04%;--y:10.582960%;--w:10.8700%" data-figma-node="1429:14532"><img src="assets/update-e14e1.a71cdf4843c2.webp" alt="" style="left:8.73%;top:8.06%;width:83.72%;height:83.72%"></span><span class="shop-tile" style="--x:32.72%;--y:66.541106%;--w:10.8800%" data-figma-node="1429:14533"><img src="assets/update-8410a.5fb395a50865.webp" alt="" style="left:5.44%;top:-10.35%;width:90.48%;height:120.63%"></span><span class="shop-tile" style="--x:44.56%;--y:6.040359%;--w:10.8800%" data-figma-node="1429:14534"><img src="assets/update-35813.cc8a02f6a726.webp" alt="" style="left:2.16%;top:-0.64%"></span><span class="shop-tile" style="--x:9.04%;--y:66.541106%;--w:10.8700%" data-figma-node="1429:14535"><img src="assets/update-35813.cc8a02f6a726.webp" alt="" style="left:2.16%;top:-0.64%"></span><span class="shop-tile" style="--x:72.85%;--y:32.005979%;--w:10.8800%" data-figma-node="1429:14536"><img src="assets/update-94f68.aeb523cef2fa.webp" alt="" style="left:18.35%;top:4.54%;width:64.01%;height:89.59%"></span><span class="shop-tile" style="--x:80.09%;--y:66.541106%;--w:10.8700%" data-figma-node="1429:14537"><img src="assets/update-ad312.7eab5bbe0b9f.webp" alt="" style="object-fit:cover"></span><span class="shop-tile" style="--x:68.25%;--y:71.083707%;--w:10.8700%" data-figma-node="1429:14538"><img src="assets/update-2d45d.04f490de8f2d.png" alt="" style="left:3.97%;top:3.39%;width:92.45%;height:92.45%"></span><span class="shop-tile" style="--x:84.61%;--y:44.985052%;--w:10.8800%" data-figma-node="1429:14539"><img src="assets/update-513a4.dc69ce2b1cf3.webp" alt="" style="left:-2.85%;top:13.7%;width:106.67%;height:72.05%"></span><span class="shop-tile" style="--x:68.25%;--y:6.040359%;--w:10.8700%" data-figma-node="1429:14540"><img src="assets/update-6502d.c817c3b527a7.webp" alt="" style="object-fit:cover"></span></div>
         <div class="shop-catalog"><div class="shop-center">
@@ -821,10 +825,10 @@
           <div class="shop-results" hidden>
             <article class="shop-feature" id="shop-product-detail" tabindex="-1" role="region" aria-labelledby="shop-product-name">
               <img class="shop-feature-image" src="assets/update-68df0.9523a941777d.webp" alt="">
+              <div class="shop-pagination" role="group" aria-label="Fotos del producto"><div class="shop-pages"></div></div>
               <div class="shop-product-details"><img class="shop-seller" src="assets/update-bdad3.baecdafc54a2.png" alt=""><div class="shop-product-identity"><h3 id="shop-product-name" class="shop-product-name"></h3><p class="shop-product-seller"></p></div><div class="shop-product-price"><strong class="shop-product-points"></strong><p class="shop-product-cash"></p></div><div class="shop-earned"><strong>Acumulas hasta</strong><p class="shop-product-earned"></p></div></div>
             </article>
-            <div class="shop-detail-toolbar"><span class="shop-balance"></span><button class="shop-edit" type="button">Cambiar Puntos</button></div>
-            <div class="shop-pagination" role="group" aria-label="Fotos del producto"><button type="button" class="shop-previous" aria-label="Foto anterior"><img src="assets/new-926ea.b445ddffa808.svg" alt=""></button><div class="shop-pages"></div><button type="button" class="shop-photo-toggle" aria-label="Pausar fotos" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><button type="button" class="shop-next" aria-label="Siguiente foto"><img src="assets/new-926ea.b445ddffa808.svg" alt=""></button></div>
+
           </div>
         </div></div>
         <p id="shop-status" class="shop-status" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -1362,11 +1366,12 @@
     function setShopMode(mode){
       shopBoard.dataset.mode=mode;shopBoard.dataset.active=String(mode==='ready'||mode==='detail');
       shopForm.hidden=mode==='detail';shopResults.hidden=mode!=='detail';
+      $('.shop-detail-toolbar').hidden=mode!=='ready'&&mode!=='detail';$('.shop-gallery-tools').hidden=mode!=='detail'||!shopSelected||shopSelected.photos.length<2;
     }
     function updateShop(){
       clearTimeout(shopInputTimer);shopInputTimer=null;
       const raw=shopPoints.value.replace(/[^0-9]/g,'').slice(0,9);shopPoints.value=raw;shopPoints.style.width=Math.max(4,raw.length)+'ch';
-      const previous=shopBoard.dataset.mode;shopBalance=Number(raw);
+      const previous=shopBoard.dataset.mode;shopBalance=Number(raw);$('.shop-balance').textContent='Tienes '+shopNumber.format(shopBalance)+' Puntos';
       shopSelected=null;shopPhotoVersion++;shopPhotoAnimation?.cancel();
       const eligible=shopProducts.filter(product=>product.points<=shopBalance);
       shopButtons.forEach((button,i)=>{button.hidden=shopProducts[i].points>shopBalance;button.setAttribute('aria-pressed','false');button.tabIndex=shopProducts[i]===eligible[0]?0:-1;});
@@ -1397,7 +1402,7 @@
       $('.shop-product-name').textContent=product.name;
       $('.shop-product-seller').textContent=product.seller?'Vendido por: '+product.seller:product.category;
       const logo=$('.shop-seller');logo.hidden=!product.logo;if(product.logo){logo.src=product.logo;logo.alt=product.seller;}
-      $('.shop-product-points').textContent='Desde '+shopNumber.format(product.points)+' Puntos';
+      $('.shop-product-points').textContent='Desde '+product.points+' Puntos';
       $('.shop-product-cash').textContent=product.cash?'+ $'+shopNumber.format(product.cash):'Valor de ejemplo';
       $('.shop-earned').hidden=!product.earned;$('.shop-product-earned').textContent=product.earned?shopNumber.format(product.earned)+' Puntos':'';
       $('.shop-balance').textContent='Tienes '+shopNumber.format(shopBalance)+' Puntos';
@@ -1413,7 +1418,7 @@
       if(keyboard)shopFeature.focus({preventScroll:true});
     }
     function closeShopDetail(edit=false){
-      if(!shopSelected)return;
+      if(!shopSelected){if(edit){shopPoints.focus({preventScroll:true});shopPoints.select();}return;}
       const button=shopButtons[shopProducts.indexOf(shopSelected)];shopSelected=null;shopPhotoVersion++;shopPhotoAnimation?.cancel();setShopMode('ready');
       shopButtons.forEach(item=>item.setAttribute('aria-pressed','false'));
       shopStatus.textContent='Selecciona otro producto o cambia la cantidad de Puntos.';
@@ -1431,9 +1436,10 @@
     $('.shop-photo-toggle').addEventListener('click',()=>{shopPhotosPaused=!shopPhotosPaused;shopLastPhotoAt=performance.now();updateShopPhotoToggle();});
     $('.shop-previous').addEventListener('click',()=>{pauseShopPhotos();showShopPhoto(shopPhotoIndex-1);});
     $('.shop-next').addEventListener('click',()=>{pauseShopPhotos();showShopPhoto(shopPhotoIndex+1);});
-    shopResults.addEventListener('keydown',event=>{
+    $('.shop-converter').addEventListener('keydown',event=>{
+      if(event.target===shopPoints)return;
       if(event.key==='Escape'){event.preventDefault();closeShopDetail();}
-      if((event.key==='ArrowLeft'||event.key==='ArrowRight')&&shopSelected?.photos.length>1){event.preventDefault();pauseShopPhotos();showShopPhoto(shopPhotoIndex+(event.key==='ArrowRight'?1:-1));}
+      if((shopResults.contains(event.target)||$('.shop-detail-toolbar').contains(event.target))&&(event.key==='ArrowLeft'||event.key==='ArrowRight')&&shopSelected?.photos.length>1){event.preventDefault();pauseShopPhotos();showShopPhoto(shopPhotoIndex+(event.key==='ArrowRight'?1:-1));}
     });
     setInterval(()=>{
       if(!shopPhotosPaused&&shopSelected?.photos.length>1&&performance.now()-shopLastPhotoAt>=2000&&shopInView&&!document.hidden&&!motionPreference.matches&&!shopCenter.matches(':hover,:focus-within'))showShopPhoto(shopPhotoIndex+1);
@@ -1826,7 +1832,7 @@
     window.addEventListener('pageshow',invalidateAppGeometry);
     new ResizeObserver(invalidateAppGeometry).observe(appSection);
     new ResizeObserver(invalidateAppGeometry).observe(rewardTrack);
-    new ResizeObserver(invalidateAppGeometry).observe(shopBoard);
+    new ResizeObserver(invalidateAppGeometry).observe($('.shop-converter'));
     document.fonts.ready.then(invalidateAppGeometry);
     educationMotion.addEventListener('change',requestAppRevealUpdate);
     document.addEventListener('visibilitychange',()=>{if(document.hidden)finishAppMorph();else requestAppRevealUpdate();});
