@@ -864,7 +864,7 @@
 .allies-match-brands button{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 14px;font-size:16px;font-weight:500;line-height:24px}
 .allies-match-brand-logo{width:24px;height:24px;flex:none;object-fit:contain;border-radius:50%}
 .allies-match-products .allies-match-heading{margin-bottom:16px}
-.allies-match-product-track{display:flex;gap:16px;overflow-x:auto;padding:0 0 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.allies-match-product-track{display:flex;flex-wrap:wrap;gap:16px;padding:0 0 8px}
 .allies-match-options .allies-match-product{display:flex;flex-direction:column;flex:0 0 150px;width:150px;min-height:248px;padding:8px;border:1px solid #eaecf0;border-radius:16px;background:white;box-shadow:0 4px 8px -2px #1018281a,0 2px 4px -2px #1018280f;scroll-snap-align:start;text-align:left}
 .allies-match-options .allies-match-product:hover,.allies-match-options .allies-match-product[aria-selected=true]{background:#f8f7ff;outline:2px solid #9268ff;outline-offset:-2px}
 .allies-match-product-photo{display:flex;align-items:center;justify-content:center;width:100%;height:106px;flex:none;overflow:hidden;background:#f9fafb;border:1px solid #f2f4f7;border-radius:8px}
@@ -906,7 +906,7 @@
 
 /* Coincidencias literales dentro de los nombres de marcas y productos. */
 .allies-match-highlight{background:#eee7ff;color:#5e00cc;font-weight:600;padding:0;border-radius:2px}
-.allies-match-brand-list{display:flex;flex-direction:column;gap:4px;max-height:204px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:4px}
+.allies-match-brand-list{display:flex;flex-direction:column;gap:4px}
 .allies-match-brands .allies-match-name{flex:1;min-width:0}
 .allies-match-example{flex:none;display:inline-block;font-size:10px;font-weight:400;line-height:16px;color:#667085;background:#f2f4f7;border-radius:4px;padding:1px 5px}
 .allies-brand-label .allies-match-example{display:block;max-width:max-content;margin-top:2px}
