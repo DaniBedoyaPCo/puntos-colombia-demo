@@ -740,6 +740,19 @@
     #home-page{display:contents}#allies-page{display:none}
     html[data-page=allies] #home-page{display:none}html[data-page=allies] #allies-page{display:flex}
     html[data-page=allies] main{padding-top:32px}
+    /* En Marcas aliadas se conserva solo la navegación del header, sin fila de búsqueda. */
+    html[data-page=allies] .site-header .utility-navigation{display:none}
+    html[data-page=allies] .header-shell{height:96px}
+    @media(min-width:1001px){
+      html[data-page=allies] .header-content{gap:0}
+      html[data-page=allies] .audience-navigation{margin-bottom:0}
+      html[data-page=allies] .site-header .primary-navigation{height:64px}
+    }
+    @media(max-width:1000px){
+      html[data-page=allies] .header-shell{height:72px}
+      html[data-page=allies] .site-header .primary-navigation{height:72px;padding:16px}
+    }
+
     html[data-page=allies] :is(.floating-app,.app-morph-layer){display:none}
     .site-header :is(.nav-link,.nav-trigger)[aria-current]:not([aria-current=false]){color:#101828;background:#f9fafb;border-radius:8px;font-weight:600}
     #allies-page{flex-direction:column;gap:54px;min-width:0;width:100%}
@@ -1053,11 +1066,13 @@
     ];
     let selectedOption=-1,searchController=null,filterTimer=0,searchAvailable=true,suppressSearchFocus=false;
     function cancelSearch(){clearTimeout(filterTimer);searchController?.abort();searchController=null;}
+    function headerSearchEnabled(){return searchAvailable&&document.documentElement.dataset.page!=='allies';}
     function setSearchState(state){
+      if(!headerSearchEnabled())state='disabled';
       const listOpen=state==='suggestions'||state==='results';
       const active=listOpen||['focused','filled-focused','loading','empty','error','answer'].includes(state);
       shell.dataset.state=state;
-      siteHeader.classList.toggle('has-no-search',!searchAvailable);
+      siteHeader.classList.toggle('has-no-search',!headerSearchEnabled());
       shell.classList.toggle('active',active);
       siteHeader.classList.toggle('search-open',active);
       utilityLinks.inert=active;
@@ -1100,7 +1115,7 @@
       searchAnnouncement.textContent=count?count+' preguntas sugeridas. Usa las flechas para recorrerlas.':'';
     }
     function openSearch(){
-      if(!searchAvailable||suppressSearchFocus)return;
+      if(!headerSearchEnabled()||suppressSearchFocus)return;
       if(mobileLayout.matches)closeMobile();
       closeMenus();
       if(['answer','loading','error'].includes(shell.dataset.state))return;
@@ -1112,7 +1127,7 @@
       if(shell.contains(document.activeElement)&&document.activeElement!==search){
         suppressSearchFocus=true;search.focus({preventScroll:true});suppressSearchFocus=false;
       }
-      setSearchState(!searchAvailable?'disabled':search.value.length?'filled':'placeholder');
+      setSearchState(!headerSearchEnabled()?'disabled':search.value.length?'filled':'placeholder');
       searchAnnouncement.textContent='';
     }
     function clearSearch(){
@@ -1130,7 +1145,7 @@
     });
     let searchProvider=localSearchProvider;
     async function submitSearch(question){
-      if(!searchAvailable||!question.trim()){openSearch();return;}
+      if(!headerSearchEnabled()||!question.trim()){openSearch();return;}
       cancelSearch();closeMenus();search.value=question.trim();
       // Buscar y Reintentar cambian de estado y pueden deshabilitarse u ocultarse.
       // Mantener el foco en el campo evita que ese cambio cierre la petición.
@@ -1264,14 +1279,15 @@
       headerScrolled=window.scrollY>64?true:window.scrollY<=4?false:headerScrolled;
       siteHeader.classList.toggle('is-scrolled',headerScrolled);
       const nextCompact=!mobileLayout.matches&&headerScrolled&&!headerHovered&&!siteHeader.contains(document.activeElement)&&!siteHeader.classList.contains('mobile-open');
+      const utilityHidden=nextCompact||headerRoot.dataset.page==='allies';
+      utilityNavigation.inert=utilityHidden;
+      utilityNavigation.setAttribute('aria-hidden',String(utilityHidden));
       if(nextCompact===headerCompact)return;
       headerCompact=nextCompact;
       if(headerCompact){
         if(utilityNavigation.contains(document.activeElement))$('.logo').focus({preventScroll:true});
         closeSearch();
       }
-      utilityNavigation.inert=headerCompact;
-      utilityNavigation.setAttribute('aria-hidden',String(headerCompact));
       siteHeader.classList.toggle('is-compact',headerCompact);
     }
     function requestHeaderUpdate(){if(!headerScrollFrame)headerScrollFrame=requestAnimationFrame(updateHeaderForScroll);}
@@ -2359,7 +2375,9 @@
         await alliesAnimate(previous==='allies'?leaving:$('#contenido'),[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -10px'}],{duration:140,easing:'ease-in'});
         if(revision!==alliesRouteRevision)return;
       }
+      if(next==='allies'&&shell.contains(document.activeElement))$('.logo').focus({preventScroll:true});
       root.dataset.page=next;homePage.inert=next==='allies';alliesPage.inert=next!=='allies';
+      closeSearch();
       document.title=next==='allies'?'Marcas aliadas | Puntos Colombia':'Puntos Colombia — Vive tus Puntos';
       $$('.nav-link').forEach(link=>{if(next==='allies'&&link.hash==='#marcas-aliadas')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
       finishAppMorph();invalidateAppGeometry();requestHeaderUpdate();observeEntrances();
