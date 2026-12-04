@@ -801,7 +801,7 @@
     .allies-filter-chip,.allies-filter-select select{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;max-width:100%;padding:10px 15px;border:.67px solid var(--border);border-radius:9999px;background:#fff;color:#475467;font:500 14px/21px Poppins,Arial,sans-serif;transition:background .18s,border-color .18s}
     .allies-filter-chip:hover,.allies-filter-select select:hover{background:#f9fafb;border-color:#98a2b3}
     .allies-filter-chip[aria-pressed=true]{background:#f4f0ff;color:#5000b4;border-color:#9268ff}
-    .allies-filter-chip:disabled{cursor:wait;opacity:.65}
+    .allies-filter-chip[aria-busy=true]{cursor:wait;opacity:.65}
     .allies-filter-chip img{flex:none}
     .allies-filter-select{position:relative;display:inline-flex;max-width:100%}
     .allies-filter-select select{appearance:none;cursor:pointer;width:215px;padding:10px 49px 10px 19px}
@@ -2585,9 +2585,10 @@
     let alliesLocationRevision=0;
     $('.allies-use-location').addEventListener('click',()=>{
       const button=$('.allies-use-location');
+      if(button.getAttribute('aria-busy')==='true')return;
       if(!navigator.geolocation){alliesFilterStatus.textContent='Tu navegador no permite consultar la ubicación. Puedes explorar los locales por ciudad.';return;}
-      const revision=++alliesLocationRevision;button.disabled=true;button.setAttribute('aria-busy','true');alliesFilterStatus.textContent='Consultando tu ubicación…';
-      const finish=()=>{button.disabled=false;button.removeAttribute('aria-busy');};
+      const revision=++alliesLocationRevision;button.setAttribute('aria-busy','true');alliesFilterStatus.textContent='Consultando tu ubicación…';
+      const finish=()=>button.removeAttribute('aria-busy');
       navigator.geolocation.getCurrentPosition(()=>{
         if(revision!==alliesLocationRevision)return;finish();
         // No se guardan coordenadas ni se presentan locales de muestra como cercanía real.
