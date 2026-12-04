@@ -854,7 +854,56 @@
       .allies-terms-copy{grid-column:2}.allies-terms .pill{grid-column:2;justify-self:start;margin-left:0}
       .allies-banner:after{content:'';position:absolute;z-index:-1;inset:0 0 0 34%;background:#5e00cc}
     }
-  </style>
+  /* Coincidencias · Figma 1844:27384. El catálogo determina el contenido. */
+.allies-autocomplete{top:calc(100% + 24px);display:block;height:auto;max-height:var(--allies-autocomplete-height,560px);padding:22px;border:1px solid #d0d5dd;border-radius:16px;box-shadow:0 20px 40px -12px #10182838;overflow:auto}
+.allies-match-options{display:flex;flex-direction:column;gap:48px;padding:0}
+.allies-match-group{min-width:0}
+.allies-match-heading{margin:0 0 4px;font-size:16px;font-weight:600;line-height:24px;color:#101828}
+.allies-match-options button{margin:0;white-space:normal;overflow:visible;text-overflow:clip;color:#101828}
+.allies-match-brands{display:flex;flex-direction:column;gap:4px}
+.allies-match-brands button{display:flex;align-items:center;gap:8px;min-height:48px;padding:10px 14px;font-size:16px;font-weight:500;line-height:24px}
+.allies-match-brand-logo{width:24px;height:24px;flex:none;object-fit:contain;border-radius:50%}
+.allies-match-products .allies-match-heading{margin-bottom:16px}
+.allies-match-product-track{display:flex;gap:16px;overflow-x:auto;padding:0 0 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.allies-match-options .allies-match-product{display:flex;flex-direction:column;flex:0 0 150px;width:150px;min-height:248px;padding:8px;border:1px solid #eaecf0;border-radius:16px;background:white;box-shadow:0 4px 8px -2px #1018281a,0 2px 4px -2px #1018280f;scroll-snap-align:start;text-align:left}
+.allies-match-options .allies-match-product:hover,.allies-match-options .allies-match-product[aria-selected=true]{background:#f8f7ff;outline:2px solid #9268ff;outline-offset:-2px}
+.allies-match-product-photo{display:flex;align-items:center;justify-content:center;width:100%;height:106px;flex:none;overflow:hidden;background:#f9fafb;border:1px solid #f2f4f7;border-radius:8px}
+.allies-match-product-photo img{display:block;width:112px;height:96px;object-fit:contain;mix-blend-mode:multiply}
+.allies-match-product-info{display:flex;flex-direction:column;gap:8px;width:100%;padding:8px 0}
+.allies-match-product-name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px;font-size:12px;font-weight:600;line-height:18px}
+.allies-match-product-seller{margin-top:-8px;font-size:10px;font-weight:400;line-height:14px;color:#667085}
+.allies-match-product-price{display:flex;flex-direction:column;font-size:12px;font-weight:500;line-height:18px}
+.allies-match-product-price strong{height:14px;color:#5c00d1;font-weight:600}
+.allies-match-product-earned{display:block;margin-top:-4px;padding:1px 4px;border:1px solid #ded6ff;border-radius:8px;background:#f8f7ff;color:#5e00cc;font-size:8px;font-weight:400;line-height:14px;text-align:center}
+
+@media(max-width:1000px){
+  .allies-autocomplete{top:calc(100% + 16px);padding:16px;max-height:var(--allies-autocomplete-height,560px);grid-template-rows:none}
+  .allies-match-options{gap:24px}
+  .allies-match-heading{font-size:16px;line-height:24px}
+  .allies-match-options .allies-match-product{min-height:248px;padding:8px}
+}
+
+
+.allies-search-container{position:relative;z-index:11;margin-bottom:24px;scroll-margin-top:120px}
+.allies-search-container .allies-search-row{margin-bottom:0}
+.allies-autocomplete{position:absolute;left:0;z-index:12;width:100%;background:#fff;overscroll-behavior:contain;overflow:auto}
+.allies-match-options{margin:0}
+.allies-match-options button{border:0;font-family:inherit;cursor:pointer;text-align:left}
+.allies-match-brands button{width:100%;border-radius:6px;background:transparent}
+.allies-match-brands button:hover,.allies-match-brands button[aria-selected=true]{background:#f9fafb}
+.allies-match-brands button span{min-width:0;overflow-wrap:anywhere}
+.allies-match-product-track{padding:2px 2px 8px}
+.allies-search-field input::-webkit-search-cancel-button{display:none}
+.allies-search-clear{display:grid;place-items:center;flex:none;min-width:28px}
+.allies-search-clear img{width:20px;height:20px}
+.allies-search-field input:focus{outline:none}
+.allies-directory:has(.allies-autocomplete:not([hidden])) .allies-empty{display:none}
+.allies-match-detail-image{display:block;width:100%;height:210px;object-fit:contain;border-radius:12px;background:#f9fafb}
+.allies-match-detail-price{color:#5c00d1;font-weight:600}
+@media(max-width:1000px){.allies-search-container{scroll-margin-top:96px}}
+@media(max-width:760px){.allies-search-container{margin-bottom:20px}}
+
+</style>
 </head>
 <body id="inicio">
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -990,7 +1039,12 @@
   <div id="allies-page" aria-label="Marcas aliadas" data-figma-node="1761:16823">
     <section class="allies-offers allies-container" aria-labelledby="allies-title"><h1 id="allies-title" tabindex="-1">Ofertas imperdibles para ti</h1><div class="allies-offer-track" aria-label="Ofertas de marcas aliadas"><button class="allies-offer allies-reveal" type="button" data-ally="bancolombia" aria-label="Ver Bancolombia"><img src="assets/aliados-fe79d.3c27ae44366d.webp" alt="" class="allies-offer-photo"><span class="allies-offer-shade"></span><span class="allies-offer-copy"><span class="allies-brand-logo"><img src="assets/aliados-14cad.b22972871e85.png" alt=""></span><span class="allies-offer-divider"><img src="assets/aliados-d5d69.50edf6eeabbb.svg" alt=""></span><strong>Bancolombia</strong><span>Servicios financieros • Acumula</span></span><span class="allies-badge ">x2 Puntos con TC · Termina en 2D 12H</span></button><button class="allies-offer allies-reveal" type="button" data-ally="superdry" aria-label="Ver Superdry"><img src="assets/aliados-e39aa.a5ffcd4434fa.webp" alt="" class="allies-offer-photo"><span class="allies-offer-shade"></span><span class="allies-offer-copy"><span class="allies-brand-logo"><img src="assets/aliados-b4da3.3f185fbbbcc6.png" alt=""></span><span class="allies-offer-divider"><img src="assets/aliados-d5d69.50edf6eeabbb.svg" alt=""></span><strong>Superdry</strong><span>Moda y accesorios • Redime</span></span><span class="allies-badge pink">20% Dcto</span></button><button class="allies-offer allies-reveal" type="button" data-ally="starbucks" aria-label="Ver Starbucks"><img src="assets/aliados-7324d.648783a33e97.png" alt="" class="allies-offer-photo"><span class="allies-offer-shade"></span><span class="allies-offer-copy"><span class="allies-brand-logo"><img src="assets/aliados-59b37.ebfb49f52deb.webp" alt=""></span><span class="allies-offer-divider"><img src="assets/aliados-d5d69.50edf6eeabbb.svg" alt=""></span><strong>Starbucks</strong><span>Gastronomía • Redime</span></span></button></div><div class="allies-dots" role="group" aria-label="Ver oferta"><button type="button" aria-label="Ver oferta 1" aria-current="true" data-slide="0"></button><button type="button" aria-label="Ver oferta 2" aria-current="false" data-slide="1"></button><button type="button" aria-label="Ver oferta 3" aria-current="false" data-slide="2"></button></div></section>
     <section class="allies-directory allies-container" aria-label="Explora nuestras marcas">
-      <div class="allies-search-row"><label class="allies-search-field" for="allies-query"><img src="assets/aliados-99f7f.d2397eb93f80.svg" alt="" class="icon"><span class="sr-only">Busca tu marca favorita</span><input id="allies-query" type="search" placeholder="Busca tu marca favorita..." autocomplete="off" aria-controls="allies-brands"><button class="allies-search-clear" type="button" hidden aria-label="Limpiar búsqueda de marcas">×</button></label><button class="allies-icon-button allies-filter-toggle" type="button" aria-label="Filtrar marcas" aria-expanded="false" aria-controls="allies-filters"><img src="assets/aliados-2c743.f6cfc76ad239.svg" alt="" class="icon"></button></div>
+      <div class="allies-search-container">
+      <div class="allies-search-row"><label class="allies-search-field" for="allies-query"><img src="assets/aliados-99f7f.d2397eb93f80.svg" alt="" class="icon"><span class="sr-only">Busca tu marca favorita</span><input id="allies-query" type="search" placeholder="Busca tu marca favorita..." autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-controls="allies-autocomplete-options" aria-expanded="false" aria-describedby="allies-autocomplete-help"><button class="allies-search-clear" type="button" hidden aria-label="Limpiar búsqueda de marcas"><img src="assets/search-close.83a3ff534bf9.svg" alt=""></button></label><button class="allies-icon-button allies-filter-toggle" type="button" aria-label="Filtrar marcas" aria-expanded="false" aria-controls="allies-filters"><img src="assets/aliados-2c743.f6cfc76ad239.svg" alt="" class="icon"></button></div>
+        <span id="allies-autocomplete-help" class="sr-only">Escribe al menos 3 caracteres para ver marcas y productos relacionados. Usa las flechas para recorrer opciones, Enter para seleccionar y Escape para cerrar.</span>
+        <span id="allies-autocomplete-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
+        <div id="allies-autocomplete" class="allies-autocomplete" data-figma-node="1844:27388" hidden><div id="allies-autocomplete-options" class="allies-match-options" role="listbox" aria-label="Marcas y productos relacionados"></div></div>
+      </div>
       <div id="allies-filters" class="allies-filters" hidden><fieldset><legend>¿Qué quieres hacer?</legend><label><input type="radio" name="allies-benefit" value="all" checked>Todas las marcas</label><label><input type="radio" name="allies-benefit" value="acumula">Acumular Puntos</label><label><input type="radio" name="allies-benefit" value="redime">Redimir Puntos</label></fieldset><button class="pill allies-filter-done" type="button">Ver resultados</button></div>
       <div class="allies-categories" role="group" aria-label="Categorías de marcas"><button type="button" class="allies-category" data-category="Destacados" aria-pressed="true"><img src="assets/aliados-635e2.7af93eb5237a.svg" alt=""><span>Destacados</span></button><button type="button" class="allies-category" data-category="Viajes" aria-pressed="false"><img src="assets/aliados-e8bd8.d2ad1c3de7c1.svg" alt=""><span>Viajes</span></button><button type="button" class="allies-category" data-category="Hogar" aria-pressed="false"><img src="assets/aliados-a1cae.c64efe94e058.svg" alt=""><span>Hogar</span></button><button type="button" class="allies-category" data-category="Mercado" aria-pressed="false"><img src="assets/aliados-2c615.44ad2db6a489.svg" alt=""><span>Mercado</span></button><button type="button" class="allies-category" data-category="Moda" aria-pressed="false"><img src="assets/aliados-baf09.7028391b6dc8.svg" alt=""><span>Moda</span></button><button type="button" class="allies-category" data-category="Deportes" aria-pressed="false"><img src="assets/aliados-b7dca.a57df5a5ffab.svg" alt=""><span>Deportes</span></button><button type="button" class="allies-category" data-category="Tecnología" aria-pressed="false"><img src="assets/aliados-76c43.d01b2a42e089.svg" alt=""><span>Tecnología</span></button><button type="button" class="allies-category" data-category="Centros comerciales" aria-pressed="false"><img src="assets/aliados-016a3.c07e6cb71fda.svg" alt=""><span>Centros comerciales</span></button></div>
       <div class="allies-brand-grid" id="allies-brands"><button class="allies-brand" type="button" data-ally="bancolombia"><span class="allies-brand-logo"><img src="assets/aliados-14cad.b22972871e85.png" alt=""></span><span>Bancolombia</span></button><button class="allies-brand" type="button" data-ally="exito"><span class="allies-brand-logo"><img src="assets/aliados-68def.a6ad2260c2f3.png" alt=""></span><span>Éxito</span></button><button class="allies-brand" type="button" data-ally="carulla"><span class="allies-brand-logo"><img src="assets/aliados-24785.cd5f3439226c.png" alt=""></span><span>Carulla</span></button><button class="allies-brand" type="button" data-ally="frisby"><span class="allies-brand-logo"><img src="assets/aliados-f1f88.91326a4688d6.png" alt=""></span><span>Frisby</span></button><button class="allies-brand" type="button" data-ally="primax"><span class="allies-brand-logo"><img src="assets/aliados-4c39d.6ff990a9e3a2.png" alt=""></span><span>Primax</span></button><button class="allies-brand" type="button" data-ally="sony"><span class="allies-brand-logo"><img src="assets/aliados-96ab0.943da67ba68b.png" alt=""></span><span>Sony</span></button><button class="allies-brand" type="button" data-ally="adidas"><span class="allies-brand-logo"><img src="assets/aliados-206ae.068acb92613b.png" alt=""></span><span>Adidas</span></button><button class="allies-brand" type="button" data-ally="mac-center"><span class="allies-brand-logo"><img src="assets/aliados-45c31.51e23591eaaa.png" alt=""></span><span>Mac Center</span></button><button class="allies-brand" type="button" data-ally="naf-naf"><span class="allies-brand-logo"><img src="assets/aliados-2be8b.4441b4698e50.png" alt=""></span><span>Naf Naf</span></button><button class="allies-brand" type="button" data-ally="starbucks"><span class="allies-brand-logo"><img src="assets/aliados-59b37.ebfb49f52deb.webp" alt=""></span><span>Starbucks</span></button><button class="allies-brand" type="button" data-ally="superdry" hidden><span class="allies-brand-logo"><img src="assets/aliados-b4da3.3f185fbbbcc6.png" alt=""></span><span>Superdry</span></button><div class="allies-empty" hidden><strong>No encontramos marcas con estos filtros</strong><p>Prueba otra búsqueda o explora todas las marcas.</p><button type="button" class="pill allies-reset">Limpiar filtros</button></div></div><span class="sr-only" id="allies-results-status" role="status" aria-live="polite" aria-atomic="true"></span>
@@ -2180,13 +2234,120 @@
     const alliesAll=$('.allies-view-all button');
     let alliesCategory='Destacados',alliesBenefit='all',alliesExpanded=false,alliesFilterRevision=0;
     const normalizeAlly=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+
+    // Buscador del directorio de Aliados · Figma 1844:27384. Independiente del header.
+    const alliesAutocomplete=$('#allies-autocomplete'),alliesAutocompleteOptions=$('#allies-autocomplete-options'),alliesSearchContainer=$('.allies-search-container');
+    const alliesAutocompleteAnnouncement=$('#allies-autocomplete-announcement');
+    const alliesSearchImages={"products":{"adidas":"assets/search-product-adidas.996ea8b8e2ee.png","item-1":"assets/search-product-item-1.2381d49d3b03.png","item-2":"assets/search-product-item-2.a38463b9d8d5.png","item-3":"assets/search-product-item-3.da25e9df93b2.png","item-4":"assets/search-product-item-4.43db32014bda.png","item-5":"assets/search-product-item-5.be36b1e67723.png","item-6":"assets/search-product-item-6.6fd61ea3eccd.png","item-7":"assets/search-product-item-7.f80521f03251.png","item-8":"assets/search-product-item-8.054f3800a0a4.png","item-9":"assets/search-product-item-9.b6856760fb83.png","item-10":"assets/search-product-item-10.4e7da388466a.png","sony":"assets/search-product-sony.ea65cb90bffd.png","item-12":"assets/search-product-item-12.120e2c70971e.png","item-13":"assets/search-product-item-13.c664c7c80cab.png","item-14":"assets/search-product-item-14.57eb8987b085.png","item-15":"assets/search-product-item-15.b1327966a958.png","item-16":"assets/search-product-item-16.79a1217c1e22.png","item-17":"assets/search-product-item-17.f2d655dd5b58.png","item-18":"assets/search-product-item-18.dfd61723721c.png","item-19":"assets/search-product-item-19.5142a1a017cd.png","item-20":"assets/search-product-item-20.8405647acc61.png","item-21":"assets/search-product-item-21.618e2c00d913.png","item-22":"assets/search-product-item-22.d48b9f15a024.png","item-23":"assets/search-product-item-23.54e543947414.png","parchita":"assets/search-product-parchita.3f3d76416a3b.png","item-25":"assets/search-product-item-25.53edc5286876.png","item-26":"assets/search-product-item-26.27d8555df51b.png","item-27":"assets/search-product-item-27.320019a83907.png","item-28":"assets/search-product-item-28.3dc054dcba48.png","item-29":"assets/search-product-item-29.1728af62d117.png"},"brands":{"bancolombia":"assets/search-brand-bancolombia.50ff60505a2b.png","exito":"assets/search-brand-exito.04a676cf088f.png","carulla":"assets/search-brand-carulla.5a85674984b2.png","frisby":"assets/search-brand-frisby.79af83f515b7.png","primax":"assets/search-brand-primax.7720e68868d1.png","sony":"assets/search-brand-sony.c7141272e62c.png","adidas":"assets/search-brand-adidas.fc398cb1d263.png","mac-center":"assets/search-brand-mac-center.a8380bb37779.png","naf-naf":"assets/search-brand-naf-naf.bfb9be2f15cd.png","starbucks":"assets/search-brand-starbucks.e1561e883fa2.png","superdry":"assets/search-brand-superdry.52ea3e3cd7ad.png"}};
+    const alliesSearchIgnored=new Set(['como','mis','los','las','que','con','por','para','del','una','son','cuales','puedo','quiero','necesito','busco','ver','comprar','unos','unas','sus','tus','hay','donde','el','la','de','en','un','y']);
+    const alliesSearchSynonyms={tenis:'zapatos zapatillas calzado',botas:'zapatos calzado',celular:'telefono smartphone movil',portatil:'computador laptop ordenador',audifonos:'auriculares cascos',nevera:'refrigerador',sarten:'sartenes ollas',camisa:'ropa vestir',chaqueta:'ropa abrigo',cartera:'bolso bolsos',cocina:'cocinar',tecnologia:'electronica',deporte:'deportes deportivo deportiva',moda:'ropa vestir'};
+    let alliesAutocompleteItems=[],alliesAutocompleteIndex=-1,alliesAutocompleteTimer=0,alliesAutocompleteDismissed=false;
+    const normalizeAlliesQuery=value=>normalizeAlly(value).replace(/[^a-z0-9 ]/g,' ').trim();
+    function matchesAlliesQuery(value,terms){
+      const words=normalizeAlliesQuery(value).split(/ +/);
+      const expanded=[...words,...words.flatMap(word=>(alliesSearchSynonyms[word]||'').split(' '))];
+      return terms.length>0&&terms.every(term=>expanded.some(word=>word.startsWith(term)));
+    }
+    function getAlliesMatches(){
+      const terms=normalizeAlliesQuery(alliesQuery.value).split(/ +/).filter(word=>word&&!alliesSearchIgnored.has(word));
+      const eligibleBrand=brand=>(alliesCategory==='Destacados'||brand.categories.includes(alliesCategory))&&(alliesBenefit==='all'||brand.benefit===alliesBenefit);
+      const products=shopProducts.filter(product=>{
+        const seller=alliesCatalog.find(brand=>normalizeAlly(brand.name)===normalizeAlly(product.seller||''));
+        const category=product.category==='Deporte'?'Deportes':product.category;
+        return (alliesCategory==='Destacados'||normalizeAlly(category)===normalizeAlly(alliesCategory))&&(alliesBenefit==='all'||seller?.benefit===alliesBenefit)&&matchesAlliesQuery([product.name,product.category,product.seller||''].join(' '),terms);
+      });
+      const brands=alliesCatalog.filter(brand=>eligibleBrand(brand)&&(matchesAlliesQuery([brand.name,...brand.categories].join(' '),terms)||products.some(product=>normalizeAlly(product.seller||'')===normalizeAlly(brand.name))));
+      return {brands,products};
+    }
+    function alliesMatchElement(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text)node.textContent=text;return node;}
+    function closeAlliesAutocomplete(dismiss=true){
+      clearTimeout(alliesAutocompleteTimer);alliesAutocompleteDismissed=dismiss;alliesAutocomplete.hidden=true;
+      alliesQuery.setAttribute('aria-expanded','false');alliesQuery.removeAttribute('aria-activedescendant');
+      alliesAutocompleteItems.forEach(item=>item.button.setAttribute('aria-selected','false'));alliesAutocompleteIndex=-1;
+    }
+    function updateAlliesAutocompleteGeometry(){
+      if(alliesAutocomplete.hidden)return;
+      const viewport=window.visualViewport,bottom=(viewport?.offsetTop||0)+(viewport?.height||innerHeight);
+      const top=alliesAutocomplete.getBoundingClientRect().top;
+      alliesSearchContainer.style.setProperty('--allies-autocomplete-height',Math.max(0,bottom-top-16)+'px');
+    }
+    function alliesMatchGroup(label,type){
+      const group=alliesMatchElement('div','allies-match-group allies-match-'+type),heading=alliesMatchElement('div','allies-match-heading',label);
+      heading.id='allies-match-'+type+'-label';group.setAttribute('role','group');group.setAttribute('aria-labelledby',heading.id);heading.setAttribute('role','presentation');group.append(heading);return group;
+    }
+    function alliesMatchOption(kind,item){
+      const button=alliesMatchElement('button');button.type='button';button.id='allies-match-option-'+alliesAutocompleteItems.length;button.tabIndex=-1;button.setAttribute('role','option');button.setAttribute('aria-selected','false');
+      alliesAutocompleteItems.push({button,kind,item});return button;
+    }
+    function renderAlliesAutocomplete(){
+      clearTimeout(alliesAutocompleteTimer);closeAlliesAutocomplete(false);alliesAutocompleteItems=[];alliesAutocompleteOptions.replaceChildren();
+      if(document.documentElement.dataset.page!=='allies'||normalizeAlliesQuery(alliesQuery.value).replace(/ /g,'').length<3){alliesAutocompleteAnnouncement.textContent='';return;}
+      const {brands,products}=getAlliesMatches();
+      if(brands.length){
+        const group=alliesMatchGroup('Marcas','brands');
+        brands.slice(0,3).forEach(brand=>{const button=alliesMatchOption('brand',brand),img=alliesMatchElement('img','allies-match-brand-logo');img.src=alliesSearchImages.brands[brand.id];img.alt='';button.append(img,alliesMatchElement('span','',brand.name));group.append(button);});alliesAutocompleteOptions.append(group);
+      }
+      if(products.length){
+        const group=alliesMatchGroup('Productos sugeridos','products'),track=alliesMatchElement('div','allies-match-product-track');track.setAttribute('role','presentation');
+        products.slice(0,7).forEach(product=>{
+          const button=alliesMatchOption('product',product);button.className='allies-match-product';
+          const photo=alliesMatchElement('span','allies-match-product-photo'),img=alliesMatchElement('img');img.src=alliesSearchImages.products[product.id];img.alt='';photo.append(img);
+          const info=alliesMatchElement('span','allies-match-product-info');info.append(alliesMatchElement('span','allies-match-product-name',product.name),alliesMatchElement('span','allies-match-product-seller',product.seller?'Vendido por: '+product.seller:product.category));
+          const price=alliesMatchElement('span','allies-match-product-price');price.append(alliesMatchElement('strong','','Desde '+shopNumber.format(product.points)+' Puntos'));if(product.cash)price.append(alliesMatchElement('span','','+ $'+shopNumber.format(product.cash)));info.append(price);
+          if(product.earned)info.append(alliesMatchElement('span','allies-match-product-earned','Acumulas hasta '+product.earned+' Puntos'));
+          button.append(photo,info);track.append(button);
+        });group.append(track);alliesAutocompleteOptions.append(group);
+      }
+      if(!alliesAutocompleteItems.length){alliesAutocompleteAnnouncement.textContent='No encontramos coincidencias para '+alliesQuery.value.trim()+'.';return;}
+      alliesAutocomplete.hidden=false;alliesQuery.setAttribute('aria-expanded','true');alliesAutocomplete.scrollTop=0;
+      const field=alliesSearchContainer.getBoundingClientRect();
+      const viewportBottom=(window.visualViewport?.offsetTop||0)+(window.visualViewport?.height||innerHeight),headerBottom=siteHeader.getBoundingClientRect().bottom;
+      if(viewportBottom-field.bottom<Math.min(560,alliesAutocomplete.scrollHeight+24)&&field.top>headerBottom+24)window.scrollBy({top:field.top-headerBottom-24,behavior:'instant'});
+      updateAlliesAutocompleteGeometry();alliesAutocompleteAnnouncement.textContent=alliesAutocompleteItems.length+' coincidencias. Usa las flechas para recorrerlas.';
+    }
+    function selectAlliesAutocomplete(index){
+      alliesAutocompleteIndex=index;alliesAutocompleteItems.forEach(({button},i)=>button.setAttribute('aria-selected',String(i===index)));
+      const button=alliesAutocompleteItems[index]?.button;if(button){alliesQuery.setAttribute('aria-activedescendant',button.id);button.scrollIntoView({block:'nearest',inline:'nearest'});}
+    }
+    function activateAlliesAutocomplete(index){
+      const option=alliesAutocompleteItems[index];if(!option)return;closeAlliesAutocomplete();
+      if(option.kind==='brand'){
+        alliesQuery.value=option.item.name;filterAllies(false);openAllyDialog(option.item,alliesQuery);
+      }else{
+        const product=option.item;alliesDialogRevision++;alliesDialogOpener=alliesQuery;
+        $('#allies-dialog-title').textContent=product.name;
+        const body=$('.allies-dialog-body',alliesDialog);body.replaceChildren();
+        const image=alliesMatchElement('img','allies-match-detail-image');image.src=product.photos[0].src;image.alt=product.name;
+        body.append(image,alliesMatchElement('p','',product.seller?'Vendido por: '+product.seller:product.category),alliesMatchElement('p','allies-match-detail-price','Desde '+shopNumber.format(product.points)+' Puntos'+(product.cash?' + $'+shopNumber.format(product.cash):'')));
+        if(product.earned)body.append(alliesMatchElement('p','','Acumulas hasta '+shopNumber.format(product.earned)+' Puntos'));
+        alliesDialog.showModal();document.body.style.overflow='hidden';
+        alliesAnimate(alliesDialog,[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}]);
+      }
+    }
+    alliesQuery.addEventListener('focus',()=>{if(!alliesAutocompleteDismissed)renderAlliesAutocomplete();});
+    alliesQuery.addEventListener('click',()=>{alliesAutocompleteDismissed=false;renderAlliesAutocomplete();});
+    alliesQuery.addEventListener('input',()=>{closeAlliesAutocomplete(false);alliesAutocompleteTimer=setTimeout(renderAlliesAutocomplete,150);});
+    alliesQuery.addEventListener('keydown',event=>{
+      if(event.isComposing)return;
+      if(['ArrowDown','ArrowUp'].includes(event.key)){
+        event.preventDefault();if(alliesAutocomplete.hidden)renderAlliesAutocomplete();if(alliesAutocomplete.hidden)return;
+        const length=alliesAutocompleteItems.length;selectAlliesAutocomplete(alliesAutocompleteIndex<0?(event.key==='ArrowDown'?0:length-1):(alliesAutocompleteIndex+(event.key==='ArrowDown'?1:-1)+length)%length);
+      }else if(event.key==='Enter'){
+        event.preventDefault();if(!alliesAutocomplete.hidden&&alliesAutocompleteIndex>=0)activateAlliesAutocomplete(alliesAutocompleteIndex);else{filterAllies(false);renderAlliesAutocomplete();}
+      }else if(event.key==='Escape'){event.preventDefault();closeAlliesAutocomplete();}
+    });
+    alliesAutocomplete.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.target.closest('[role=option]'))event.preventDefault();});
+    alliesAutocomplete.addEventListener('click',event=>{const button=event.target.closest('[role=option]');if(button)activateAlliesAutocomplete(alliesAutocompleteItems.findIndex(option=>option.button===button));});
+    document.addEventListener('click',event=>{if(!alliesSearchContainer.contains(event.target))closeAlliesAutocomplete();});
+    alliesSearchContainer.addEventListener('focusout',()=>setTimeout(()=>{if(!alliesSearchContainer.contains(document.activeElement))closeAlliesAutocomplete();},0));
+    window.addEventListener('resize',updateAlliesAutocompleteGeometry);window.addEventListener('scroll',updateAlliesAutocompleteGeometry,{passive:true});window.visualViewport?.addEventListener('resize',updateAlliesAutocompleteGeometry);window.visualViewport?.addEventListener('scroll',updateAlliesAutocompleteGeometry);
     function alliesAnimate(element,frames,options={}){
       if(motionPreference.matches||document.hidden||!element.animate)return Promise.resolve();
       const animation=element.animate(frames,{duration:240,easing:'cubic-bezier(.16,1,.3,1)',...options});
       return animation.finished.catch(()=>{});
     }
     async function filterAllies(animate=true){
-      const revision=++alliesFilterRevision,query=normalizeAlly(alliesQuery.value);
+      const revision=++alliesFilterRevision,query=normalizeAlly(alliesQuery.value),matches=getAlliesMatches();
       alliesClear.hidden=!alliesQuery.value;
       alliesFilterToggle.classList.toggle('has-filter',alliesBenefit!=='all');
       alliesFilterToggle.setAttribute('aria-label',alliesBenefit==='all'?'Filtrar marcas':'Filtrar marcas, filtro activo');
@@ -2197,7 +2358,7 @@
       let count=0;
       alliesCards.forEach((card,index)=>{
         const brand=allyById.get(card.dataset.ally);
-        const matchesText=!query||normalizeAlly(brand.name).includes(query);
+        const matchesText=!query||matches.brands.some(item=>item.id===brand.id);
         const matchesCategory=alliesCategory==='Destacados'||brand.categories.includes(alliesCategory);
         const matchesBenefit=alliesBenefit==='all'||brand.benefit===alliesBenefit;
         const expanded=alliesExpanded||query||alliesCategory!=='Destacados'||alliesBenefit!=='all'||index<10;
@@ -2215,23 +2376,23 @@
       if(restoreFocus)alliesFilterToggle.focus({preventScroll:true});
     }
     alliesQuery.addEventListener('input',()=>filterAllies());
-    alliesClear.addEventListener('click',()=>{alliesQuery.value='';filterAllies();alliesQuery.focus();});
+    alliesClear.addEventListener('click',()=>{alliesQuery.value='';closeAlliesAutocomplete();filterAllies();alliesQuery.focus();});
     alliesFilterToggle.addEventListener('click',()=>{
-      const open=alliesFilter.hidden;
+      const open=alliesFilter.hidden;closeAlliesAutocomplete();
       alliesFilter.hidden=!open;alliesFilterToggle.setAttribute('aria-expanded',String(open));
       if(open){alliesAnimate(alliesFilter,[{opacity:0,translate:'0 -6px'},{opacity:1,translate:'0 0'}]);$('input:checked',alliesFilter).focus({preventScroll:true});}
     });
-    alliesFilter.addEventListener('change',event=>{alliesBenefit=event.target.value;filterAllies();});
+    alliesFilter.addEventListener('change',event=>{alliesBenefit=event.target.value;closeAlliesAutocomplete();filterAllies();});
     $('.allies-filter-done').addEventListener('click',()=>closeAlliesFilters(true));
     $('.allies-categories').addEventListener('click',event=>{
       const button=event.target.closest('[data-category]');if(!button)return;
-      alliesCategory=button.dataset.category;
+      alliesCategory=button.dataset.category;closeAlliesAutocomplete();
       $$('.allies-category').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
       filterAllies();
     });
     alliesAll.addEventListener('click',()=>{alliesExpanded=!alliesExpanded;filterAllies();});
     $('.allies-reset').addEventListener('click',()=>{
-      alliesQuery.value='';alliesCategory='Destacados';alliesBenefit='all';alliesExpanded=false;
+      closeAlliesAutocomplete();alliesQuery.value='';alliesCategory='Destacados';alliesBenefit='all';alliesExpanded=false;
       $('input[value=all]',alliesFilter).checked=true;
       $$('.allies-category').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.category==='Destacados')));
       filterAllies();alliesQuery.focus({preventScroll:true});
@@ -2366,7 +2527,7 @@
     async function showAlliesRoute(hash,{initial=false,pop=false,state=null}={}){
       const revision=++alliesRouteRevision;alliesHandledHash=hash;
       const root=document.documentElement,previous=root.dataset.page||'home',next=alliesRouteFor(hash,state);
-      closeMenus();closeMobile();closeSearch();closeAlliesFilters();
+      closeMenus();closeMobile();closeSearch();closeAlliesFilters();closeAlliesAutocomplete();
       if(alliesDialog.open){alliesDialogRevision++;alliesDialog.close();}
       if(!initial&&!pop){history.replaceState({...history.state,page:previous,scrollY:window.scrollY},'',location.href);history.pushState({page:next},'',hash);}
       const leaving=previous==='allies'?alliesPage:homePage;
