@@ -790,10 +790,28 @@
     .allies-search-clear{font-size:24px;width:28px;height:40px;color:#667085}
     .allies-icon-button{display:grid;place-items:center;width:44px;height:44px;flex:none;background:white;border:1px solid var(--border);border-radius:50%;transition:background .18s,border-color .18s}
     .allies-icon-button:hover,.allies-icon-button[aria-expanded=true]{background:#f8f7ff;border-color:#9268ff}
-    .allies-filters{position:absolute;z-index:10;right:0;top:54px;max-width:calc(100vw - 40px);width:300px;border:1px solid #eaecf0;border-radius:16px;padding:20px;background:white;box-shadow:0 12px 24px #10182826}
-    .allies-filters legend{font-weight:600;margin-bottom:12px}.allies-filters fieldset{padding:0;margin:0;border:0}
-    .allies-filters label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.allies-filters input{accent-color:var(--primary);width:18px;height:18px}
-    .allies-filters .pill{width:100%;margin-top:12px}
+    /* Panel de filtros · Figma 62:3550. */
+    .allies-filters{position:fixed;z-index:12;width:370px;max-width:calc(100vw - 32px);max-height:var(--allies-filter-height,calc(100dvh - 32px));overflow:auto;overscroll-behavior:contain;border:.67px solid var(--border);border-radius:16px;padding:22px;background:#fff;color:#475467;box-shadow:0 20px 40px -12px #10182838}
+    .allies-filter-heading{padding-bottom:18px;border-bottom:.67px solid #f2f4f7}
+    .allies-filter-heading h2{font-size:16px;line-height:24px;letter-spacing:0;font-weight:600;color:var(--ink)}
+    .allies-filter-heading p{margin-top:2px;font-size:12px;line-height:18px}
+    .allies-filter-fields{display:flex;flex-direction:column;align-items:flex-start;gap:18px;padding-top:16px}
+    .allies-filter-group{display:flex;flex-direction:column;align-items:flex-start;gap:8px;max-width:100%;margin:0;padding:0;border:0}
+    .allies-filter-label{display:block;font-size:12px;line-height:18px;font-weight:500}
+    .allies-filter-chip,.allies-filter-select select{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;max-width:100%;padding:10px 15px;border:.67px solid var(--border);border-radius:9999px;background:#fff;color:#475467;font:500 14px/21px Poppins,Arial,sans-serif;transition:background .18s,border-color .18s}
+    .allies-filter-chip:hover,.allies-filter-select select:hover{background:#f9fafb;border-color:#98a2b3}
+    .allies-filter-chip[aria-pressed=true]{background:#f4f0ff;color:#5000b4;border-color:#9268ff}
+    .allies-filter-chip:disabled{cursor:wait;opacity:.65}
+    .allies-filter-chip img{flex:none}
+    .allies-filter-select{position:relative;display:inline-flex;max-width:100%}
+    .allies-filter-select select{appearance:none;cursor:pointer;width:215px;padding:10px 49px 10px 19px}
+    .allies-filter-select.category select{width:var(--category-width,119px)}
+    .allies-filter-select img{position:absolute;right:24px;top:19px;pointer-events:none}
+    .allies-filter-select select:focus-visible{outline:3px solid #9e77ed;outline-offset:3px}
+    .allies-filter-featured{display:flex;flex-wrap:wrap;gap:8px}
+    .allies-filter-status{font-size:12px;line-height:18px;color:#475467}
+    .allies-filter-status:empty{display:none}
+    .allies-filter-toggle.has-filter{border-color:#9268ff;background:#f4f0ff}
     .allies-categories{display:flex;justify-content:space-between;gap:8px;overflow-x:auto;scrollbar-width:thin;padding:0 0 16px;border-bottom:1px solid #eaecf0;margin-bottom:16px}
     .allies-category{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;padding:10px 14px;border-radius:6px;font-weight:600;color:var(--text);transition:background .2s,color .2s}
     .allies-category img{width:24px;height:24px;flex:none}
@@ -1136,7 +1154,16 @@
         <span id="allies-autocomplete-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>
         <div id="allies-autocomplete" class="allies-autocomplete" data-figma-node="1844:27388" hidden><div id="allies-autocomplete-options" class="allies-match-options" role="listbox" aria-label="Marcas y productos relacionados"></div></div>
       </div>
-      <div id="allies-filters" class="allies-filters" hidden><fieldset><legend>¿Qué quieres hacer?</legend><label><input type="radio" name="allies-benefit" value="all" checked>Todas las marcas</label><label><input type="radio" name="allies-benefit" value="acumula">Acumular Puntos</label><label><input type="radio" name="allies-benefit" value="redime">Redimir Puntos</label></fieldset><button class="pill allies-filter-done" type="button">Ver resultados</button></div>
+      <div id="allies-filters" class="allies-filters" role="region" aria-labelledby="allies-filter-title" data-figma-node="62:3550" hidden>
+        <div class="allies-filter-heading"><h2 id="allies-filter-title">Filtra tus aliados</h2><p>Encuentra la opción ideal para ti</p></div>
+        <div class="allies-filter-fields">
+          <div class="allies-filter-group"><span class="allies-filter-label">Cerca de ti</span><button class="allies-filter-chip allies-use-location" type="button"><img src="assets/allies-filter-location.605bac6cc20c.svg" alt=""><span>Usar mi ubicación</span></button></div>
+          <div class="allies-filter-group"><label class="allies-filter-label" for="allies-benefit">Tipo de transacción</label><span class="allies-filter-select"><select id="allies-benefit" name="allies-benefit"><option value="all">Acumular y Redimir</option><option value="acumula">Acumular</option><option value="redime">Redimir</option></select><img src="assets/allies-filter-chevron.761005554c6d.svg" alt=""></span></div>
+          <div class="allies-filter-group"><label class="allies-filter-label" for="allies-filter-category">Categoría</label><span class="allies-filter-select category"><select id="allies-filter-category"><option value="Destacados">Todas</option></select><img src="assets/allies-filter-chevron.761005554c6d.svg" alt=""></span></div>
+          <div class="allies-filter-group" role="group" aria-labelledby="allies-featured-label"><span id="allies-featured-label" class="allies-filter-label">Destacados</span><div class="allies-filter-featured"><button class="allies-filter-chip" type="button" data-allies-featured="offers" aria-pressed="false"><span aria-hidden="true">✦</span>Con ofertas</button><button class="allies-filter-chip" type="button" data-allies-featured="popular" aria-pressed="false">Más populares</button></div></div>
+          <p class="allies-filter-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
       <div class="allies-categories" role="group" aria-label="Categorías de marcas"><button type="button" class="allies-category" data-category="Destacados" aria-pressed="true"><img src="assets/aliados-635e2.7af93eb5237a.svg" alt=""><span>Destacados</span></button><button type="button" class="allies-category" data-category="Viajes" aria-pressed="false"><img src="assets/aliados-e8bd8.d2ad1c3de7c1.svg" alt=""><span>Viajes</span></button><button type="button" class="allies-category" data-category="Hogar" aria-pressed="false"><img src="assets/aliados-a1cae.c64efe94e058.svg" alt=""><span>Hogar</span></button><button type="button" class="allies-category" data-category="Mercado" aria-pressed="false"><img src="assets/aliados-2c615.44ad2db6a489.svg" alt=""><span>Mercado</span></button><button type="button" class="allies-category" data-category="Moda" aria-pressed="false"><img src="assets/aliados-baf09.7028391b6dc8.svg" alt=""><span>Moda</span></button><button type="button" class="allies-category" data-category="Deportes" aria-pressed="false"><img src="assets/aliados-b7dca.a57df5a5ffab.svg" alt=""><span>Deportes</span></button><button type="button" class="allies-category" data-category="Tecnología" aria-pressed="false"><img src="assets/aliados-76c43.d01b2a42e089.svg" alt=""><span>Tecnología</span></button><button type="button" class="allies-category" data-category="Centros comerciales" aria-pressed="false"><img src="assets/aliados-016a3.c07e6cb71fda.svg" alt=""><span>Centros comerciales</span></button></div>
       <div class="allies-brand-grid" id="allies-brands"><button class="allies-brand" type="button" data-ally="bancolombia"><span class="allies-brand-logo"><img src="assets/aliados-14cad.b22972871e85.png" alt=""></span><span>Bancolombia</span></button><button class="allies-brand" type="button" data-ally="exito"><span class="allies-brand-logo"><img src="assets/aliados-68def.a6ad2260c2f3.png" alt=""></span><span>Éxito</span></button><button class="allies-brand" type="button" data-ally="carulla"><span class="allies-brand-logo"><img src="assets/aliados-24785.cd5f3439226c.png" alt=""></span><span>Carulla</span></button><button class="allies-brand" type="button" data-ally="frisby"><span class="allies-brand-logo"><img src="assets/aliados-f1f88.91326a4688d6.png" alt=""></span><span>Frisby</span></button><button class="allies-brand" type="button" data-ally="primax"><span class="allies-brand-logo"><img src="assets/aliados-4c39d.6ff990a9e3a2.png" alt=""></span><span>Primax</span></button><button class="allies-brand" type="button" data-ally="sony"><span class="allies-brand-logo"><img src="assets/aliados-96ab0.943da67ba68b.png" alt=""></span><span>Sony</span></button><button class="allies-brand" type="button" data-ally="adidas"><span class="allies-brand-logo"><img src="assets/aliados-206ae.068acb92613b.png" alt=""></span><span>Adidas</span></button><button class="allies-brand" type="button" data-ally="mac-center"><span class="allies-brand-logo"><img src="assets/aliados-45c31.51e23591eaaa.png" alt=""></span><span>Mac Center</span></button><button class="allies-brand" type="button" data-ally="naf-naf"><span class="allies-brand-logo"><img src="assets/aliados-2be8b.4441b4698e50.png" alt=""></span><span>Naf Naf</span></button><button class="allies-brand" type="button" data-ally="starbucks"><span class="allies-brand-logo"><img src="assets/aliados-59b37.ebfb49f52deb.webp" alt=""></span><span>Starbucks</span></button><button class="allies-brand" type="button" data-ally="superdry" hidden><span class="allies-brand-logo"><img src="assets/aliados-b4da3.3f185fbbbcc6.png" alt=""></span><span>Superdry</span></button><div class="allies-empty" hidden><strong>No encontramos marcas con estos filtros</strong><p>Prueba otra búsqueda o explora todas las marcas.</p><button type="button" class="pill allies-reset">Limpiar filtros</button></div></div><span class="sr-only" id="allies-results-status" role="status" aria-live="polite" aria-atomic="true"></span>
       <div class="allies-view-all"><img src="assets/aliados-7051e.a1f8349d1900.svg" alt=""><button type="button" aria-expanded="false" aria-controls="allies-brands">Ver todo</button><img src="assets/aliados-7051e.a1f8349d1900.svg" alt=""></div>
@@ -2349,11 +2376,40 @@
       const logo=document.createElement('span');logo.className='allies-brand-logo';const image=document.createElement('img');image.src=brand.logo;image.alt='';logo.append(image);
       const name=document.createElement('span');name.textContent=brand.name;button.append(logo,name);$('#allies-brands').insertBefore(button,$('.allies-empty',$('#allies-brands')));
     });
+    const allyOfficialDetails={"starbucks": {"source": "https://www.puntoscolombia.com/personas/aliados/starbucks", "accumulate": false, "redeem": true, "rate": "", "category": "Gastronomía", "photo": "assets/detalle-starbucks-official.a99b0a8eea1f.webp"}, "diesel": {"source": "https://www.puntoscolombia.com/personas/aliados/diesel", "accumulate": true, "redeem": true, "rate": "*Por cada $700 en compras acumulas 1 Punto.", "category": "Moda y accesorios", "photo": "assets/detalle-diesel-official.3f51979d9d4f.webp"}, "primax": {"source": "https://www.puntoscolombia.com/personas/aliados/primax", "accumulate": true, "redeem": true, "rate": "Por cada $1.500 en compras, acumulas 1 Punto.", "category": "Vehículos", "photo": "assets/detalle-primax-official.7189e9cab245.webp"}, "mango": {"source": "https://www.puntoscolombia.com/personas/aliados/mango", "accumulate": true, "redeem": true, "rate": "Por cada $ 2.000 en compras, acumulas 1 Punto.", "category": "Moda y accesorios", "photo": "assets/detalle-mango-official.3f51979d9d4f.webp"}, "naf-naf": {"source": "https://www.puntoscolombia.com/personas/aliados/naf-naf", "accumulate": true, "redeem": true, "rate": "Por cada $ 2.000 en compras, acumulas 1 Punto.", "category": "Moda y accesorios", "photo": "assets/detalle-naf-naf-official.3f51979d9d4f.webp"}, "americanino": {"source": "https://www.puntoscolombia.com/personas/aliados/americanino", "accumulate": true, "redeem": true, "rate": "Por cada $ 2.000 en compras, acumulas 1 Punto.", "category": "Moda y accesorios", "photo": "assets/detalle-americanino-official.3f51979d9d4f.webp"}, "exito": {"source": "https://www.puntoscolombia.com/personas/aliados/exito", "accumulate": true, "redeem": true, "rate": "Por cada $800 en compras, acumulas 1 Punto", "category": "Mercado", "photo": "assets/detalle-exito-official.ae9a62ffe74f.webp"}, "carulla": {"source": "https://www.puntoscolombia.com/personas/aliados/carulla", "accumulate": true, "redeem": true, "rate": "Por cada $800 pesos acumulas 1 Punto*", "category": "Mercado", "photo": "assets/detalle-carulla-official.ae9a62ffe74f.webp"}, "bancolombia": {"source": "https://www.puntoscolombia.com/personas/aliados/bancolombia", "accumulate": true, "redeem": false, "rate": "", "category": "Servicios Financieros", "photo": "assets/detalle-bancolombia-official.3a3e0a209fba.webp"}, "tennis": {"source": "https://www.puntoscolombia.com/personas/aliados/tennis", "accumulate": true, "redeem": true, "rate": "Por cada $1.000 pesos acumulas 1 Punto.", "category": "Moda y accesorios", "photo": "assets/detalle-tennis-official.3f51979d9d4f.webp"}, "mac-center": {"source": "https://www.puntoscolombia.com/personas/aliados/mac-center", "accumulate": true, "redeem": true, "rate": "", "category": "Tecnología", "photo": "assets/detalle-mac-center-official.5babe365e780.webp"}, "sony": {"source": "https://www.puntoscolombia.com/personas/aliados/sony", "accumulate": true, "redeem": true, "rate": "", "category": "Tecnología", "photo": "assets/detalle-sony-official.5babe365e780.webp"}, "frisby": {"source": "https://www.puntoscolombia.com/personas/aliados/frisby", "accumulate": true, "redeem": true, "rate": "*Por cada $ 700 en compras, acumulas 1 Punto.", "category": "Gastronomía", "photo": "assets/detalle-frisby-official.a99b0a8eea1f.webp"}, "superdry": {"source": "https://www.puntoscolombia.com/personas/aliados/superdry", "accumulate": false, "redeem": true, "rate": "", "category": "Moda y accesorios", "photo": "assets/detalle-superdry-official.3f51979d9d4f.webp"}};
     const allyById=new Map(alliesCatalog.map(brand=>[brand.id,brand]));
     const alliesGrid=$('#allies-brands'),alliesQuery=$('#allies-query'),alliesFilter=$('#allies-filters'),alliesFilterToggle=$('.allies-filter-toggle');
     const alliesCards=$$('.allies-brand',alliesGrid),alliesEmpty=$('.allies-empty',alliesGrid),alliesClear=$('.allies-search-clear');
     const alliesAll=$('.allies-view-all button');
-    let alliesCategory='Destacados',alliesBenefit='all',alliesExpanded=false,alliesFilterRevision=0;
+    let alliesCategory='Destacados',alliesBenefit='all',alliesExpanded=false,alliesFilterRevision=0,alliesOffersOnly=false,alliesPopularOnly=false;
+    const alliesBenefitSelect=$('#allies-benefit'),alliesCategorySelect=$('#allies-filter-category'),alliesFilterStatus=$('.allies-filter-status');
+    const alliesOfferIds=new Set($$('.allies-offer .allies-badge').map(badge=>badge.closest('[data-ally]').dataset.ally));
+    // En este prototipo, popularidad usa la selección editorial existente, sin inventar métricas.
+    const alliesPopularIds=new Set($$('.allies-offer').map(card=>card.dataset.ally).concat(alliesCatalog.slice(0,10).map(brand=>brand.id)));
+    $$('.allies-category').filter(button=>button.dataset.category!=='Destacados').forEach(button=>{
+      const option=document.createElement('option');option.value=button.dataset.category;option.textContent=button.dataset.category;alliesCategorySelect.append(option);
+    });
+    function matchesAlliesBenefit(brand){
+      if(alliesBenefit==='all')return true;
+      const record=allyOfficialDetails[brand?.id];
+      return record?!!record[alliesBenefit==='acumula'?'accumulate':'redeem']:brand?.benefit===alliesBenefit;
+    }
+    function matchesAlliesFeatured(brand){return (!alliesOffersOnly||alliesOfferIds.has(brand?.id))&&(!alliesPopularOnly||alliesPopularIds.has(brand?.id));}
+    function syncAlliesFilterControls(){
+      alliesBenefitSelect.value=alliesBenefit;alliesCategorySelect.value=alliesCategory;
+      alliesCategorySelect.style.setProperty('--category-width',Math.min(280,Math.max(119,alliesCategorySelect.selectedOptions[0].textContent.length*8+70))+'px');
+      $$('.allies-category').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.category===alliesCategory)));
+      $$('[data-allies-featured]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.alliesFeatured==='offers'?alliesOffersOnly:alliesPopularOnly)));
+    }
+    function updateAlliesFilterGeometry(){
+      if(alliesFilter.hidden)return;
+      const rect=alliesFilterToggle.getBoundingClientRect(),viewport=window.visualViewport;
+      const left=viewport?.offsetLeft||0,top=viewport?.offsetTop||0,width=viewport?.width||innerWidth,height=viewport?.height||innerHeight;
+      const headerBottom=$('.site-header').getBoundingClientRect().bottom;
+      const y=Math.max(top+16,headerBottom+8,Math.min(rect.bottom+10,top+height-160));
+      alliesFilter.style.left=Math.max(left+16,Math.min(rect.right-370,left+width-Math.min(370,width-32)-16))+'px';
+      alliesFilter.style.top=y+'px';alliesFilter.style.setProperty('--allies-filter-height',Math.max(100,top+height-y-16)+'px');
+    }
     const normalizeAlly=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 
     // Buscador del directorio de Aliados · Figma 1844:27384. Independiente del header.
@@ -2373,11 +2429,11 @@
     function sortAlliesMatches(items){return items.sort((a,b)=>alliesMatchRank(a.name)-alliesMatchRank(b.name)||a.name.localeCompare(b.name,'es',{sensitivity:'base'}));}
     function getAlliesMatches(){
       const terms=alliesQueryTerms();
-      const eligibleBrand=brand=>(alliesCategory==='Destacados'||brand.categories.includes(alliesCategory))&&(alliesBenefit==='all'||brand.benefit===alliesBenefit);
+      const eligibleBrand=brand=>(alliesCategory==='Destacados'||brand.categories.includes(alliesCategory))&&matchesAlliesBenefit(brand)&&matchesAlliesFeatured(brand);
       const products=sortAlliesMatches(shopProducts.filter(product=>{
         const seller=alliesCatalog.find(brand=>normalizeAlly(brand.name)===normalizeAlly(product.seller||''));
         const category=product.category==='Deporte'?'Deportes':product.category;
-        return (alliesCategory==='Destacados'||normalizeAlly(category)===normalizeAlly(alliesCategory))&&(alliesBenefit==='all'||seller?.benefit===alliesBenefit)&&matchesAlliesQuery([product.name,product.seller||product.category].join(' '),terms);
+        return (alliesCategory==='Destacados'||normalizeAlly(category)===normalizeAlly(alliesCategory))&&matchesAlliesBenefit(seller)&&matchesAlliesFeatured(seller)&&matchesAlliesQuery([product.name,product.seller||product.category].join(' '),terms);
       }));
       const brands=sortAlliesMatches(alliesCatalog.filter(brand=>eligibleBrand(brand)&&matchesAlliesQuery(brand.name,terms)));
       return {brands,products};
@@ -2409,6 +2465,7 @@
       alliesAutocompleteItems.push({button,kind,item});return button;
     }
     function renderAlliesAutocomplete(){
+      closeAlliesFilters();
       alliesClear.hidden=!alliesQuery.value;
       closeAlliesAutocomplete(false);alliesAutocompleteItems=[];alliesAutocompleteOptions.replaceChildren();
       if(!['allies','ally'].includes(document.documentElement.dataset.page)||normalizeAlliesQuery(alliesQuery.value).replace(/ /g,'').length<3){alliesAutocompleteAnnouncement.textContent='';return;}
@@ -2479,8 +2536,10 @@
     async function filterAllies(animate=true){
       const revision=++alliesFilterRevision;
       alliesClear.hidden=!alliesQuery.value;
-      alliesFilterToggle.classList.toggle('has-filter',alliesBenefit!=='all');
-      alliesFilterToggle.setAttribute('aria-label',alliesBenefit==='all'?'Filtrar marcas':'Filtrar marcas, filtro activo');
+      const hasFilters=alliesBenefit!=='all'||alliesCategory!=='Destacados'||alliesOffersOnly||alliesPopularOnly;
+      alliesFilterToggle.classList.toggle('has-filter',hasFilters);
+      alliesFilterToggle.setAttribute('aria-label',hasFilters?'Filtrar marcas, filtros activos':'Filtrar marcas');
+      syncAlliesFilterControls();
       alliesGrid.getAnimations().forEach(animation=>animation.cancel());
       if(animate)await alliesAnimate(alliesGrid,[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 5px'}],{duration:100,easing:'ease-out',fill:'forwards'});
       if(revision!==alliesFilterRevision)return;
@@ -2489,15 +2548,15 @@
       alliesCards.forEach((card,index)=>{
         const brand=allyById.get(card.dataset.ally);
         const matchesCategory=alliesCategory==='Destacados'||brand.categories.includes(alliesCategory);
-        const matchesBenefit=alliesBenefit==='all'||brand.benefit===alliesBenefit;
-        const expanded=alliesExpanded||alliesCategory!=='Destacados'||alliesBenefit!=='all'||index<10;
+        const matchesBenefit=matchesAlliesBenefit(brand)&&matchesAlliesFeatured(brand);
+        const expanded=alliesExpanded||alliesCategory!=='Destacados'||alliesBenefit!=='all'||alliesOffersOnly||alliesPopularOnly||index<10;
         card.hidden=!(matchesCategory&&matchesBenefit&&expanded);
         if(card.hidden)delete card.dataset.expanded;
         if(!card.hidden)count++;
       });
       alliesEmpty.hidden=count>0;
       alliesAll.textContent=alliesExpanded?'Ver menos':'Ver todo';alliesAll.setAttribute('aria-expanded',String(alliesExpanded));
-      alliesAll.parentElement.hidden=alliesCategory!=='Destacados'||alliesBenefit!=='all';
+      alliesAll.parentElement.hidden=alliesCategory!=='Destacados'||alliesBenefit!=='all'||alliesOffersOnly||alliesPopularOnly;
       $('#allies-results-status').textContent=count+' '+(count===1?'marca encontrada':'marcas encontradas');
       if(animate)alliesAnimate(alliesGrid,[{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}]);
     }
@@ -2510,10 +2569,38 @@
     alliesFilterToggle.addEventListener('click',()=>{
       const open=alliesFilter.hidden;closeAlliesAutocomplete();
       alliesFilter.hidden=!open;alliesFilterToggle.setAttribute('aria-expanded',String(open));
-      if(open){alliesAnimate(alliesFilter,[{opacity:0,translate:'0 -6px'},{opacity:1,translate:'0 0'}]);$('input:checked',alliesFilter).focus({preventScroll:true});}
+      if(open){updateAlliesFilterGeometry();alliesAnimate(alliesFilter,[{opacity:0,translate:'0 -6px'},{opacity:1,translate:'0 0'}]);$('.allies-use-location').focus({preventScroll:true});}
     });
-    alliesFilter.addEventListener('change',event=>{alliesBenefit=event.target.value;closeAlliesAutocomplete();filterAllies();});
-    $('.allies-filter-done').addEventListener('click',()=>closeAlliesFilters(true));
+    alliesFilter.addEventListener('change',event=>{
+      if(event.target===alliesBenefitSelect)alliesBenefit=event.target.value;
+      if(event.target===alliesCategorySelect)alliesCategory=event.target.value;
+      closeAlliesAutocomplete();filterAllies();
+    });
+    alliesFilter.addEventListener('click',event=>{
+      const button=event.target.closest('[data-allies-featured]');if(!button)return;
+      if(button.dataset.alliesFeatured==='offers')alliesOffersOnly=!alliesOffersOnly;else alliesPopularOnly=!alliesPopularOnly;
+      alliesFilterStatus.textContent=alliesPopularOnly?'Selección de referencia, sin datos de popularidad en tiempo real.':'';
+      closeAlliesAutocomplete();filterAllies();
+    });
+    let alliesLocationRevision=0;
+    $('.allies-use-location').addEventListener('click',()=>{
+      const button=$('.allies-use-location');
+      if(!navigator.geolocation){alliesFilterStatus.textContent='Tu navegador no permite consultar la ubicación. Puedes explorar los locales por ciudad.';return;}
+      const revision=++alliesLocationRevision;button.disabled=true;button.setAttribute('aria-busy','true');alliesFilterStatus.textContent='Consultando tu ubicación…';
+      const finish=()=>{button.disabled=false;button.removeAttribute('aria-busy');};
+      navigator.geolocation.getCurrentPosition(()=>{
+        if(revision!==alliesLocationRevision)return;finish();
+        // No se guardan coordenadas ni se presentan locales de muestra como cercanía real.
+        alliesFilterStatus.textContent='Ubicación recibida. Por ahora, los locales disponibles son de referencia en Medellín.';
+        $('#allies-location-status').textContent=alliesFilterStatus.textContent;
+        closeAlliesFilters();$('.allies-cities [data-city="Medellín"]').click();
+        $('#allies-locations-title').setAttribute('tabindex','-1');$('#allies-locations-title').focus({preventScroll:true});
+        $('#locales-aliados').scrollIntoView({behavior:motionPreference.matches?'instant':'smooth',block:'start'});
+      },error=>{if(revision!==alliesLocationRevision)return;finish();alliesFilterStatus.textContent=error.code===1?'No pudimos acceder a tu ubicación. Revisa los permisos del navegador o explora por ciudad.':'No pudimos consultar tu ubicación. Inténtalo de nuevo o explora por ciudad.';},{timeout:10000,maximumAge:60000});
+    });
+    alliesFilter.addEventListener('focusout',()=>setTimeout(()=>{if(!alliesFilter.contains(document.activeElement)&&document.activeElement!==alliesFilterToggle)closeAlliesFilters();},0));
+    window.addEventListener('resize',updateAlliesFilterGeometry);window.addEventListener('scroll',updateAlliesFilterGeometry,{passive:true});
+    window.visualViewport?.addEventListener('resize',updateAlliesFilterGeometry);window.visualViewport?.addEventListener('scroll',updateAlliesFilterGeometry);
     $('.allies-categories').addEventListener('click',event=>{
       const button=event.target.closest('[data-category]');if(!button)return;
       alliesCategory=button.dataset.category;closeAlliesAutocomplete();
@@ -2522,8 +2609,7 @@
     });
     alliesAll.addEventListener('click',()=>{alliesExpanded=!alliesExpanded;filterAllies();});
     $('.allies-reset').addEventListener('click',()=>{
-      closeAlliesAutocomplete();alliesQuery.value='';alliesCategory='Destacados';alliesBenefit='all';alliesExpanded=false;
-      $('input[value=all]',alliesFilter).checked=true;
+      closeAlliesAutocomplete();alliesQuery.value='';alliesCategory='Destacados';alliesBenefit='all';alliesExpanded=false;alliesOffersOnly=false;alliesPopularOnly=false;alliesFilterStatus.textContent='';
       $$('.allies-category').forEach(item=>item.setAttribute('aria-pressed',String(item.dataset.category==='Destacados')));
       filterAllies();alliesQuery.focus({preventScroll:true});
     });
@@ -2640,7 +2726,6 @@
 
     // Un único detalle reutilizable, alimentado por el catálogo y recursos locales.
     const allyDetailPage=$('#ally-detail-page');
-    const allyOfficialDetails={"starbucks": {"source": "https://www.puntoscolombia.com/personas/aliados/starbucks", "accumulate": false, "redeem": true, "rate": "", "category": "Gastronomía", "photo": "assets/detalle-starbucks-official.a99b0a8eea1f.webp"}, "diesel": {"source": "https://www.puntoscolombia.com/personas/aliados/diesel", "accumulate": true, "redeem": true, "rate": "*Por cada $700 en compras acumulas 1 Punto.", "category": "Moda y accesorios", "photo": "assets/detalle-diesel-official.3f51979d9d4f.webp"}, "primax": {"source": "https://www.puntoscolombia.com/personas/aliados/primax", "accumulate": true, "redeem": true, "rate": "Por cada $1.500 en compras, acumulas 1 Punto.", "category": "Vehículos", "photo": "assets/detalle-primax-official.7189e9cab245.webp"}, "mango": {"source": "https://www.puntoscolombia.com/personas/aliados/mango", "accumulate": true, "redeem": true, "rate": "Por cada $ 2.000 en compras, acumulas 1 Punto.", "category": "Moda y accesorios", "photo": "assets/detalle-mango-official.3f51979d9d4f.webp"}, "naf-naf": {"source": "https://www.puntoscolombia.com/personas/aliados/naf-naf", "accumulate": true, "redeem": true, "rate": "Por cada $ 2.000 en compras, acumulas 1 Punto.", "category": "Moda y accesorios", "photo": "assets/detalle-naf-naf-official.3f51979d9d4f.webp"}, "americanino": {"source": "https://www.puntoscolombia.com/personas/aliados/americanino", "accumulate": true, "redeem": true, "rate": "Por cada $ 2.000 en compras, acumulas 1 Punto.", "category": "Moda y accesorios", "photo": "assets/detalle-americanino-official.3f51979d9d4f.webp"}, "exito": {"source": "https://www.puntoscolombia.com/personas/aliados/exito", "accumulate": true, "redeem": true, "rate": "Por cada $800 en compras, acumulas 1 Punto", "category": "Mercado", "photo": "assets/detalle-exito-official.ae9a62ffe74f.webp"}, "carulla": {"source": "https://www.puntoscolombia.com/personas/aliados/carulla", "accumulate": true, "redeem": true, "rate": "Por cada $800 pesos acumulas 1 Punto*", "category": "Mercado", "photo": "assets/detalle-carulla-official.ae9a62ffe74f.webp"}, "bancolombia": {"source": "https://www.puntoscolombia.com/personas/aliados/bancolombia", "accumulate": true, "redeem": false, "rate": "", "category": "Servicios Financieros", "photo": "assets/detalle-bancolombia-official.3a3e0a209fba.webp"}, "tennis": {"source": "https://www.puntoscolombia.com/personas/aliados/tennis", "accumulate": true, "redeem": true, "rate": "Por cada $1.000 pesos acumulas 1 Punto.", "category": "Moda y accesorios", "photo": "assets/detalle-tennis-official.3f51979d9d4f.webp"}, "mac-center": {"source": "https://www.puntoscolombia.com/personas/aliados/mac-center", "accumulate": true, "redeem": true, "rate": "", "category": "Tecnología", "photo": "assets/detalle-mac-center-official.5babe365e780.webp"}, "sony": {"source": "https://www.puntoscolombia.com/personas/aliados/sony", "accumulate": true, "redeem": true, "rate": "", "category": "Tecnología", "photo": "assets/detalle-sony-official.5babe365e780.webp"}, "frisby": {"source": "https://www.puntoscolombia.com/personas/aliados/frisby", "accumulate": true, "redeem": true, "rate": "*Por cada $ 700 en compras, acumulas 1 Punto.", "category": "Gastronomía", "photo": "assets/detalle-frisby-official.a99b0a8eea1f.webp"}, "superdry": {"source": "https://www.puntoscolombia.com/personas/aliados/superdry", "accumulate": false, "redeem": true, "rate": "", "category": "Moda y accesorios", "photo": "assets/detalle-superdry-official.3f51979d9d4f.webp"}};
     // Cada tarjeta revela sus datos sin depender de la consulta del buscador.
     alliesCards.forEach(card=>{
       const brand=allyById.get(card.dataset.ally),record=allyOfficialDetails[brand.id];
