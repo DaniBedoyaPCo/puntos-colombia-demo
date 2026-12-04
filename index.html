@@ -741,7 +741,7 @@
     html[data-page=allies] #home-page{display:none}html[data-page=allies] #allies-page{display:flex}
     html[data-page=allies] main{padding-top:32px}
     html[data-page=allies] :is(.floating-app,.app-morph-layer){display:none}
-    .nav-link[aria-current=page]{color:var(--primary);background:#f8f7ff}
+    .site-header :is(.nav-link,.nav-trigger)[aria-current]:not([aria-current=false]){color:#101828;background:#f9fafb;border-radius:8px;font-weight:600}
     #allies-page{flex-direction:column;gap:54px;min-width:0;width:100%}
     .allies-container{width:calc(100% - 2*var(--gutter));max-width:1216px;margin-inline:auto}
     .allies-offers h1{font-size:36px;line-height:44px;letter-spacing:-.72px;text-align:center;margin:5px 0 20px}
