@@ -798,9 +798,19 @@
     .allies-category{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;padding:10px 14px;border-radius:6px;font-weight:600;color:var(--text);transition:background .2s,color .2s}
     .allies-category img{width:24px;height:24px;flex:none}
     .allies-category:hover{background:#f9fafb}.allies-category[aria-pressed=true]{background:white;box-shadow:0 1px 3px #1018281a,0 1px 2px #1018280f;color:#344054}
-    .allies-brand-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:17px;row-gap:24px;min-height:116px}
-    .allies-brand{display:flex;gap:9px;align-items:center;text-align:left;border:1px solid var(--border);border-radius:16px;min-width:0;min-height:46px;padding:10px 14px;background:#fff;color:#344054;font-weight:600;transition:background .2s,border-color .2s,translate .2s}
-    .allies-brand:hover{background:#f8f7ff;border-color:#9268ff;translate:0 -2px}.allies-brand>span:last-child{overflow-wrap:anywhere}
+    .allies-brand-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:17px;row-gap:24px;align-items:start}
+    .allies-brand{display:flex;gap:9px;align-items:flex-start;text-align:left;border:1px solid var(--border);border-radius:16px;min-width:0;min-height:46px;padding:10px 14px;background:#fff;color:#344054;font-weight:600;transition:padding .2s}
+    .allies-brand-content{flex:1;min-width:0;overflow-wrap:anywhere}
+    .allies-brand-label{display:block;line-height:24px}
+    .allies-brand-details{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .2s ease,opacity .2s ease,visibility .2s}
+    .allies-brand-details-inner{min-height:0;overflow:hidden}
+    .allies-brand-description{display:block;padding-top:8px;font-size:16px;line-height:24px;font-weight:400}
+    .allies-brand-benefits{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+    .allies-brand-benefit{padding:2px 10px;border-radius:16px;background:#f2f4f7;font-size:14px;line-height:20px;font-weight:500}
+    .allies-brand:focus-visible{outline:2px solid #9268ff;outline-offset:3px}
+    .allies-brand:focus-visible,.allies-brand[data-expanded=true]{padding-block:14px}
+    .allies-brand:focus-visible .allies-brand-details,.allies-brand[data-expanded=true] .allies-brand-details{grid-template-rows:1fr;opacity:1;visibility:visible}
+    @media(hover:hover) and (pointer:fine){.allies-brand:hover{padding-block:14px}.allies-brand:hover .allies-brand-details{grid-template-rows:1fr;opacity:1;visibility:visible}}
     .allies-empty{padding:28px 16px;text-align:center;background:#f9fafb;border-radius:12px;color:var(--text);grid-column:1/-1}.allies-empty strong{display:block;color:var(--ink);margin-bottom:8px}.allies-empty .pill{margin-top:16px}
     .allies-view-all{display:flex;align-items:center;gap:12px;margin-top:12px}.allies-view-all>img{flex:1;min-width:0;width:0;height:1px}.allies-view-all button{color:#5000b4;min-height:44px;padding:10px 18px;font-weight:600;border-radius:32px}.allies-view-all button:hover{background:#f8f7ff}
     .allies-banner{position:relative;isolation:isolate;overflow:hidden;min-height:293px;border-radius:16px;background:#5e00cc;display:flex;align-items:center;padding:32px 6% 48px 31.66%}
@@ -897,7 +907,6 @@
 .allies-search-clear{display:grid;place-items:center;flex:none;min-width:28px}
 .allies-search-clear img{width:20px;height:20px}
 .allies-search-field input:focus{outline:none}
-.allies-directory:has(.allies-autocomplete:not([hidden])) .allies-empty{display:none}
 .allies-match-detail-image{display:block;width:100%;height:210px;object-fit:contain;border-radius:12px;background:#f9fafb}
 .allies-match-detail-price{color:#5c00d1;font-weight:600}
 @media(max-width:1000px){.allies-search-container{scroll-margin-top:96px}}
@@ -2306,6 +2315,7 @@
       alliesAutocompleteItems.push({button,kind,item});return button;
     }
     function renderAlliesAutocomplete(){
+      alliesClear.hidden=!alliesQuery.value;
       closeAlliesAutocomplete(false);alliesAutocompleteItems=[];alliesAutocompleteOptions.replaceChildren();
       if(document.documentElement.dataset.page!=='allies'||normalizeAlliesQuery(alliesQuery.value).replace(/ /g,'').length<3){alliesAutocompleteAnnouncement.textContent='';return;}
       const {brands,products}=getAlliesMatches();
@@ -2338,7 +2348,7 @@
     function activateAlliesAutocomplete(index){
       const option=alliesAutocompleteItems[index];if(!option)return;closeAlliesAutocomplete();
       if(option.kind==='brand'){
-        alliesQuery.value=option.item.name;filterAllies(false);openAllyDialog(option.item,alliesQuery);
+        alliesQuery.value=option.item.name;alliesClear.hidden=false;openAllyDialog(option.item,alliesQuery);
       }else{
         const product=option.item;alliesDialogRevision++;alliesDialogOpener=alliesQuery;
         $('#allies-dialog-title').textContent=product.name;
@@ -2359,7 +2369,7 @@
         event.preventDefault();if(alliesAutocomplete.hidden)renderAlliesAutocomplete();if(alliesAutocomplete.hidden)return;
         const length=alliesAutocompleteItems.length;selectAlliesAutocomplete(alliesAutocompleteIndex<0?(event.key==='ArrowDown'?0:length-1):(alliesAutocompleteIndex+(event.key==='ArrowDown'?1:-1)+length)%length);
       }else if(event.key==='Enter'){
-        event.preventDefault();if(!alliesAutocomplete.hidden&&alliesAutocompleteIndex>=0)activateAlliesAutocomplete(alliesAutocompleteIndex);else{filterAllies(false);renderAlliesAutocomplete();}
+        event.preventDefault();if(!alliesAutocomplete.hidden&&alliesAutocompleteIndex>=0)activateAlliesAutocomplete(alliesAutocompleteIndex);else{renderAlliesAutocomplete();}
       }else if(event.key==='Escape'){event.preventDefault();closeAlliesAutocomplete();}
     });
     alliesAutocomplete.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse'&&event.target.closest('[role=option]'))event.preventDefault();});
@@ -2373,7 +2383,7 @@
       return animation.finished.catch(()=>{});
     }
     async function filterAllies(animate=true){
-      const revision=++alliesFilterRevision,query=normalizeAlly(alliesQuery.value),matches=getAlliesMatches();
+      const revision=++alliesFilterRevision;
       alliesClear.hidden=!alliesQuery.value;
       alliesFilterToggle.classList.toggle('has-filter',alliesBenefit!=='all');
       alliesFilterToggle.setAttribute('aria-label',alliesBenefit==='all'?'Filtrar marcas':'Filtrar marcas, filtro activo');
@@ -2384,17 +2394,16 @@
       let count=0;
       alliesCards.forEach((card,index)=>{
         const brand=allyById.get(card.dataset.ally);
-        const label=card.lastElementChild;label.replaceChildren(highlightAlliesMatch(brand.name));if(brand.example)label.append(alliesMatchElement('small','allies-match-example','Ejemplo'));
-        const matchesText=!query||matches.brands.some(item=>item.id===brand.id);
         const matchesCategory=alliesCategory==='Destacados'||brand.categories.includes(alliesCategory);
         const matchesBenefit=alliesBenefit==='all'||brand.benefit===alliesBenefit;
-        const expanded=alliesExpanded||query||alliesCategory!=='Destacados'||alliesBenefit!=='all'||index<10;
-        card.hidden=!(matchesText&&matchesCategory&&matchesBenefit&&expanded);
+        const expanded=alliesExpanded||alliesCategory!=='Destacados'||alliesBenefit!=='all'||index<10;
+        card.hidden=!(matchesCategory&&matchesBenefit&&expanded);
+        if(card.hidden)delete card.dataset.expanded;
         if(!card.hidden)count++;
       });
       alliesEmpty.hidden=count>0;
       alliesAll.textContent=alliesExpanded?'Ver menos':'Ver todo';alliesAll.setAttribute('aria-expanded',String(alliesExpanded));
-      alliesAll.parentElement.hidden=!!query||alliesCategory!=='Destacados'||alliesBenefit!=='all';
+      alliesAll.parentElement.hidden=alliesCategory!=='Destacados'||alliesBenefit!=='all';
       $('#allies-results-status').textContent=count+' '+(count===1?'marca encontrada':'marcas encontradas');
       if(animate)alliesAnimate(alliesGrid,[{opacity:0,translate:'0 6px'},{opacity:1,translate:'0 0'}]);
     }
@@ -2402,8 +2411,8 @@
       alliesFilter.hidden=true;alliesFilterToggle.setAttribute('aria-expanded','false');
       if(restoreFocus)alliesFilterToggle.focus({preventScroll:true});
     }
-    alliesQuery.addEventListener('input',()=>filterAllies());
-    alliesClear.addEventListener('click',()=>{alliesQuery.value='';closeAlliesAutocomplete();filterAllies();alliesQuery.focus();});
+    // La consulta solo actualiza las sugerencias; el directorio conserva su selección.
+    alliesClear.addEventListener('click',()=>{alliesQuery.value='';alliesClear.hidden=true;closeAlliesAutocomplete();alliesQuery.focus();});
     alliesFilterToggle.addEventListener('click',()=>{
       const open=alliesFilter.hidden;closeAlliesAutocomplete();
       alliesFilter.hidden=!open;alliesFilterToggle.setAttribute('aria-expanded',String(open));
@@ -2427,6 +2436,29 @@
     document.addEventListener('click',event=>{if(!event.target.closest('.allies-filters,.allies-filter-toggle'))closeAlliesFilters();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!alliesFilter.hidden){event.preventDefault();closeAlliesFilters(true);}});
     filterAllies(false);
+
+    const alliesCardDetails={"bancolombia":{"category":"Servicios Financieros","accumulate":true,"redeem":false},"exito":{"category":"Mercado","accumulate":true,"redeem":true},"carulla":{"category":"Mercado","accumulate":true,"redeem":true},"frisby":{"category":"Gastronomía","accumulate":true,"redeem":true},"primax":{"category":"Vehículos","accumulate":true,"redeem":true},"sony":{"category":"Tecnología","accumulate":true,"redeem":true},"mac-center":{"category":"Tecnología","accumulate":true,"redeem":true},"naf-naf":{"category":"Moda y accesorios","accumulate":true,"redeem":true},"starbucks":{"category":"Gastronomía","accumulate":false,"redeem":true},"superdry":{"category":"Moda y accesorios","accumulate":false,"redeem":true}};
+    // Cada tarjeta revela sus datos sin depender de la consulta del buscador.
+    alliesCards.forEach(card=>{
+      const brand=allyById.get(card.dataset.ally),record=alliesCardDetails[brand.id];
+      const label=card.lastElementChild;label.classList.add('allies-brand-label');
+      const content=alliesMatchElement('span','allies-brand-content');
+      const details=alliesMatchElement('span','allies-brand-details');
+      details.id='allies-card-details-'+brand.id;card.setAttribute('aria-describedby',details.id);card.setAttribute('aria-label',brand.name+(brand.example?', ejemplo':''));
+      const inner=alliesMatchElement('span','allies-brand-details-inner');
+      const category=brand.id==='bancolombia'?'Servicios financieros':record?.category||brand.categories.filter(category=>category!=='Destacados').join(' y ')||'Marca aliada';
+      inner.append(alliesMatchElement('span','allies-brand-description',category));
+      const benefits=record?[record.accumulate&&'Acumula',record.redeem&&'Redime'].filter(Boolean):brand.benefit?[brand.benefit==='acumula'?'Acumula':'Redime']:[];
+      if(benefits.length){const badges=alliesMatchElement('span','allies-brand-benefits');benefits.forEach(benefit=>badges.append(alliesMatchElement('span','allies-brand-benefit',benefit)));inner.append(badges);}
+      details.append(inner);content.append(label,details);card.append(content);
+      // En pantallas táctiles el primer toque revela el detalle y el segundo abre la marca.
+      card.addEventListener('click',event=>{
+        if(event.detail===0||!matchMedia('(hover: none)').matches||card.dataset.expanded==='true')return;
+        event.stopPropagation();alliesCards.forEach(other=>delete other.dataset.expanded);card.dataset.expanded='true';
+      });
+    });
+    document.addEventListener('click',event=>{if(!event.target.closest('.allies-brand'))alliesCards.forEach(card=>delete card.dataset.expanded);});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')alliesCards.forEach(card=>delete card.dataset.expanded);});
 
     // Detalles accesibles: modal nativo, Escape, foco y salida animada.
     let alliesDialogRevision=0,alliesDialogOpener=null;
