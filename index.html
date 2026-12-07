@@ -1035,6 +1035,14 @@
     @media(min-width:761px) and (max-width:1000px){.ally-benefit-layout{grid-template-columns:minmax(0,1fr)}.ally-benefit-tabs{flex-direction:row;border-right:0;border-bottom:1px solid #eaecf0;padding:0 0 12px}.ally-stores .allies-location-layout{grid-template-columns:minmax(0,1fr)}.ally-stores .allies-map{height:432px}}
     @media(max-width:760px){html[data-page=ally] main{padding-top:24px}.ally-detail-container{width:calc(100% - 32px)}#ally-detail-page{padding-bottom:48px}.ally-hero{min-height:580px;border-radius:16px}.ally-hero-content{padding:112px 24px 32px;width:100%}.ally-hero:after{background:linear-gradient(0deg,#101828fa,#101828b8 60%,#10182835)}.ally-hero[data-brand=mango] .ally-hero-photo{height:100%;width:100%;top:0;object-fit:cover;object-position:58% 25%}.ally-back{top:12px;left:8px;padding:12px 16px;font-size:14px}.ally-hero-logo{width:96px;height:72px;margin-bottom:20px}.ally-hero h1{font-size:40px;line-height:48px;letter-spacing:-.8px}.ally-hero-actions{gap:12px}.ally-hero-actions .pill{padding:12px 16px;font-size:14px}.ally-section{padding-block:48px}.ally-section h2{font-size:26px;line-height:34px;letter-spacing:-.52px;margin:0 0 24px}.ally-product-track,.ally-recommendation-track{gap:16px}.ally-product-card{flex-basis:86%;max-width:365px;height:350px;padding:24px}.ally-product-copy strong{font-size:20px;line-height:28px}.ally-section-heading{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:24px}.ally-section-heading h2{margin:0}.ally-benefit-layout{grid-template-columns:minmax(0,1fr);gap:20px}.ally-benefit-tabs{flex-direction:row;border-right:0;border-bottom:1px solid #eaecf0;padding:0 0 12px}.ally-benefit-cards{grid-template-columns:1fr;gap:12px}.ally-benefit-card{padding:20px}.ally-benefit-card h3{font-size:22px;line-height:30px}.ally-stores .allies-location-layout{grid-template-columns:minmax(0,1fr);gap:20px}.ally-stores .allies-map{height:300px;min-height:0}.ally-stores .allies-store-copy strong{font-size:18px;line-height:26px}.ally-recommendation{flex-basis:86%;max-width:365px}.ally-stores{scroll-margin-top:96px}.ally-hero[data-logo-photo=true] .ally-hero-photo{inset:8% 8% auto auto;width:54%;height:35%}}
     @media(prefers-reduced-motion:reduce){#ally-detail-page *{transition:none!important;scroll-behavior:auto!important}}
+    /* Home móvil — Figma 1704:249: carrusel proporcional, banner fijo e indicadores en el espacio entre ambos. */
+    @media(max-width:760px){
+      .promotions,.promotion-viewport,.promotion-track,.promotion{height:auto;aspect-ratio:968/408}
+      .promotion-viewport{width:100%;border-radius:8px}
+      .promotion-track,.promotion{height:100%;aspect-ratio:auto}
+      .carousel-dots{bottom:-16px;width:auto;height:8px;gap:12px;padding:0;border-radius:0;background:transparent;backdrop-filter:none}
+      .carousel-dots button{flex:none;width:8px;height:8px;border-radius:4px!important}
+    }
 </style>
 </head>
 <body id="inicio">
