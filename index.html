@@ -1043,6 +1043,21 @@
       .carousel-dots{bottom:-16px;width:auto;height:8px;gap:12px;padding:0;border-radius:0;background:transparent;backdrop-filter:none}
       .carousel-dots button{flex:none;width:8px;height:8px;border-radius:4px!important}
     }
+    /* Carrusel promocional móvil: banner de 250 px con arte y copy adaptados. */
+    @media(max-width:760px){
+      .promotions,.promotion-viewport,.promotion-track,.promotion{height:250px;aspect-ratio:auto}
+      .promotion-viewport{width:100%;border-radius:8px}
+      .promotion-track,.promotion{height:100%}
+      .promotion-artwork,.promotion.primax:first-child .promotion-artwork{left:50%;top:0;width:968px;height:408px;transform:translateX(-50%) scale(var(--promotion-scale));transform-origin:top left}
+      .promotion-copy,.promotion.primax:first-child .promotion-copy{left:20px;top:18px;width:calc(100% - 40px);max-width:none;gap:10px;transform:none}
+      .promotion-copy h1,.promotion-copy h3{font-size:24px;line-height:30px;white-space:normal;max-width:260px}
+      .promotion-copy p{max-width:230px;font-size:13px;line-height:19px}
+      .primax-logo{transform:scale(.8);transform-origin:left top;margin-bottom:-16px}
+      .promotion-copy .yellow-button{padding:9px 18px;font-size:15px;line-height:22px}
+      .puntosmania-image{width:100%;height:100%;object-fit:cover}
+      .carousel-dots{bottom:8px;width:auto;height:14px;padding:4px;gap:4px;border-radius:12px;background:rgba(255,255,255,.9)}
+      .carousel-dots button{width:6px;height:6px}
+    }
 </style>
 </head>
 <body id="inicio">
@@ -1698,7 +1713,7 @@
     const promotionTrack=$('#promotion-track');
     ['primax','puntosmania','primax'].forEach((type,i)=>{const slide=document.createElement('article');slide.className='promotion '+type;slide.setAttribute('aria-label',type==='puntosmania'?'Ofertas especiales de Puntosmanía':'Tanquea y Acumula Puntos');slide.innerHTML=type==='puntosmania'?'<img class="puntosmania-image" src="assets/figma-3bec5.a8e4f48ef0a6.webp" alt="Ofertas especiales de Puntosmanía. Ver todas las ofertas. Consulta términos y condiciones aquí.">':(i===0?primaxMarkup().replace('assets/figma-2bcb6.7778a6ed9d5f.svg','assets/new-49822.32d6bed4978d.svg').replace('assets/figma-e79fe.0e95dc303fee.svg','assets/new-83347.9486d890c3bb.svg'):primaxMarkup().replace('<h1>','<h3>').replace('</h1>','</h3>'));slide.querySelector('.yellow-button')?.replaceWith(Object.assign(document.createElement('a'),{className:'yellow-button',href:'#marcas',textContent:'Ver estaciones'}));promotionTrack.append(slide);});
     const slides=$$('.promotion'),dots=$$('.carousel-dots button'),promotionViewport=$('.promotion-viewport');let promotionIndex=0;
-    function positionPromotion(){promotionViewport.style.setProperty('--promotion-scale',promotionViewport.clientWidth/968);promotionTrack.style.transform=`translateX(-${promotionIndex*(promotionViewport.clientWidth+48)}px)`;}
+    function positionPromotion(){promotionViewport.style.setProperty('--promotion-scale',matchMedia('(max-width:760px)').matches?250/408:promotionViewport.clientWidth/968);promotionTrack.style.transform=`translateX(-${promotionIndex*(promotionViewport.clientWidth+48)}px)`;}
     function setPromotion(index){promotionIndex=(index+slides.length)%slides.length;slides.forEach((s,i)=>{s.inert=i!==promotionIndex;s.setAttribute('aria-hidden',String(i!==promotionIndex));});dots.forEach((d,i)=>d.setAttribute('aria-current',String(i===promotionIndex)));positionPromotion();}
     dots.forEach((d,i)=>d.addEventListener('click',()=>setPromotion(i)));
     promotionViewport.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setPromotion(promotionIndex+(e.key==='ArrowRight'?1:-1));}});
