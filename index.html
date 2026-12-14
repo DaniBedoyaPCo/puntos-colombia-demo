@@ -2547,15 +2547,6 @@
     window.addEventListener('resize',()=>{positionPromotion();rewardPosition=Math.min(rewardWindow.scrollLeft,rewardLimit());});
     document.fonts.ready.then(positionPromotion);
 
-    // Mantiene el orden de lectura y de teclado del frame móvil y restaura el de escritorio.
-    const rewardSection=$('.rewards'),rewardCarousel=$('.reward-carousel'),converterSection=$('.shop-converter');
-    function syncHomeSectionOrder(){
-      const sections=compactHome.matches?[educationSection,converterSection,rewardCarousel,appSection]:[rewardCarousel,converterSection,educationSection,appSection];
-      rewardSection.append(...sections);
-      requestEducationLayout();
-    }
-    compactHome.addEventListener('change',syncHomeSectionOrder);syncHomeSectionOrder();
-
     const footerGroups=$$('.footer-group');
     footerGroups.forEach((group,i)=>{
       const heading=$('h3',group),button=document.createElement('button');
