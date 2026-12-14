@@ -396,7 +396,7 @@
       .search-retry{min-height:48px}
     }
 
-    /* Calculadora de Puntos · Figma 1912:10995 / 1912:10997 / 1912:11275. */
+    /* Conversor de Puntos · Figma 2131:24123 / 1912:10996. */
     .shop-converter{position:relative;width:calc(100% - 2*var(--gutter) + 1px);max-width:1217px}
     .shop-board{position:relative;width:100%;aspect-ratio:1217/669;border:1px solid var(--border);border-radius:16px;background:#fff;isolation:isolate}
     .shop-ring{position:absolute;inset:0;pointer-events:none}
@@ -405,42 +405,49 @@
     .shop-tile img,.shop-product img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill}
     .shop-board:is([data-motion=entering],[data-motion=exiting]) .shop-tile{will-change:opacity,translate,scale}
     .shop-catalog,.shop-center{position:absolute;inset:0}
-    .shop-copy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:510px;max-width:calc(100% - 40px);text-align:center;z-index:2}
-    .shop-board[data-mode=idle] .shop-copy{width:525px}
-    .shop-calculator{--dial-size:clamp(144px,16vw,227px);color:var(--ink)}
-    .shop-calculator-intro{max-width:525px;min-height:48px;margin:calc(var(--dial-size) * -.141) auto 0;font-size:16px;line-height:24px}
-    .shop-calculator-instruction img{width:375px;max-width:100%;height:1px;margin-inline:auto}
-    .shop-calculator-instruction p{margin-top:8px;font-size:16px;line-height:24px;font-weight:500}
-    .shop-dial{position:relative;width:var(--dial-size);aspect-ratio:1;margin-inline:auto}
-    .shop-dial>img{width:100%;height:auto;pointer-events:none}
-    .shop-dial-progress{position:absolute;inset:0;pointer-events:none}
-    .shop-dial-progress img{position:absolute;left:calc(var(--x) * 100% / 227);top:calc(var(--y) * 100% / 227);width:calc(var(--size) * 100% / 227);height:auto}
-    .shop-dial-fill{transform:scaleX(-1)}
-    .shop-dial[data-stop="0"] .shop-dial-progress,.shop-dial:not([data-stop="0"]) .shop-dial-thumb,.shop-dial:not([data-stop="1"]) .shop-dial-low,.shop-dial:not([data-stop="2"]) .shop-dial-high{display:none}
-    #shop-calculator-title{position:absolute;inset:0;display:grid;align-content:center;color:#344054;font-size:clamp(18px,1.8vw,24px);line-height:32px;letter-spacing:0;pointer-events:none}
-    #shop-calculator-title span:last-child{color:#7d45f4;font-size:16px;line-height:24px}
-    .shop-dial-control{position:absolute;inset:0;width:100%;height:85%;margin:0;opacity:0;cursor:grab;touch-action:none}
-    .shop-dial-control:active{cursor:grabbing}
-    .shop-dial-thumb{position:absolute;left:14.1%;top:74.9%;width:16px;height:16px;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;background:#7d45f4;box-shadow:0 1px 4px #10182840;pointer-events:none}
-    .shop-dial:not([data-pointer]):has(.shop-dial-control:focus-visible){outline:2px solid #6821d9;outline-offset:3px;border-radius:50%}
+    .shop-copy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(525px,44%);text-align:center;z-index:2}
+    .shop-calculator{display:flex;flex-direction:column;align-items:center;gap:24px;width:100%;color:var(--ink)}
+    .shop-calculator h2{font-size:clamp(20px,2vw,24px);line-height:32px;letter-spacing:0;font-weight:700;color:#344054}
+    .shop-calculator h2 span,.shop-amount strong{color:#7d45f4}
+    .shop-calculator h2 span{display:block}
+    .shop-calculator-heading{display:grid;justify-items:center;gap:10px}
+    .shop-mobile-intro,.shop-mobile-ellipsis{display:none}
+    .shop-slider-chevron{height:16px}
+    .shop-board:is([data-motion=entering],[data-motion=visible]) .shop-slider-chevron img{animation:shop-chevron 1600ms ease-out infinite}
+    @keyframes shop-chevron{0%,100%{translate:0 0}50%{translate:0 -10px}}
+    .shop-calculator-intro{font-size:16px;line-height:24px}
+    .shop-slider{position:relative;width:100%;height:18px;border-radius:50px;--shop-fill:0%}
+    .shop-slider[data-stop="1"]{--shop-fill:21.56%}
+    .shop-slider[data-stop="2"]{--shop-fill:47.1%}
+    .shop-slider-idle{width:100%;height:18px}
+    .shop-slider-track{position:absolute;inset:0;border:1px solid var(--border);border-radius:inherit;pointer-events:none}
+    .shop-slider-fill{position:absolute;inset:-1px auto -1px -1px;width:var(--shop-fill);border:1px solid #ab8eff;border-radius:inherit;background:#7d45f4;transition:width 500ms var(--shop-easing,ease-in)}
+    .shop-slider-ticks{position:absolute;inset:0 11px;display:flex;align-items:center;justify-content:space-between}
+    .shop-slider-thumb{position:absolute;right:-1px;top:-1px}
+    .shop-slider[data-stop="0"] .shop-slider-thumb{visibility:hidden}
+    .shop-slider[data-dragging] .shop-slider-fill{transition:none}
+    .shop-slider-control,.shop-slider-hit-area{position:absolute;inset:-13px 0;width:100%;height:44px}
+    .shop-slider-control{margin:0;opacity:0;pointer-events:none}
+    .shop-slider-hit-area{cursor:grab;touch-action:pan-y}
+    .shop-slider-hit-area:active{cursor:grabbing}
+    .shop-slider:not([data-pointer]):has(.shop-slider-control:focus-visible){outline:2px solid #6821d9;outline-offset:4px}
+    .shop-amount{color:#344054;font-size:20px;line-height:30px;font-weight:600}
+    .shop-amount strong{font-weight:inherit}
     .shop-board[data-active=true]{border:0}
     .shop-board[data-active=true] .shop-ring{display:none}
     .shop-board[data-active=true] .shop-catalog{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:16px}
-    .shop-board[data-active=true] .shop-center{position:relative;inset:auto;grid-column:3/span 5;grid-row:2/span 3;border:1px solid var(--border);border-radius:16px;background:#fff;min-width:0}
+    .shop-products{display:contents}
+    .shop-board[data-active=true] .shop-center{position:relative;inset:auto;grid-column:3/span 5;grid-row:2/span 3;display:grid;grid-template-rows:auto minmax(0,1fr);gap:12px;min-width:0;padding-bottom:3px}
+    .shop-board[data-active=true] .shop-copy{position:relative;inset:auto;transform:none;width:100%;border:1px solid var(--border);border-radius:16px;background:#fff}
+    .shop-board[data-active=true] .shop-calculator{height:96px;justify-content:center;gap:16px;padding:8px clamp(16px,2.3vw,32px)}
+    .shop-board:is([data-mode=detail],[data-stop="2"]) .shop-calculator{height:98px;gap:0}
+    .shop-calculator-instruction{display:grid;place-content:center;justify-items:center;gap:8px;padding:16px;text-align:center;font-size:16px;line-height:24px;font-weight:500}
+    .shop-calculator-instruction p{max-width:349px}
     .shop-product{position:relative;grid-column:var(--column);grid-row:var(--row);min-width:0;min-height:0;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:0 4px 8px -2px #1018281a,0 2px 4px -2px #1018280f;transition:border-color .2s ease-in,background .2s ease-in,box-shadow .2s ease-in}
     .shop-product:hover{border-color:#9e77ed;box-shadow:0 2px 6px #1018281a}
     .shop-product[aria-pressed=true]{border-color:#ab8eff;background:#f8f7ff}
     .shop-product:focus-visible,.shop-results button:focus-visible{outline:3px solid #6821d9;outline-offset:3px;z-index:2}
-    .shop-results{position:absolute;inset:0;border-radius:inherit}
-    /* En el detalle, el encabezado devuelve el foco al dial. */
-    .shop-board[data-mode=detail] .shop-center{border:0;background:transparent}
-    .shop-board[data-mode=detail] .shop-copy{left:0;top:0;transform:none;width:100%;max-width:none}
-    .shop-detail-summary{width:100%;height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:8px 12px;border:1px solid var(--border);border-radius:16px;background:#fff;color:#344054;font-size:20px;line-height:30px;font-weight:600}
-    .shop-detail-summary strong{color:#7d45f4;font-weight:inherit}
-    .shop-detail-summary img{margin-top:-6px}
-    .shop-board[data-mode=detail] .shop-results{top:74px}
-    .shop-board[data-mode=detail] .shop-feature{border:1px solid var(--border)}
-    @media(min-width:1101px){.shop-feature .shop-product-details{max-width:calc(100% + 32px);flex-shrink:0}}
+    .shop-results,.shop-calculator-instruction{position:relative;border:1px solid var(--border);border-radius:16px;background:#fff}
     .shop-feature{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:16px;padding:24px 32px}
     .shop-feature:focus-visible{outline:3px solid #6821d9;outline-offset:3px}
     .shop-feature-image{position:absolute}
@@ -451,6 +458,12 @@
     .shop-product-details p{color:#d0d5dd}
     .shop-product-price,.shop-redemption{flex:none}
     .shop-seller{width:40px;height:40px;border-radius:50%;flex:none}
+    @media(min-width:1101px){
+      .shop-feature:not([data-generic=true]) .shop-product-details{width:100%;justify-content:space-between;gap:12px;flex-shrink:0}
+      .shop-feature:not([data-generic=true]) .shop-product-details>div{position:relative;border:0;padding-left:clamp(12px,1.4vw,20px)}
+      .shop-feature:not([data-generic=true]) .shop-product-details>div::before{content:"";position:absolute;left:0;top:50%;translate:0 -50%;height:43px;border-left:1px solid #d0d5dd}
+      .shop-product-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    }
     .shop-detail-toolbar{position:absolute;right:0;top:-56px;display:flex;justify-content:flex-end}
     .shop-gallery-tools{display:flex;align-items:center;gap:8px}
     .shop-gallery-tools>button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--border);border-radius:50%;background:#fff}
@@ -477,32 +490,49 @@
       .site-header.is-scrolled .primary-navigation{height:64px}
     }
     @media(min-width:761px) and (max-width:1100px){
-      .shop-board[data-mode=idle]{min-height:432px}
-      .shop-copy{width:90%}
+      .shop-board{min-height:432px}
       .shop-feature{padding:20px 16px}.shop-product-details{display:grid;grid-template-columns:32px 1fr 1fr;gap:4px 8px;font-size:12px;line-height:18px}
       .shop-seller{width:32px;height:32px}.shop-product-identity{grid-column:2/span 2}.shop-product-price{grid-column:2}
       .shop-product-details h3,.shop-product-details strong{font-size:12px;line-height:18px}.shop-product-details>div{border:0;padding:0}
     }
     @media(max-width:760px){
-      .shop-converter{width:calc(100% - 40px)}
-      .shop-board{aspect-ratio:auto;min-height:470px;overflow:hidden}
-      .shop-board[data-mode=idle]{min-height:max(470px,calc(50vw + 240px))}
-      .shop-board[data-mode=idle] .shop-copy{width:calc(100% - 32px)}
-      .shop-calculator{--dial-size:160px}
-      .shop-ring{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,auto);align-content:space-between;gap:12px;inset:20px}
-      .shop-tile{position:relative;left:auto;top:auto;width:100%;border-radius:12px}.shop-tile:nth-child(n+9){display:none}
-      .shop-copy{width:calc(100% - 32px);max-width:none}
-      .shop-board[data-active=true]{min-height:0;overflow:visible}
-      .shop-board[data-active=true] .shop-catalog{position:relative;inset:auto;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;gap:12px;align-items:start}
-      .shop-board[data-active=true] .shop-center{position:sticky;top:120px;grid-column:1/-1;grid-row:1;height:clamp(380px,52svh,440px);z-index:3;box-shadow:0 4px 8px #10182814}
-      .shop-board[data-mode=detail] .shop-center{box-shadow:none}
-      .shop-detail-summary{height:64px}
-      .shop-board[data-mode=detail] .shop-results{top:76px;box-shadow:0 4px 8px #10182814}
-      .shop-product{grid-column:auto;grid-row:auto;aspect-ratio:1;border-radius:12px}
-      .shop-feature-image{inset:0!important;width:100%!important;height:78%!important;object-fit:contain!important;object-position:center!important;padding:12px!important}
-      .shop-feature{padding:24px 16px}.shop-product-details{width:100%;display:grid;grid-template-columns:32px 1fr 1fr;gap:8px;font-size:12px;line-height:18px}
-      .shop-seller{width:32px;height:32px}.shop-product-identity{grid-column:2/span 2}.shop-product-price{grid-column:2}
-      .shop-product-details>div{padding:0;border:0}.shop-product-details h3,.shop-product-details strong{font-size:12px;line-height:18px}
+      .shop-converter{width:calc(100% - 32px);max-width:480px}
+      .shop-board{aspect-ratio:auto;border-radius:8px}
+      .shop-board[data-mode=ready]{padding:16px;background:#98a2b3e6}
+      .shop-board[data-active=true] .shop-catalog,.shop-board[data-active=true] .shop-center{position:relative;inset:auto;display:flex;flex-direction:column;gap:24px;padding:0;min-width:0}
+      .shop-board[data-mode=detail] :is(.shop-catalog,.shop-center){gap:16px}
+      .shop-mobile-intro{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(100%,304px);margin-inline:auto;text-align:center}
+      .shop-mobile-intro h2{color:#fff;font-size:20px;line-height:30px;letter-spacing:0}
+      .shop-mobile-intro h2 span{color:#7d45f4}
+      .shop-mobile-intro p{color:#f2f4f7;font-size:14px;line-height:20px}
+      .shop-mobile-ellipsis{display:inline}
+      .shop-board[data-active=true] .shop-copy{width:auto;border-radius:8px;border-color:#eaecf0;background:#f8f7ff}
+      .shop-board[data-mode=ready] .shop-copy{margin-inline:-7px;border-color:#f9fafb;background:#98a2b3eb;box-shadow:0 4px 8px -2px #1018281a,0 2px 4px -2px #1018280f}
+      .shop-board[data-active=true] .shop-calculator{height:90px;justify-content:flex-start;align-items:stretch;gap:12px;padding:12px}
+      .shop-amount{text-align:left;font-weight:700}
+      .shop-amount strong{color:#5e00cc}
+      .shop-board[data-mode=ready] .shop-amount,.shop-board[data-mode=ready] .shop-amount strong{color:#fff}
+      .shop-slider{height:24px;--shop-fill:21.2%}
+      .shop-slider[data-stop="1"]{--shop-fill:47.1%}
+      .shop-slider[data-stop="2"]{--shop-fill:calc(100% - 12px)}
+      .shop-slider-track{inset:8px 0}
+      .shop-slider-fill{width:calc(var(--shop-fill) + 8px)}
+      .shop-slider-thumb,.shop-slider[data-stop="0"] .shop-slider-thumb{z-index:1;width:24px;height:24px;right:-4px;top:50%;translate:0 -50%;visibility:visible}
+      .shop-slider-control,.shop-slider-hit-area{inset:-10px 0}
+      .shop-products{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity}
+      .shop-board[data-mode=ready] .shop-products{border-radius:8px}
+      .shop-product{flex:0 0 121px;width:121px;height:121px;border-radius:8px;scroll-snap-align:start}
+      .shop-product:focus-visible{outline-offset:-3px}
+      .shop-results{height:395px;border-radius:8px}
+      .shop-feature{padding:24px clamp(16px,8vw,32px);touch-action:pan-y}
+      .shop-feature-image{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;pointer-events:none}
+      .shop-product-details{width:100%;display:flex;justify-content:flex-start;gap:8px;font-size:14px;line-height:20px}
+      .shop-seller{width:40px;height:40px}
+      .shop-product-details>div{padding:0;border:0}
+      .shop-product-details :is(h3,strong){font-size:14px;line-height:20px}
+      .shop-product-details :is(.shop-product-price,.shop-redemption){display:none}
+      .shop-feature .shop-pages button{width:20px}
+      .shop-feature .shop-pages button:after{left:6px}
       .shop-demo-note{font-size:12px;line-height:18px}
       .ad-card{height:408px;width:100%;margin:0;padding:24px;align-items:flex-end;justify-content:flex-end;gap:17.134px;background:#7d45f4}
       .ad-photo{left:0;top:-18.19%;width:100%;height:128.67%;clip-path:none;object-fit:cover}
@@ -511,9 +541,11 @@
       .ad-card a{margin:0;font-size:clamp(16px,4.9vw,19.22px);line-height:29.898px}
       .ad-badge{top:24px;right:24px;left:auto;padding:2px 10px;font-size:14px;line-height:20px}
     }
-    @media(prefers-reduced-motion:reduce){.shop-product{transition:none}}
+    @media(prefers-reduced-motion:reduce){
+      .shop-product,.shop-slider-fill{transition:none}
+      .shop-board .shop-slider-chevron img{animation:none}
+    }
     @media(max-width:1100px){.shop-feature[data-generic=true] .shop-product-identity{grid-column:1/-1}.shop-feature[data-generic=true] .shop-product-price{grid-column:1/-1}}
-    @media(min-width:600px) and (max-width:760px){.shop-board[data-active=true] .shop-catalog{grid-template-columns:repeat(6,minmax(0,1fr))}}
     /* Capas del header: una experiencia activa y el resto desenfocado. */
     .site-header .utility-navigation{transition:filter .2s ease,opacity .2s ease,height .24s ease,visibility .24s ease}
     .site-header :is(.logo,.login,.nav-trigger,.nav-link,.mobile-account,.mobile-menu-button){transition:filter .2s ease,opacity .2s ease,background .2s ease}
@@ -1175,12 +1207,12 @@
     </section>
     <section class="shop-converter container" id="ofertas" aria-label="Explora productos con tus Puntos" data-figma-node="2131:24123">
       <div class="shop-detail-toolbar" hidden><div class="shop-gallery-tools" role="group" aria-label="Controles de fotos" hidden><button type="button" class="shop-previous" aria-label="Foto anterior"><img src="assets/new-926ea.b445ddffa808.svg" alt=""></button><button type="button" class="shop-photo-toggle" aria-label="Pausar fotos" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><button type="button" class="shop-next" aria-label="Siguiente foto"><img src="assets/new-926ea.b445ddffa808.svg" alt=""></button></div></div>
-      <div class="shop-board" data-active="false" data-mode="idle">
+      <div class="shop-board" data-active="false" data-mode="idle" data-stop="0">
         <div class="shop-ring" aria-hidden="true">
           <span class="shop-tile shop-tile--compact" style="--x:4.513041%;--y:45.101167%" data-figma-node="1912:10974"><img src="assets/update-47559.6748f232f85f.webp" alt="" style="object-fit:cover"></span>
           <span class="shop-tile" style="--x:16.272875%;--y:32.005431%" data-figma-node="1912:10975"><img src="assets/update-6300d.c843d341f973.webp" alt="" style="object-fit:cover"></span>
           <span class="shop-tile" style="--x:32.720220%;--y:8.190863%" data-figma-node="1912:10976"><img src="assets/update-cd52b.3641d1f11ac8.webp" alt="" style="left:1.92%;top:1.72%;width:96.43%;height:96.43%"></span>
-          <span class="shop-tile shop-tile--compact" style="--x:20.878216%;--y:76.614175%" data-figma-node="1912:10977"><img src="assets/update-7a465.f279a80d687b.webp" alt="" style="object-fit:cover" style="object-fit:cover"></span>
+          <span class="shop-tile shop-tile--compact" style="--x:20.878216%;--y:76.614175%" data-figma-node="1912:10977"><img src="assets/update-7a465.f279a80d687b.webp" alt="" style="object-fit:cover"></span>
           <span class="shop-tile shop-tile--compact" style="--x:80.088637%;--y:8.190863%" data-figma-node="1912:10978"><img src="assets/update-1b083.bcc572a0aca2.webp" alt="" style="left:6.55%;top:-8.23%;width:87.97%;height:116.2%"></span>
           <span class="shop-tile" style="--x:44.562304%;--y:76.614175%" data-figma-node="1912:10979"><img src="assets/update-3b38a.b16bd9e2977e.png" alt="" style="left:9.17%;top:8.18%;width:82.38%;height:82.38%"></span>
           <span class="shop-tile shop-tile--compact" style="--x:56.404388%;--y:72.071918%" data-figma-node="1912:10980"><img src="assets/update-0e2c7.d047a618fd3c.webp" alt="" style="left:7.82%;top:7.13%;width:85.7%;height:85.7%"></span>
@@ -1197,31 +1229,35 @@
           <span class="shop-tile shop-tile--compact" style="--x:68.246472%;--y:3.648753%" data-figma-node="1912:10991"><img src="assets/update-6502d.c817c3b527a7.webp" alt="" style="object-fit:cover"></span>
         </div>
         <div class="shop-catalog"><div class="shop-center">
+          <div class="shop-mobile-intro" data-figma-node="2177:15875">
+            <div>
+              <h2>¡Descubre que puedes comprar con <span>tus Puntos!</span></h2>
+              <p>Desliza y descubre tus opciones.</p>
+            </div>
+            <span class="shop-slider-chevron" aria-hidden="true"><img src="assets/shop-slider-chevron-mobile.4def819488ed.svg" alt="" width="32" height="17"></span>
+          </div>
           <div class="shop-copy">
             <div class="shop-calculator">
-              <div class="shop-dial" data-stop="0" data-figma-node="1912:10953">
-                <img src="assets/shop-calculator-dial.b21034d02027.svg" alt="" width="227" height="227">
-                <div class="shop-dial-progress" aria-hidden="true">
-                  <img class="shop-dial-fill shop-dial-low" src="assets/shop-dial-5000.1745c020fabd.svg" alt="" style="--x:0;--y:85.4;--size:47.17">
-                  <img class="shop-dial-fill shop-dial-high" src="assets/shop-dial-50000.b30259deda0c.svg" alt="" style="--x:0;--y:.749;--size:113.5">
-                  <img src="assets/shop-dial-tick.cd2dc110dae6.svg" alt="" style="--x:30;--y:168;--size:4">
-                  <img src="assets/shop-dial-tick.cd2dc110dae6.svg" alt="" style="--x:15;--y:136;--size:4">
-                  <img class="shop-dial-high" src="assets/shop-dial-tick.cd2dc110dae6.svg" alt="" style="--x:13;--y:99;--size:4">
-                  <img class="shop-dial-high" src="assets/shop-dial-tick.cd2dc110dae6.svg" alt="" style="--x:24;--y:63;--size:4">
-                  <img class="shop-dial-high" src="assets/shop-dial-tick.cd2dc110dae6.svg" alt="" style="--x:52;--y:32;--size:4">
-                  <img class="shop-dial-low" src="assets/shop-dial-marker.1a74e4f196c6.svg" alt="" style="--x:6;--y:92;--size:18">
-                  <img class="shop-dial-high" src="assets/shop-dial-marker.1a74e4f196c6.svg" alt="" style="--x:84;--y:7.5;--size:18">
-                </div>
-                <h2 id="shop-calculator-title"><span>Calculadora</span><span>de Puntos</span></h2>
-                <input class="shop-dial-control" type="range" min="0" max="2" step="1" value="0" aria-label="Cantidad de Puntos" aria-valuetext="Sin cantidad seleccionada" aria-describedby="shop-calculator-keyboard shop-catalog-note">
-                <span class="shop-dial-thumb" aria-hidden="true"></span>
+              <div class="shop-calculator-heading">
+                <h2 id="shop-calculator-title">¡Descubre que puedes comprar con <span>tus puntos!</span></h2>
+                <span class="shop-slider-chevron" aria-hidden="true"><img src="assets/shop-slider-chevron.24ba7076aba4.svg" alt="" width="32" height="17"></span>
               </div>
-              <p class="shop-calculator-intro">Mueve el indicador y descubre qué puedes comprar con tus Puntos.</p>
-              <div class="shop-calculator-instruction" hidden><img src="assets/shop-calculator-divider.deb36c26c09f.svg" alt="" width="375" height="1"><p>Haz clic en un producto para conocer más.</p></div>
-              <span id="shop-calculator-keyboard" class="sr-only">Usa las flechas para elegir entre 5.000 y 50.000 Puntos. Pulsa Inicio para volver a la calculadora.</span>
+              <p class="shop-amount" hidden>Si tienes <strong></strong> Puntos<span class="shop-mobile-ellipsis" aria-hidden="true">...</span></p>
+              <div class="shop-slider" data-stop="0" data-figma-node="2219:17058">
+                <img class="shop-slider-idle" src="assets/shop-slider-track.2eb8ef1f37a5.svg" alt="" width="525" height="18">
+                <div class="shop-slider-track" aria-hidden="true" hidden>
+                  <div class="shop-slider-fill"><img class="shop-slider-thumb" src="assets/shop-slider-thumb.1931792ce2b1.svg" alt="" width="18" height="18"></div>
+                  <div class="shop-slider-ticks"></div>
+                </div>
+                <input class="shop-slider-control" type="range" min="0" max="2" step="1" value="0" aria-label="Cantidad de Puntos" aria-valuetext="Sin cantidad seleccionada" aria-describedby="shop-calculator-keyboard shop-catalog-note">
+                <span class="shop-slider-hit-area" aria-hidden="true"></span>
+              </div>
+              <p class="shop-calculator-intro">Desliza para elegir una cantidad y descubrir tus opciones.</p>
+              <span id="shop-calculator-keyboard" class="sr-only">Usa las flechas para elegir entre 5.000 y 100.000 Puntos. Pulsa Inicio para volver al estado inicial.</span>
+              <span id="shop-mobile-calculator-keyboard" class="sr-only">Usa las flechas para cambiar la cantidad. Pulsa Inicio para volver a 1000 Puntos.</span>
             </div>
-            <button class="shop-detail-summary" type="button" aria-label="Volver a la calculadora de Puntos" hidden><span>Si tienes <strong></strong> Puntos</span><img src="assets/shop-calculator-chevron.64260fcce6c0.svg" alt="" width="24" height="24"></button>
           </div>
+          <div class="shop-calculator-instruction" hidden><img src="assets/shop-product-cursor.621c15d0fea8.svg" alt="" width="40" height="40"><p>Haz clic sobre cualquier producto para ver información relevante</p></div>
           <div class="shop-results" hidden>
             <article class="shop-feature" id="shop-product-detail" tabindex="-1" role="region" aria-labelledby="shop-product-name">
               <img class="shop-feature-image" src="assets/update-68df0.9523a941777d.webp" alt="">
@@ -1230,7 +1266,7 @@
             </article>
 
           </div>
-        </div></div>
+        </div><div class="shop-products" role="group" aria-label="Productos del conversor"></div></div>
         <p id="shop-status" class="shop-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
       <p class="shop-demo-note" id="shop-catalog-note">Catálogo de demostración. Los valores son ejemplos. Algunos productos requieren Puntos + dinero.</p>
@@ -1808,77 +1844,124 @@
 
     // Catálogo local autorizado como demostración. Tres fichas y sus galerías provienen de Figma.
     const shopBoard=$('.shop-board'),shopCopy=$('.shop-copy'),shopResults=$('.shop-results'),shopStatus=$('#shop-status');
-    const shopProducts=[{"id":"adidas","name":"Tenis adidas Grand Court Alpha","points":1000,"category":"Moda","image":"assets/shop-2c106.d7b05adbaae2.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":1,"row":1,"figmaNode":"1429:15045","photos":[{"src":"assets/update-efc67.cc87e90a7962.webp","style":"inset:0;width:100%;height:100%;object-fit:cover"},{"src":"assets/shop-0d51e.8b93b2706be7.webp","style":"inset:0;width:100%;height:100%;object-fit:cover"},{"src":"assets/shop-53f57.b0c6aa15197f.webp","style":"inset:0;width:100%;height:100%;object-fit:cover"}],"seller":"Adidas","logo":"assets/update-d07db.9ae5f5065d03.png","cash":200000,"earned":560,"pointsOnly":5000},{"id":"item-1","name":"Sartén grill","points":500,"category":"Cocina","image":"assets/update-7a465.f279a80d687b.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":2,"row":1,"figmaNode":"1429:15046","photos":[{"src":"assets/update-7a465.f279a80d687b.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-2","name":"Nevera","points":1000,"category":"Electrodomésticos","image":"assets/shop-1afa9.c34d4cc62758.webp","crop":"left:4.46%;top:0.27%;width:100%;height:100%;object-fit:fill","column":3,"row":1,"figmaNode":"1429:15047","photos":[{"src":"assets/shop-1afa9.c34d4cc62758.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-3","name":"Gafas deportivas","points":750,"category":"Deporte","image":"assets/update-8410a.5fb395a50865.webp","crop":"left:5.44%;top:-10.35%;width:90.48%;height:120.63%;object-fit:fill","column":4,"row":1,"figmaNode":"1429:15048","photos":[{"src":"assets/update-8410a.5fb395a50865.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-4","name":"Licuadora","points":750,"category":"Cocina","image":"assets/update-35813.cc8a02f6a726.webp","crop":"left:2.16%;top:-0.64%;width:100%;height:100%;object-fit:fill","column":5,"row":1,"figmaNode":"1429:15049","photos":[{"src":"assets/update-35813.cc8a02f6a726.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-5","name":"Celular","points":1000,"category":"Tecnología","image":"assets/update-94f68.aeb523cef2fa.webp","crop":"left:18.35%;top:4.54%;width:64.01%;height:89.59%;object-fit:fill","column":6,"row":1,"figmaNode":"1429:15050","photos":[{"src":"assets/update-94f68.aeb523cef2fa.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-6","name":"Termo","points":500,"category":"Hogar","image":"assets/update-afac3.96c4ccf89ab2.webp","crop":"left:0.67%;top:6.1%;width:99.86%;height:87.38%;object-fit:fill","column":7,"row":1,"figmaNode":"1429:15051","photos":[{"src":"assets/update-afac3.96c4ccf89ab2.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-7","name":"Sofá","points":1000,"category":"Hogar","image":"assets/shop-74448.dd58a340d70b.webp","crop":"left:7.75%;top:7.03%;width:84.58%;height:84.58%;object-fit:fill","column":8,"row":1,"figmaNode":"1429:15052","photos":[{"src":"assets/shop-74448.dd58a340d70b.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-8","name":"Prensa francesa","points":500,"category":"Cocina","image":"assets/shop-81a88.d0213b95a6a1.png","crop":"left:14.61%;top:13.9%;width:71.79%;height:71.79%;object-fit:fill","column":9,"row":1,"figmaNode":"1429:15053","photos":[{"src":"assets/shop-81a88.d0213b95a6a1.png","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-9","name":"Camisa","points":750,"category":"Moda","image":"assets/shop-65258.71c0b0bd8c30.png","crop":"left:8.32%;top:-8.5%;width:83.71%;height:125.57%;object-fit:fill","column":1,"row":2,"figmaNode":"1429:15054","photos":[{"src":"assets/shop-65258.71c0b0bd8c30.png","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-10","name":"Botas","points":750,"category":"Moda","image":"assets/shop-f0dc8.17f2fceac1f8.webp","crop":"left:-4.14%;top:-3.21%;width:113.72%;height:113.72%;object-fit:fill","column":2,"row":2,"figmaNode":"1429:15055","photos":[{"src":"assets/shop-f0dc8.17f2fceac1f8.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"sony","name":"Control DualSense PS5","points":1000,"category":"Tecnología","image":"assets/update-b0519.264346dfcc55.webp","crop":"left:5.58%;top:20.38%;width:90.04%;height:59.01%;object-fit:fill","column":8,"row":2,"figmaNode":"1429:15075","photos":[{"src":"assets/update-68df0.9523a941777d.webp","style":"left:13.46%;top:0;width:73.16%;height:99.92%;object-fit:fill"},{"src":"assets/shop-4a8dc.51de05eb7992.png","style":"inset:0;width:100%;height:100%;object-fit:cover"},{"src":"assets/shop-43918.0bb255bcc4f9.webp","style":"inset:0;width:100%;height:100%;object-fit:cover"}],"seller":"Sony","logo":"assets/update-bdad3.baecdafc54a2.png","cash":200000,"earned":560,"pointsOnly":5000},{"id":"item-12","name":"Pinturas","points":500,"category":"Arte","image":"assets/shop-fcbb4.554ca82b7ad9.webp","crop":"left:14.61%;top:13.9%;width:71.79%;height:71.79%;object-fit:fill","column":9,"row":2,"figmaNode":"1429:15076","photos":[{"src":"assets/shop-fcbb4.554ca82b7ad9.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-13","name":"Balón de baloncesto","points":500,"category":"Deporte","image":"assets/shop-863d7.1cf4c8f94f6e.webp","crop":"left:22.09%;top:21.41%;width:56.47%;height:56.47%;object-fit:fill","column":1,"row":3,"figmaNode":"1429:15077","photos":[{"src":"assets/shop-863d7.1cf4c8f94f6e.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-14","name":"Gorra","points":500,"category":"Moda","image":"assets/update-1b083.bcc572a0aca2.webp","crop":"left:6.55%;top:-8.23%;width:87.97%;height:116.2%;object-fit:fill","column":2,"row":3,"figmaNode":"1429:15078","photos":[{"src":"assets/update-1b083.bcc572a0aca2.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-15","name":"Carpa","points":750,"category":"Aire libre","image":"assets/update-e14e1.a71cdf4843c2.webp","crop":"left:8.73%;top:8.06%;width:83.72%;height:83.72%;object-fit:fill","column":8,"row":3,"figmaNode":"1429:15079","photos":[{"src":"assets/update-e14e1.a71cdf4843c2.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-16","name":"Mouse","points":750,"category":"Tecnología","image":"assets/update-6300d.c843d341f973.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":9,"row":3,"figmaNode":"1429:15080","photos":[{"src":"assets/update-6300d.c843d341f973.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-17","name":"Cafetera","points":1000,"category":"Cocina","image":"assets/update-ad312.7eab5bbe0b9f.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":1,"row":4,"figmaNode":"1429:15081","photos":[{"src":"assets/update-ad312.7eab5bbe0b9f.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-18","name":"Taza","points":500,"category":"Hogar","image":"assets/shop-4b525.c8849b5e6169.webp","crop":"left:-2.91%;top:-40.74%;width:115.81%;height:144.77%;object-fit:fill","column":2,"row":4,"figmaNode":"1429:15082","photos":[{"src":"assets/shop-4b525.c8849b5e6169.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-19","name":"Cuna","points":1000,"category":"Bebés","image":"assets/shop-f3e29.8c35f7895e06.webp","crop":"left:6.75%;top:5.79%;width:87.43%;height:87.43%;object-fit:fill","column":8,"row":4,"figmaNode":"1429:15083","photos":[{"src":"assets/shop-f3e29.8c35f7895e06.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-20","name":"Juego de mesa","points":500,"category":"Juegos","image":"assets/shop-1f52f.a01eb05858b3.webp","crop":"left:4.18%;top:4.74%;width:92.39%;height:92.39%;object-fit:fill","column":9,"row":4,"figmaNode":"1429:15084","photos":[{"src":"assets/shop-1f52f.a01eb05858b3.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-21","name":"Lámpara","points":500,"category":"Hogar","image":"assets/update-2d45d.04f490de8f2d.png","crop":"left:3.97%;top:3.39%;width:92.45%;height:92.45%;object-fit:fill","column":1,"row":5,"figmaNode":"1429:15085","photos":[{"src":"assets/update-2d45d.04f490de8f2d.png","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-22","name":"Chaqueta","points":750,"category":"Moda","image":"assets/update-cd52b.3641d1f11ac8.webp","crop":"left:1.92%;top:1.72%;width:96.43%;height:96.43%;object-fit:fill","column":2,"row":5,"figmaNode":"1429:15086","photos":[{"src":"assets/update-cd52b.3641d1f11ac8.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-23","name":"Portátil","points":1000,"category":"Tecnología","image":"assets/update-513a4.dc69ce2b1cf3.webp","crop":"left:-2.85%;top:13.7%;width:106.67%;height:72.05%;object-fit:fill","column":3,"row":5,"figmaNode":"1429:15087","photos":[{"src":"assets/update-513a4.dc69ce2b1cf3.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"parchita","name":"Cartera Vibra","points":1000,"category":"Moda","image":"assets/update-6502d.c817c3b527a7.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":4,"row":5,"figmaNode":"1429:15088","photos":[{"src":"assets/update-02b5f.b274bf8a0c57.png","style":"left:5.49%;top:-28.48%;width:89.28%;height:151.22%;object-fit:fill"},{"src":"assets/shop-a1ec2.52a9e2e61a05.webp","style":"inset:0;width:100%;height:100%;object-fit:fill;object-position:bottom"},{"src":"assets/shop-2b7a1.456c94aa0fba.png","style":"inset:0;width:100%;height:100%;object-fit:cover"}],"seller":"Parchita","logo":"assets/update-fbaf0.5744ed08ac45.png","cash":150000,"earned":320,"pointsOnly":3000},{"id":"item-25","name":"Mancuerna","points":500,"category":"Deporte","image":"assets/shop-73f4f.028cc813a178.webp","crop":"left:11.54%;top:10.87%;width:77.88%;height:77.88%;object-fit:fill","column":5,"row":5,"figmaNode":"1429:15089","photos":[{"src":"assets/shop-73f4f.028cc813a178.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-26","name":"Mercado","points":500,"category":"Mercado","image":"assets/shop-daa8a.4ddf6075939b.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":6,"row":5,"figmaNode":"1429:15090","photos":[{"src":"assets/shop-daa8a.4ddf6075939b.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-27","name":"Cámara","points":1000,"category":"Tecnología","image":"assets/update-3b38a.b16bd9e2977e.png","crop":"left:9.17%;top:8.18%;width:82.38%;height:82.38%;object-fit:fill","column":7,"row":5,"figmaNode":"1429:15091","photos":[{"src":"assets/update-3b38a.b16bd9e2977e.png","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-28","name":"Audífonos","points":750,"category":"Tecnología","image":"assets/update-0e2c7.d047a618fd3c.webp","crop":"left:7.82%;top:7.13%;width:85.7%;height:85.7%;object-fit:fill","column":8,"row":5,"figmaNode":"1429:15092","photos":[{"src":"assets/update-0e2c7.d047a618fd3c.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-29","name":"Espátula","points":500,"category":"Cocina","image":"assets/shop-1ce2a.9cfa1fee7553.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":9,"row":5,"figmaNode":"1429:15093","photos":[{"src":"assets/shop-1ce2a.9cfa1fee7553.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]}];
-    const shopCatalog=$('.shop-catalog'),shopCenter=$('.shop-center'),shopFeature=$('.shop-feature'),shopPhoto=$('.shop-feature-image'),shopPages=$('.shop-pages');
-    const shopCalculator=$('.shop-calculator'),shopDial=$('.shop-dial'),shopDialControl=$('.shop-dial-control'),shopDialTitle=$('#shop-calculator-title');
-    const shopSummary=$('.shop-detail-summary');
-    const shopStops=[0,5000,50000],shopNumber=new Intl.NumberFormat('es-CO');
+    const shopProducts=[{"id":"adidas","name":"Tenis adidas Grand Court Alpha","points":1000,"category":"Moda","image":"assets/shop-2c106.d7b05adbaae2.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":1,"row":1,"figmaNode":"1429:15045","photos":[{"src":"assets/update-efc67.cc87e90a7962.webp","style":"inset:0;width:100%;height:100%;object-fit:cover"},{"src":"assets/shop-0d51e.8b93b2706be7.webp","style":"inset:0;width:100%;height:100%;object-fit:cover"},{"src":"assets/shop-53f57.b0c6aa15197f.webp","style":"inset:0;width:100%;height:100%;object-fit:cover"}],"seller":"Adidas","logo":"assets/update-d07db.9ae5f5065d03.png","cash":200000,"earned":560,"pointsOnly":5000},{"id":"item-1","name":"Sartén grill","points":500,"category":"Cocina","image":"assets/update-7a465.f279a80d687b.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":2,"row":1,"figmaNode":"1429:15046","photos":[{"src":"assets/update-7a465.f279a80d687b.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-2","name":"Nevera","points":1000,"category":"Electrodomésticos","image":"assets/shop-1afa9.c34d4cc62758.webp","crop":"left:4.46%;top:0.27%;width:100%;height:100%;object-fit:fill","column":3,"row":1,"figmaNode":"1429:15047","photos":[{"src":"assets/shop-1afa9.c34d4cc62758.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-3","name":"Gafas deportivas","points":750,"category":"Deporte","image":"assets/update-8410a.5fb395a50865.webp","crop":"left:5.44%;top:-10.35%;width:90.48%;height:120.63%;object-fit:fill","column":4,"row":1,"figmaNode":"1429:15048","photos":[{"src":"assets/update-8410a.5fb395a50865.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-4","name":"Licuadora","points":750,"category":"Cocina","image":"assets/update-35813.cc8a02f6a726.webp","crop":"left:2.16%;top:-0.64%;width:100%;height:100%;object-fit:fill","column":5,"row":1,"figmaNode":"1429:15049","photos":[{"src":"assets/update-35813.cc8a02f6a726.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-5","name":"Celular","points":1000,"category":"Tecnología","image":"assets/update-94f68.aeb523cef2fa.webp","crop":"left:18.35%;top:4.54%;width:64.01%;height:89.59%;object-fit:fill","column":6,"row":1,"figmaNode":"1429:15050","photos":[{"src":"assets/update-94f68.aeb523cef2fa.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-6","name":"Termo","points":500,"category":"Hogar","image":"assets/update-afac3.96c4ccf89ab2.webp","crop":"left:0.67%;top:6.1%;width:99.86%;height:87.38%;object-fit:fill","column":7,"row":1,"figmaNode":"1429:15051","photos":[{"src":"assets/update-afac3.96c4ccf89ab2.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-7","name":"Sofá","points":1000,"category":"Hogar","image":"assets/shop-74448.dd58a340d70b.webp","crop":"left:7.75%;top:7.03%;width:84.58%;height:84.58%;object-fit:fill","column":8,"row":1,"figmaNode":"1429:15052","photos":[{"src":"assets/shop-74448.dd58a340d70b.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-8","name":"Prensa francesa","points":500,"category":"Cocina","image":"assets/shop-81a88.d0213b95a6a1.png","crop":"left:14.61%;top:13.9%;width:71.79%;height:71.79%;object-fit:fill","column":9,"row":1,"figmaNode":"1429:15053","photos":[{"src":"assets/shop-81a88.d0213b95a6a1.png","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-9","name":"Camisa","points":750,"category":"Moda","image":"assets/shop-65258.71c0b0bd8c30.png","crop":"left:8.32%;top:-8.5%;width:83.71%;height:125.57%;object-fit:fill","column":1,"row":2,"figmaNode":"1429:15054","photos":[{"src":"assets/shop-65258.71c0b0bd8c30.png","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-10","name":"Botas","points":750,"category":"Moda","image":"assets/shop-f0dc8.17f2fceac1f8.webp","crop":"left:-4.14%;top:-3.21%;width:113.72%;height:113.72%;object-fit:fill","column":2,"row":2,"figmaNode":"1429:15055","photos":[{"src":"assets/shop-f0dc8.17f2fceac1f8.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"sony","name":"Control DualSense PS5","points":1000,"category":"Tecnología","image":"assets/update-b0519.264346dfcc55.webp","crop":"left:5.58%;top:20.38%;width:90.04%;height:59.01%;object-fit:fill","column":8,"row":2,"figmaNode":"1429:15075","photos":[{"src":"assets/update-68df0.9523a941777d.webp","style":"left:13.46%;top:0;width:73.16%;height:99.92%;object-fit:fill"},{"src":"assets/shop-4a8dc.51de05eb7992.png","style":"inset:0;width:100%;height:100%;object-fit:cover"},{"src":"assets/shop-43918.0bb255bcc4f9.webp","style":"inset:0;width:100%;height:100%;object-fit:cover"}],"seller":"Sony","logo":"assets/update-bdad3.baecdafc54a2.png","cash":200000,"earned":560,"pointsOnly":5000},{"id":"item-12","name":"Pinturas","points":500,"category":"Arte","image":"assets/shop-fcbb4.554ca82b7ad9.webp","crop":"left:14.61%;top:13.9%;width:71.79%;height:71.79%;object-fit:fill","column":9,"row":2,"figmaNode":"1429:15076","photos":[{"src":"assets/shop-fcbb4.554ca82b7ad9.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-13","name":"Balón de baloncesto","points":500,"category":"Deporte","image":"assets/shop-863d7.1cf4c8f94f6e.webp","crop":"left:22.09%;top:21.41%;width:56.47%;height:56.47%;object-fit:fill","column":1,"row":3,"figmaNode":"1429:15077","photos":[{"src":"assets/shop-863d7.1cf4c8f94f6e.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-14","name":"Gorra","points":500,"category":"Moda","image":"assets/update-1b083.bcc572a0aca2.webp","crop":"left:6.55%;top:-8.23%;width:87.97%;height:116.2%;object-fit:fill","column":2,"row":3,"figmaNode":"1429:15078","photos":[{"src":"assets/update-1b083.bcc572a0aca2.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-15","name":"Carpa","points":750,"category":"Aire libre","image":"assets/update-e14e1.a71cdf4843c2.webp","crop":"left:8.73%;top:8.06%;width:83.72%;height:83.72%;object-fit:fill","column":8,"row":3,"figmaNode":"1429:15079","photos":[{"src":"assets/update-e14e1.a71cdf4843c2.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-16","name":"Mouse","points":750,"category":"Tecnología","image":"assets/update-6300d.c843d341f973.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":9,"row":3,"figmaNode":"1429:15080","photos":[{"src":"assets/update-6300d.c843d341f973.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-17","name":"Cafetera","points":1000,"category":"Cocina","image":"assets/update-ad312.7eab5bbe0b9f.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":1,"row":4,"figmaNode":"1429:15081","photos":[{"src":"assets/update-ad312.7eab5bbe0b9f.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-18","name":"Taza","points":500,"category":"Hogar","image":"assets/shop-4b525.c8849b5e6169.webp","crop":"left:-2.91%;top:-40.74%;width:115.81%;height:144.77%;object-fit:fill","column":2,"row":4,"figmaNode":"1429:15082","photos":[{"src":"assets/shop-4b525.c8849b5e6169.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-19","name":"Cuna","points":1000,"category":"Bebés","image":"assets/shop-f3e29.8c35f7895e06.webp","crop":"left:6.75%;top:5.79%;width:87.43%;height:87.43%;object-fit:fill","column":8,"row":4,"figmaNode":"1429:15083","photos":[{"src":"assets/shop-f3e29.8c35f7895e06.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-20","name":"Juego de mesa","points":500,"category":"Juegos","image":"assets/shop-1f52f.a01eb05858b3.webp","crop":"left:4.18%;top:4.74%;width:92.39%;height:92.39%;object-fit:fill","column":9,"row":4,"figmaNode":"1429:15084","photos":[{"src":"assets/shop-1f52f.a01eb05858b3.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-21","name":"Lámpara","points":500,"category":"Hogar","image":"assets/update-2d45d.04f490de8f2d.png","crop":"left:3.97%;top:3.39%;width:92.45%;height:92.45%;object-fit:fill","column":1,"row":5,"figmaNode":"1429:15085","photos":[{"src":"assets/update-2d45d.04f490de8f2d.png","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-22","name":"Chaqueta","points":750,"category":"Moda","image":"assets/update-cd52b.3641d1f11ac8.webp","crop":"left:1.92%;top:1.72%;width:96.43%;height:96.43%;object-fit:fill","column":2,"row":5,"figmaNode":"1429:15086","photos":[{"src":"assets/update-cd52b.3641d1f11ac8.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-23","name":"Portátil","points":1000,"category":"Tecnología","image":"assets/update-513a4.dc69ce2b1cf3.webp","crop":"left:-2.85%;top:13.7%;width:106.67%;height:72.05%;object-fit:fill","column":3,"row":5,"figmaNode":"1429:15087","photos":[{"src":"assets/update-513a4.dc69ce2b1cf3.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"parchita","name":"Cartera Vibra","points":1000,"category":"Moda","image":"assets/update-6502d.c817c3b527a7.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":4,"row":5,"figmaNode":"1429:15088","photos":[{"src":"assets/update-02b5f.b274bf8a0c57.png","style":"inset:0;width:100%;height:100%;object-fit:cover"},{"src":"assets/shop-a1ec2.52a9e2e61a05.webp","style":"inset:0;width:100%;height:100%;object-fit:fill;object-position:bottom"},{"src":"assets/shop-2b7a1.456c94aa0fba.png","style":"inset:0;width:100%;height:100%;object-fit:cover"}],"seller":"Parchita","logo":"assets/update-fbaf0.5744ed08ac45.png","cash":150000,"earned":320,"pointsOnly":3000},{"id":"item-25","name":"Mancuerna","points":500,"category":"Deporte","image":"assets/shop-73f4f.028cc813a178.webp","crop":"left:11.54%;top:10.87%;width:77.88%;height:77.88%;object-fit:fill","column":5,"row":5,"figmaNode":"1429:15089","photos":[{"src":"assets/shop-73f4f.028cc813a178.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-26","name":"Mercado","points":500,"category":"Mercado","image":"assets/shop-daa8a.4ddf6075939b.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":6,"row":5,"figmaNode":"1429:15090","photos":[{"src":"assets/shop-daa8a.4ddf6075939b.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-27","name":"Cámara","points":1000,"category":"Tecnología","image":"assets/update-3b38a.b16bd9e2977e.png","crop":"left:9.17%;top:8.18%;width:82.38%;height:82.38%;object-fit:fill","column":7,"row":5,"figmaNode":"1429:15091","photos":[{"src":"assets/update-3b38a.b16bd9e2977e.png","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-28","name":"Audífonos","points":750,"category":"Tecnología","image":"assets/update-0e2c7.d047a618fd3c.webp","crop":"left:7.82%;top:7.13%;width:85.7%;height:85.7%;object-fit:fill","column":8,"row":5,"figmaNode":"1429:15092","photos":[{"src":"assets/update-0e2c7.d047a618fd3c.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]},{"id":"item-29","name":"Espátula","points":500,"category":"Cocina","image":"assets/shop-1ce2a.9cfa1fee7553.webp","crop":"left:0;top:0;width:100%;height:100%;object-fit:cover","column":9,"row":5,"figmaNode":"1429:15093","photos":[{"src":"assets/shop-1ce2a.9cfa1fee7553.webp","style":"inset:0;width:100%;height:74%;object-fit:contain;padding:20px"}]}];
+    const shopProductRow=$('.shop-products'),shopCenter=$('.shop-center'),shopFeature=$('.shop-feature'),shopPhoto=$('.shop-feature-image'),shopPages=$('.shop-pages');
+    const shopSlider=$('.shop-slider'),shopSliderControl=$('.shop-slider-control'),shopSliderHitArea=$('.shop-slider-hit-area');
+    const shopIntro=$('.shop-calculator-intro'),shopHeading=$('.shop-calculator-heading'),shopAmount=$('.shop-amount'),shopMobileIntro=$('.shop-mobile-intro');
+    const shopInstruction=$('.shop-calculator-instruction'),shopTrack=$('.shop-slider-track'),shopIdleTrack=$('.shop-slider-idle');
+    const shopStops=[0,5000,100000],shopNumber=new Intl.NumberFormat('es-CO');
     const shopProductsById=new Map(shopProducts.map(product=>[product.id,product]));
     const shopCatalogOverrides=[{},{parchita:'item-29'},{adidas:'item-10',sony:'item-17'}];
-    let shopDialStop=0,shopCatalogProducts=shopProducts,shopDialPointer;
+    const shopMobileIds=['adidas','item-17','sony','item-9','item-2','item-3','item-4','item-5','item-6','item-7','item-8',
+      'item-21','item-22','item-23','parchita','item-25','item-26','item-27','item-28','item-29','item-14'];
+    const shopMobileProducts=shopMobileIds.map(id=>shopProductsById.get(id));
+    const shopMobileOrder=[...shopMobileProducts,...shopProducts.filter(product=>!shopMobileIds.includes(product.id))];
+    let shopStop=0,shopCatalogProducts=shopProducts,shopSliderPointer;
     let shopSelected,shopSelectedButton,shopPhotoIndex=0,shopPhotoVersion=0,shopPhotoAnimation,shopLastPhotoAt=0,shopPhotosPaused=false;
-    function renderShopDial(){
-      const stop=shopDialControl.valueAsNumber,value=shopStops[stop];
-      const formatted=value?shopNumber.format(value)+' Puntos':'';
-      shopDial.dataset.stop=stop;
-      shopDialTitle.firstElementChild.textContent=value?'Si tienes':'Calculadora';
-      shopDialTitle.lastElementChild.textContent=formatted||'de Puntos';
-      shopDialControl.setAttribute('aria-valuetext',formatted||'Sin cantidad seleccionada');
+    const shopTicks=$('.shop-slider-ticks');
+    for(let index=0;index<12;index++){
+      const tick=document.createElement('img');tick.src='assets/shop-slider-tick.b2272654ddb1.svg';tick.alt='';tick.width=4;tick.height=4;
+      shopTicks.append(tick);
     }
-    function previewShopDialPointer(event){
-      const bounds=shopDial.getBoundingClientRect();
-      const x=event.clientX-bounds.left-bounds.width/2,y=event.clientY-bounds.top-bounds.height/2;
-      const angle=Math.atan2(x,-y)*180/Math.PI;
-      // Los puntos interactivos de Figma están a −83° y −12°. El extremo izquierdo vuelve al inicio.
-      shopDialControl.value=shopDialStop&&angle<-104?0:angle<-47.5?1:2;
-      renderShopDial();
+    function renderShopSlider(stop){
+      const amount=compactHome.matches&&stop===0?'1000':shopStops[stop]&&shopNumber.format(shopStops[stop]);
+      shopSlider.dataset.stop=stop;
+      shopSliderControl.value=stop;
+      shopSliderControl.setAttribute('aria-valuetext',amount?amount+' Puntos':'Sin cantidad seleccionada');
+      $('strong',shopAmount).textContent=amount;
+      shopIdleTrack.hidden=Boolean(compactHome.matches||shopStop||stop);
+      shopTrack.hidden=!shopIdleTrack.hidden;
     }
-    function applyShopDial(){
-      const stop=shopDialControl.valueAsNumber;
-      if(stop===shopDialStop)return;
-      const previous=shopDialStop;
-      shopDialStop=stop;
-      const overrides=shopCatalogOverrides[stop];
-      shopCatalogProducts=shopProducts.map(slot=>shopProductsById.get(overrides[slot.id])||slot);
+    function shopPointerStop(event){
+      const bounds=shopSlider.getBoundingClientRect();
+      const position=(event.clientX-bounds.left)/bounds.width;
+      if(compactHome.matches)return position<.342?0:position<.717?1:2;
+      if(!shopSliderPointer.dragging){
+        if(shopStop===0)return 1;
+        // En Figma, la marca central vuelve de 100.000 a 5.000 Puntos.
+        if(shopStop===2&&Math.abs(position-.456)<.022)return 1;
+      }
+      if(position<.108)return 0;
+      return position<.343?1:2;
+    }
+    function renderShopProducts(){
+      const mobile=compactHome.matches;
+      const overrides=shopCatalogOverrides[shopStop];
+      if(mobile&&shopStop===0)shopCatalogProducts=shopMobileProducts;
+      else{
+        const slots=mobile?shopMobileOrder:shopProducts;
+        shopCatalogProducts=slots.map(slot=>shopProductsById.get(overrides[slot.id])||slot);
+        if(mobile)shopCatalogProducts=[...new Set(shopCatalogProducts)];
+      }
       shopButtons.forEach((button,index)=>{
         const product=shopCatalogProducts[index],img=button.firstElementChild;
-        button.hidden=stop===0;
-        button.tabIndex=stop&&index===0?0:-1;
+        button.hidden=!product||(!mobile&&shopStop===0);
+        button.tabIndex=!button.hidden&&index===0?0:-1;
+        if(!product)return;
         button.dataset.product=product.id;
         button.setAttribute('aria-label',product.name);
         if(img.getAttribute('src')!==product.image){img.src=product.image;img.style.cssText=product.crop;}
       });
-      $('strong',shopSummary).textContent=shopNumber.format(shopStops[stop]);
-      setShopMode(stop?'ready':'idle');
-      shopStatus.textContent=stop?shopNumber.format(shopStops[stop])+' Puntos. Haz clic en un producto para conocer más.':'';
-      if(stop&&!previous)animateShopContent(shopCatalog,350,'ease-out');
     }
-    shopDialControl.addEventListener('input',()=>{renderShopDial();applyShopDial();});
-    shopDialControl.addEventListener('keydown',()=>{delete shopDial.dataset.pointer;});
-    shopDialControl.addEventListener('blur',()=>{delete shopDial.dataset.pointer;});
-    shopDialControl.addEventListener('pointerdown',event=>{
-      if(event.button!==0||shopDialPointer)return;
+    function applyShopStop(stop){
+      const previous=shopStop;
+      if(stop===previous){renderShopSlider(stop);return;}
+      const mobile=compactHome.matches;
+      const opening=!mobile&&previous===0;
+      const from=opening&&canAnimateShopState()?measureShopIntro():null;
+      clearShopSelection();
+      shopStop=stop;
+      shopBoard.dataset.stop=stop;
+      shopSlider.style.setProperty('--shop-easing',opening?'ease-out':'ease-in');
+      renderShopSlider(stop);
+      renderShopProducts();
+      setShopMode(mobile||stop?'ready':'idle');
+      if(mobile){
+        shopProductRow.scrollLeft=0;
+        shopStatus.textContent=shopSliderControl.getAttribute('aria-valuetext')+'. '+shopCatalogProducts.length+' productos.';
+        animateShopPanel(shopProductRow,'ease-out');
+        return;
+      }
+      shopStatus.textContent=stop?shopNumber.format(shopStops[stop])+' Puntos. '+shopInstruction.textContent:'Sin cantidad seleccionada.';
+      if(from)animateShopOpening(from);
+      else if(stop){
+        shopButtons.forEach(button=>animateShopState(button,[
+          {transform:'perspective(600px) rotateY(0deg)'},
+          {transform:'perspective(600px) rotateY('+ (stop>previous?-360:360) +'deg)'}
+        ],'ease-in'));
+        animateShopPanel(shopInstruction);
+      }
+    }
+    shopSliderControl.addEventListener('input',()=>applyShopStop(shopSliderControl.valueAsNumber));
+    shopSliderControl.addEventListener('keydown',()=>{delete shopSlider.dataset.pointer;});
+    shopSliderControl.addEventListener('blur',()=>{delete shopSlider.dataset.pointer;});
+    shopSliderHitArea.addEventListener('pointerdown',event=>{
+      if(event.button!==0||shopSliderPointer)return;
       event.preventDefault();
-      shopDialPointer={id:event.pointerId,value:shopDialControl.value};
-      shopDialControl.setPointerCapture(event.pointerId);
-      previewShopDialPointer(event);
+      shopSliderPointer={id:event.pointerId,startX:event.clientX,dragging:false};
+      shopSliderHitArea.setPointerCapture(event.pointerId);
     });
-    shopDialControl.addEventListener('pointermove',event=>{
-      if(shopDialPointer?.id===event.pointerId)previewShopDialPointer(event);
+    shopSliderHitArea.addEventListener('pointermove',event=>{
+      if(shopSliderPointer?.id!==event.pointerId)return;
+      if(Math.abs(event.clientX-shopSliderPointer.startX)>4)shopSliderPointer.dragging=true;
+      if(!shopSliderPointer.dragging)return;
+      shopSlider.dataset.dragging='';
+      renderShopSlider(shopPointerStop(event));
     });
-    shopDialControl.addEventListener('pointerup',event=>{
-      if(shopDialPointer?.id!==event.pointerId)return;
-      shopDialPointer=null;
-      previewShopDialPointer(event);
-      applyShopDial();
-      shopDial.dataset.pointer='true';
-      shopDialControl.focus({preventScroll:true});
+    shopSliderHitArea.addEventListener('pointerup',event=>{
+      if(shopSliderPointer?.id!==event.pointerId)return;
+      const stop=shopPointerStop(event);
+      shopSliderPointer=null;
+      delete shopSlider.dataset.dragging;
+      applyShopStop(stop);
+      shopSlider.dataset.pointer='';
+      shopSliderControl.focus({preventScroll:true});
     });
-    shopDialControl.addEventListener('lostpointercapture',event=>{
-      if(shopDialPointer?.id!==event.pointerId)return;
-      shopDialControl.value=shopDialPointer.value;
-      shopDialPointer=null;
-      renderShopDial();
+    shopSliderHitArea.addEventListener('lostpointercapture',event=>{
+      if(shopSliderPointer?.id!==event.pointerId)return;
+      shopSliderPointer=null;
+      delete shopSlider.dataset.dragging;
+      renderShopSlider(shopStop);
     });
     const shopButtons=shopProducts.map((slot,index)=>{
       const button=document.createElement('button');button.type='button';button.className='shop-product';button.hidden=true;
@@ -1888,43 +1971,71 @@
       button.addEventListener('click',event=>selectShopProduct(shopCatalogProducts[index],button,event.detail===0));
       button.addEventListener('keydown',event=>{
         let next;
+        const count=shopCatalogProducts.length;
         if(event.key==='Home')next=shopButtons[0];
-        if(event.key==='End')next=shopButtons.at(-1);
-        if(event.key==='ArrowRight')next=shopButtons[(index+1)%shopButtons.length];
-        if(event.key==='ArrowLeft')next=shopButtons[(index+shopButtons.length-1)%shopButtons.length];
-        if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        if(event.key==='End')next=shopButtons[count-1];
+        if(event.key==='ArrowRight')next=shopButtons[(index+1)%count];
+        if(event.key==='ArrowLeft')next=shopButtons[(index+count-1)%count];
+        if(!compactHome.matches&&(event.key==='ArrowDown'||event.key==='ArrowUp')){
           const direction=event.key==='ArrowDown'?1:-1;
-          if(innerWidth<=760){
-            const columns=innerWidth>=600?6:4;
-            next=shopButtons[Math.max(0,Math.min(shopButtons.length-1,index+columns*direction))];
-          }else{
-            let bestDistance=Infinity;
-            shopProducts.forEach((candidate,i)=>{
-              const verticalDistance=(candidate.row-slot.row)*direction;
-              const distance=verticalDistance*10+Math.abs(candidate.column-slot.column);
-              if(verticalDistance>0&&distance<bestDistance){next=shopButtons[i];bestDistance=distance;}
-            });
-          }
+          let bestDistance=Infinity;
+          shopProducts.forEach((candidate,i)=>{
+            const verticalDistance=(candidate.row-slot.row)*direction;
+            const distance=verticalDistance*10+Math.abs(candidate.column-slot.column);
+            if(verticalDistance>0&&distance<bestDistance){next=shopButtons[i];bestDistance=distance;}
+          });
         }
         if(next){event.preventDefault();shopButtons.forEach(item=>item.tabIndex=item===next?0:-1);next.focus();}
       });
-      shopCatalog.append(button);return button;
+      shopProductRow.append(button);return button;
     });
-    function animateShopContent(element,duration,easing){
-      if(motionPreference.matches)return;
-      element.getAnimations().forEach(animation=>animation.cancel());
-      element.animate([{opacity:.25},{opacity:1}],{duration,easing});
+    function canAnimateShopState(){
+      return !motionPreference.matches&&typeof shopBoard.animate==='function';
+    }
+    function animateShopState(element,frames,easing){
+      if(!canAnimateShopState())return;
+      element.getAnimations().filter(animation=>animation.id==='shop-state').forEach(animation=>animation.cancel());
+      element.animate(frames,{duration:500,easing}).id='shop-state';
+    }
+    function animateShopPanel(panel,easing='ease-in'){
+      animateShopState(panel,[{opacity:0},{opacity:1}],easing);
+    }
+    function measureShopIntro(){
+      const tiles=new Map();
+      $$('.shop-tile').forEach(tile=>{
+        if(!tile.offsetWidth)return;
+        const src=tile.firstElementChild.getAttribute('src'),rect=tile.getBoundingClientRect();
+        if(!tiles.has(src))tiles.set(src,[]);
+        tiles.get(src).push(rect);
+      });
+      return {tiles,slider:shopSlider.getBoundingClientRect()};
+    }
+    function animateShopOpening(from){
+      function moveIntoPlace(element,oldRect){
+        if(!oldRect){animateShopPanel(element,'ease-out');return;}
+        const rect=element.getBoundingClientRect();
+        const translate=(oldRect.left+oldRect.width/2-rect.left-rect.width/2)+'px '+(oldRect.top+oldRect.height/2-rect.top-rect.height/2)+'px';
+        const scale=(oldRect.width/rect.width)+' '+(oldRect.height/rect.height);
+        animateShopState(element,[{translate,scale},{translate:'0px 0px',scale:'1'}],'ease-out');
+      }
+      moveIntoPlace(shopSlider,from.slider);
+      shopButtons.forEach(button=>{
+        const positions=from.tiles.get(button.firstElementChild.getAttribute('src'));
+        moveIntoPlace(button,positions?.shift());
+      });
+      animateShopPanel(shopCopy,'ease-out');
+      animateShopPanel(shopInstruction,'ease-out');
     }
     function setShopMode(mode){
-      const previous=shopBoard.dataset.mode;
+      const idle=mode==='idle';
       const detail=mode==='detail';
-      shopBoard.dataset.mode=mode;shopBoard.dataset.active=String(mode!=='idle');
-      shopCalculator.hidden=detail;shopSummary.hidden=!detail;shopResults.hidden=!detail;
-      $('.shop-calculator-intro').hidden=mode!=='idle';
-      $('.shop-calculator-instruction').hidden=mode!=='ready';
-      const hasGallery=detail&&shopSelected?.photos.length>1;
+      const mobile=compactHome.matches;
+      shopBoard.dataset.mode=mode;shopBoard.dataset.active=String(!idle);
+      shopHeading.hidden=!idle;shopIntro.hidden=!idle;shopAmount.hidden=idle;
+      shopMobileIntro.hidden=detail;
+      shopResults.hidden=!detail;shopInstruction.hidden=mobile||mode!=='ready';
+      const hasGallery=!mobile&&detail&&shopSelected?.photos.length>1;
       $('.shop-detail-toolbar').hidden=!hasGallery;$('.shop-gallery-tools').hidden=!hasGallery;
-      if(previous!==mode&&(detail||previous==='detail'))animateShopContent(shopCopy,200,'ease-in');
     }
     function showShopPhoto(index,animate=true){
       if(!shopSelected)return;
@@ -1941,7 +2052,11 @@
       preload.decode().then(apply,apply);
     }
     function selectShopProduct(product,button,keyboard){
-      if(shopSelectedButton===button){if(keyboard)shopFeature.focus({preventScroll:true});return;}
+      if(shopSelectedButton===button){
+        if(compactHome.matches)closeShopDetail();
+        else if(keyboard)shopFeature.focus({preventScroll:true});
+        return;
+      }
       shopPhotosPaused=false;updateShopPhotoToggle();
       shopSelected=product;shopSelectedButton=button;setShopMode('detail');
       shopFeature.dataset.generic=String(!product.seller);
@@ -1961,34 +2076,58 @@
       });
       $('.shop-pagination').hidden=product.photos.length<2;
       shopPhotoVersion++;shopPhotoAnimation?.cancel();shopPhoto.style.cssText=product.photos[0].style;shopPhoto.src=product.photos[0].src;shopPhoto.alt=product.name+' — foto 1 de '+product.photos.length;shopPhotoIndex=0;shopLastPhotoAt=performance.now();
-      animateShopContent(shopFeature,200,'ease-in');
+      animateShopPanel(shopResults,compactHome.matches?'ease-out':'ease-in');
       shopStatus.textContent=product.name+'. Desde '+shopNumber.format(product.points)+' Puntos'+(product.cash?' más $'+shopNumber.format(product.cash):'. Valor de ejemplo')+'.';
       if(keyboard)shopFeature.focus({preventScroll:true});
     }
-    function closeShopDetail(focusDial=false){
-      if(!shopSelectedButton)return;
-      const button=shopSelectedButton;
+    function clearShopSelection(){
+      shopSelectedButton?.setAttribute('aria-pressed','false');
       shopSelected=null;shopSelectedButton=null;shopPhotoVersion++;shopPhotoAnimation?.cancel();
-      button.setAttribute('aria-pressed','false');
-      setShopMode('ready');
-      shopStatus.textContent='Haz clic en un producto para conocer más.';
-      (focusDial?shopDialControl:button).focus({preventScroll:true});
     }
-    shopSummary.addEventListener('click',event=>{
-      if(event.detail)shopDial.dataset.pointer='true';
-      closeShopDetail(true);
-    });
+    function closeShopDetail(){
+      const button=shopSelectedButton;
+      clearShopSelection();
+      setShopMode('ready');
+      if(compactHome.matches)animateShopPanel(shopMobileIntro,'ease-out');
+      else animateShopPanel(shopInstruction);
+      shopStatus.textContent=compactHome.matches?'Productos disponibles.':shopInstruction.textContent;
+      button.focus({preventScroll:true});
+    }
+    function updateShopLayout(){
+      clearShopSelection();
+      renderShopSlider(shopStop);
+      renderShopProducts();
+      shopProductRow.scrollLeft=0;
+      const instructions=compactHome.matches?'shop-mobile-calculator-keyboard':'shop-calculator-keyboard';
+      shopSliderControl.setAttribute('aria-describedby',instructions+' shop-catalog-note');
+      setShopMode(compactHome.matches||shopStop?'ready':'idle');
+    }
+    compactHome.addEventListener('change',updateShopLayout);
+    updateShopLayout();
     function updateShopPhotoToggle(){const button=$('.shop-photo-toggle');button.setAttribute('aria-label',shopPhotosPaused?'Reanudar fotos':'Pausar fotos');button.setAttribute('aria-pressed',String(shopPhotosPaused));button.firstElementChild.textContent=shopPhotosPaused?'▶':'Ⅱ';}
     function pauseShopPhotos(){shopPhotosPaused=true;updateShopPhotoToggle();}
     $('.shop-photo-toggle').addEventListener('click',()=>{shopPhotosPaused=!shopPhotosPaused;shopLastPhotoAt=performance.now();updateShopPhotoToggle();});
     $('.shop-previous').addEventListener('click',()=>{pauseShopPhotos();showShopPhoto(shopPhotoIndex-1);});
     $('.shop-next').addEventListener('click',()=>{pauseShopPhotos();showShopPhoto(shopPhotoIndex+1);});
+    let shopPhotoSwipe;
+    shopFeature.addEventListener('pointerdown',event=>{
+      if(!compactHome.matches||event.pointerType==='mouse'||event.target.closest('button')||shopSelected?.photos.length<2)return;
+      shopPhotoSwipe={id:event.pointerId,x:event.clientX,y:event.clientY};
+      shopFeature.setPointerCapture(event.pointerId);
+    });
+    shopFeature.addEventListener('pointerup',event=>{
+      if(shopPhotoSwipe?.id!==event.pointerId)return;
+      const dx=event.clientX-shopPhotoSwipe.x,dy=event.clientY-shopPhotoSwipe.y;
+      shopPhotoSwipe=null;
+      if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy))showShopPhoto(shopPhotoIndex+(dx<0?1:-1));
+    });
+    shopFeature.addEventListener('lostpointercapture',event=>{if(shopPhotoSwipe?.id===event.pointerId)shopPhotoSwipe=null;});
     $('.shop-converter').addEventListener('keydown',event=>{
       if(event.key==='Escape'&&shopSelected){event.preventDefault();closeShopDetail();}
       if((shopResults.contains(event.target)||$('.shop-detail-toolbar').contains(event.target))&&(event.key==='ArrowLeft'||event.key==='ArrowRight')&&shopSelected?.photos.length>1){event.preventDefault();pauseShopPhotos();showShopPhoto(shopPhotoIndex+(event.key==='ArrowRight'?1:-1));}
     });
     setInterval(()=>{
-      if(!shopPhotosPaused&&shopSelected?.photos.length>1&&performance.now()-shopLastPhotoAt>=2000&&shopInView&&!document.hidden&&!motionPreference.matches&&!shopCenter.matches(':hover,:focus-within'))showShopPhoto(shopPhotoIndex+1);
+      if(!compactHome.matches&&!shopPhotosPaused&&shopSelected?.photos.length>1&&performance.now()-shopLastPhotoAt>=2000&&shopInView&&!document.hidden&&!motionPreference.matches&&!shopCenter.matches(':hover,:focus-within'))showShopPhoto(shopPhotoIndex+1);
     },250);
 
     // Entrada y salida reversibles del conversor; no se ocultan controles con foco.
@@ -2064,7 +2203,13 @@
     window.addEventListener('resize',observeShopMotion);
     window.addEventListener('pageshow',observeShopMotion);
     document.fonts.ready.then(observeShopMotion);
-    motionPreference.addEventListener('change',updateShopMotion);
+    motionPreference.addEventListener('change',()=>{
+      if(motionPreference.matches){
+        shopBoard.getAnimations({subtree:true}).filter(animation=>animation.id==='shop-state').forEach(animation=>animation.cancel());
+        shopPhotoAnimation?.cancel();
+      }
+      updateShopMotion();
+    });
     document.addEventListener('visibilitychange',updateShopMotion);
     window.addEventListener('beforeprint',()=>{shopPrinting=true;settleShopMotion(true);});
     window.addEventListener('afterprint',()=>{shopPrinting=false;observeShopMotion();});
