@@ -498,8 +498,9 @@
     @media(max-width:760px){
       .shop-converter{width:calc(100% - 32px);max-width:480px}
       .shop-board{aspect-ratio:auto;border-radius:8px}
-      .shop-board[data-mode=ready]{padding:16px;background:#98a2b3e6}
+      .shop-board[data-mode=ready]{display:grid;min-height:640px;padding:16px;background:#98a2b3e6}
       .shop-board[data-active=true] .shop-catalog,.shop-board[data-active=true] .shop-center{position:relative;inset:auto;display:flex;flex-direction:column;gap:24px;padding:0;min-width:0}
+      .shop-board[data-mode=ready] .shop-catalog{justify-content:space-between}
       .shop-board[data-mode=detail] :is(.shop-catalog,.shop-center){gap:16px}
       .shop-mobile-intro{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(100%,304px);margin-inline:auto;text-align:center}
       .shop-mobile-intro h2{color:#fff;font-size:20px;line-height:30px;letter-spacing:0}
@@ -507,7 +508,7 @@
       .shop-mobile-intro p{color:#f2f4f7;font-size:14px;line-height:20px}
       .shop-mobile-ellipsis{display:inline}
       .shop-board[data-active=true] .shop-copy{width:auto;border-radius:8px;border-color:#eaecf0;background:#f8f7ff}
-      .shop-board[data-mode=ready] .shop-copy{margin-inline:-7px;border-color:#f9fafb;background:#98a2b3eb;box-shadow:0 4px 8px -2px #1018281a,0 2px 4px -2px #1018280f}
+      .shop-board[data-mode=ready] .shop-copy{margin-inline:-6.5px;border-color:#f9fafb;background:#98a2b3eb;box-shadow:0 4px 8px -2px #1018281a,0 2px 4px -2px #1018280f}
       .shop-board[data-active=true] .shop-calculator{height:90px;justify-content:flex-start;align-items:stretch;gap:12px;padding:12px}
       .shop-amount{text-align:left;font-weight:700}
       .shop-amount strong{color:#5e00cc}
@@ -1207,7 +1208,7 @@
     </section>
     <section class="shop-converter container" id="ofertas" aria-label="Explora productos con tus Puntos" data-figma-node="2131:24123">
       <div class="shop-detail-toolbar" hidden><div class="shop-gallery-tools" role="group" aria-label="Controles de fotos" hidden><button type="button" class="shop-previous" aria-label="Foto anterior"><img src="assets/new-926ea.b445ddffa808.svg" alt=""></button><button type="button" class="shop-photo-toggle" aria-label="Pausar fotos" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><button type="button" class="shop-next" aria-label="Siguiente foto"><img src="assets/new-926ea.b445ddffa808.svg" alt=""></button></div></div>
-      <div class="shop-board" data-active="false" data-mode="idle" data-stop="0">
+      <div class="shop-board" data-active="false" data-mode="idle" data-stop="0" data-mobile-figma-node="2177:15746">
         <div class="shop-ring" aria-hidden="true">
           <span class="shop-tile shop-tile--compact" style="--x:4.513041%;--y:45.101167%" data-figma-node="1912:10974"><img src="assets/update-47559.6748f232f85f.webp" alt="" style="object-fit:cover"></span>
           <span class="shop-tile" style="--x:16.272875%;--y:32.005431%" data-figma-node="1912:10975"><img src="assets/update-6300d.c843d341f973.webp" alt="" style="object-fit:cover"></span>
@@ -1229,7 +1230,7 @@
           <span class="shop-tile shop-tile--compact" style="--x:68.246472%;--y:3.648753%" data-figma-node="1912:10991"><img src="assets/update-6502d.c817c3b527a7.webp" alt="" style="object-fit:cover"></span>
         </div>
         <div class="shop-catalog"><div class="shop-center">
-          <div class="shop-mobile-intro" data-figma-node="2177:15875">
+          <div class="shop-mobile-intro" data-figma-node="2227:39573">
             <div>
               <h2>¡Descubre que puedes comprar con <span>tus Puntos!</span></h2>
               <p>Desliza y descubre tus opciones.</p>
