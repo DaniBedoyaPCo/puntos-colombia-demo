@@ -402,7 +402,7 @@
     .shop-ring{position:absolute;inset:0;pointer-events:none}
     .shop-tile{position:absolute;left:var(--x);top:var(--y);width:10.8753%;aspect-ratio:1;border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 4px 8px -2px #1018281a,0 2px 4px -2px #1018280f}
     .shop-tile--compact{border-width:.829px;border-radius:13.259px;box-shadow:0 3.315px 6.63px -1.657px #1018281a,0 1.657px 3.315px -1.657px #1018280f}
-    .shop-tile img,.shop-product img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill}
+    .shop-tile img,.shop-product img,.shop-mobile-shelf-item img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:fill}
     .shop-board:is([data-motion=entering],[data-motion=exiting]) .shop-tile{will-change:opacity,translate,scale}
     .shop-catalog,.shop-center{position:absolute;inset:0}
     .shop-copy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(525px,44%);text-align:center;z-index:2}
@@ -411,7 +411,8 @@
     .shop-calculator h2 span,.shop-amount strong{color:#7d45f4}
     .shop-calculator h2 span{display:block}
     .shop-calculator-heading{display:grid;justify-items:center;gap:10px}
-    .shop-mobile-intro,.shop-mobile-ellipsis{display:none}
+    .shop-mobile-intro,.shop-mobile-shelf,.shop-mobile-hint,.shop-mobile-track,.shop-mobile-instruction-icon{display:none}
+    .shop-slider-group{display:contents}
     .shop-slider-chevron{height:16px}
     .shop-board:is([data-motion=entering],[data-motion=visible]) .shop-slider-chevron img{animation:shop-chevron 1600ms ease-out infinite}
     @keyframes shop-chevron{0%,100%{translate:0 0}50%{translate:0 -10px}}
@@ -497,34 +498,39 @@
     }
     @media(max-width:760px){
       .shop-converter{width:calc(100% - 32px);max-width:480px}
-      .shop-board{aspect-ratio:auto;border-radius:8px}
-      .shop-board[data-mode=ready]{display:grid;min-height:640px;padding:16px;background:#98a2b3e6}
-      .shop-board[data-active=true] .shop-catalog,.shop-board[data-active=true] .shop-center{position:relative;inset:auto;display:flex;flex-direction:column;gap:24px;padding:0;min-width:0}
-      .shop-board[data-mode=ready] .shop-catalog{justify-content:space-between}
-      .shop-board[data-mode=detail] :is(.shop-catalog,.shop-center){gap:16px}
-      .shop-mobile-intro{display:flex;flex-direction:column;align-items:center;gap:16px;width:min(100%,304px);margin-inline:auto;text-align:center}
-      .shop-mobile-intro h2{color:#fff;font-size:20px;line-height:30px;letter-spacing:0}
+      .shop-board{display:grid;min-height:640px;aspect-ratio:auto;padding:16px 9.5px;border:0;border-radius:8px}
+      .shop-board[data-mode=detail]{padding-inline:0}
+      .shop-board .shop-ring{display:none}
+      .shop-board .shop-catalog,.shop-board[data-active=true] .shop-catalog,.shop-board[data-active=true] .shop-center{position:relative;inset:auto;display:flex;flex-direction:column;gap:24px;padding:0;min-width:0}
+      .shop-board:not([data-mode=detail]) .shop-catalog{width:min(100%,351px);margin-inline:auto}
+      .shop-board[data-mode=idle] .shop-catalog{justify-content:space-between;gap:16px}
+      .shop-board[data-mode=idle] :is(.shop-center,.shop-copy,.shop-calculator){display:contents}
+      .shop-board[data-mode=idle] .shop-products{display:none}
+      .shop-board[data-mode=idle] .shop-mobile-shelf{display:flex;justify-content:space-between;gap:12px}
+      .shop-mobile-shelf-item{position:relative;min-width:0;flex:0 1 100px;aspect-ratio:1;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:0 4px 8px -2px #1018281a,0 2px 4px -2px #1018280f}
+      .shop-calculator-heading,.shop-calculator-intro{display:none}
+      .shop-mobile-intro{display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+      .shop-mobile-intro h2{color:#344054;font-size:24px;line-height:32px;letter-spacing:0}
       .shop-mobile-intro h2 span{color:#7d45f4}
-      .shop-mobile-intro p{color:#f2f4f7;font-size:14px;line-height:20px}
-      .shop-mobile-ellipsis{display:inline}
-      .shop-board[data-active=true] .shop-copy{width:auto;border-radius:8px;border-color:#eaecf0;background:#f8f7ff}
-      .shop-board[data-mode=ready] .shop-copy{margin-inline:-6.5px;border-color:#f9fafb;background:#98a2b3eb;box-shadow:0 4px 8px -2px #1018281a,0 2px 4px -2px #1018280f}
-      .shop-board[data-active=true] .shop-calculator{height:90px;justify-content:flex-start;align-items:stretch;gap:12px;padding:12px}
-      .shop-amount{text-align:left;font-weight:700}
-      .shop-amount strong{color:#5e00cc}
-      .shop-board[data-mode=ready] .shop-amount,.shop-board[data-mode=ready] .shop-amount strong{color:#fff}
-      .shop-slider{height:24px;--shop-fill:21.2%}
-      .shop-slider[data-stop="1"]{--shop-fill:47.1%}
-      .shop-slider[data-stop="2"]{--shop-fill:calc(100% - 12px)}
-      .shop-slider-track{inset:8px 0}
-      .shop-slider-fill{width:calc(var(--shop-fill) + 8px)}
-      .shop-slider-thumb,.shop-slider[data-stop="0"] .shop-slider-thumb{z-index:1;width:24px;height:24px;right:-4px;top:50%;translate:0 -50%;visibility:visible}
-      .shop-slider-control,.shop-slider-hit-area{inset:-10px 0}
-      .shop-products{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity}
-      .shop-board[data-mode=ready] .shop-products{border-radius:8px}
-      .shop-product{flex:0 0 121px;width:121px;height:121px;border-radius:8px;scroll-snap-align:start}
+      .shop-board[data-mode=idle] .shop-slider-group{display:flex;flex-direction:column;gap:48px}
+      .shop-board[data-mode=idle] .shop-mobile-hint{display:block;color:#344054;font-size:14px;line-height:20px;text-align:center}
+      .shop-board[data-active=true] .shop-copy{width:100%;border:0;background:transparent}
+      .shop-board[data-active=true] .shop-calculator{height:auto;gap:24px;padding:32px 0 0}
+      .shop-amount{text-align:center}
+      .shop-slider[data-stop="2"]{--shop-fill:100%}
+      .shop-slider:is([data-stop="0"],[data-stop="1"]) .shop-mobile-track--default,
+      .shop-board[data-mode=detail] .shop-slider[data-stop="1"] .shop-mobile-track--detail{display:block;width:100%;height:18px}
+      .shop-board[data-mode=detail] .shop-slider .shop-mobile-track--default{display:none}
+      .shop-calculator-instruction{min-height:282px;font-size:14px;line-height:20px;border-radius:16px}
+      .shop-calculator-instruction .shop-instruction-icon{display:none}
+      .shop-calculator-instruction .shop-mobile-instruction-icon{display:block}
+      .shop-products{position:relative;display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity}
+      .shop-board[data-mode=ready] .shop-products{gap:max(12px,calc((100% - 300px) / 2));padding-block:6px;margin-block:-6px}
+      .shop-product{flex:0 0 121px;aspect-ratio:1;border-radius:8px;scroll-snap-align:start}
+      .shop-board[data-mode=ready] .shop-product{flex-basis:min(100px,calc((100% - 24px) / 3));border-radius:16px}
       .shop-product:focus-visible{outline-offset:-3px}
-      .shop-results{height:395px;border-radius:8px}
+      .shop-board[data-mode=detail] .shop-catalog{gap:16px}
+      .shop-results{height:362px;border-radius:8px}
       .shop-feature{padding:24px clamp(16px,8vw,32px);touch-action:pan-y}
       .shop-feature-image{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;pointer-events:none}
       .shop-product-details{width:100%;display:flex;justify-content:flex-start;gap:8px;font-size:14px;line-height:20px}
@@ -1208,7 +1214,7 @@
     </section>
     <section class="shop-converter container" id="ofertas" aria-label="Explora productos con tus Puntos" data-figma-node="2131:24123">
       <div class="shop-detail-toolbar" hidden><div class="shop-gallery-tools" role="group" aria-label="Controles de fotos" hidden><button type="button" class="shop-previous" aria-label="Foto anterior"><img src="assets/new-926ea.b445ddffa808.svg" alt=""></button><button type="button" class="shop-photo-toggle" aria-label="Pausar fotos" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button><button type="button" class="shop-next" aria-label="Siguiente foto"><img src="assets/new-926ea.b445ddffa808.svg" alt=""></button></div></div>
-      <div class="shop-board" data-active="false" data-mode="idle" data-stop="0" data-mobile-figma-node="2177:15746">
+      <div class="shop-board" data-active="false" data-mode="idle" data-stop="0" data-mobile-figma-node="2240:40682">
         <div class="shop-ring" aria-hidden="true">
           <span class="shop-tile shop-tile--compact" style="--x:4.513041%;--y:45.101167%" data-figma-node="1912:10974"><img src="assets/update-47559.6748f232f85f.webp" alt="" style="object-fit:cover"></span>
           <span class="shop-tile" style="--x:16.272875%;--y:32.005431%" data-figma-node="1912:10975"><img src="assets/update-6300d.c843d341f973.webp" alt="" style="object-fit:cover"></span>
@@ -1229,13 +1235,12 @@
           <span class="shop-tile shop-tile--compact" style="--x:84.611628%;--y:44.984621%" data-figma-node="1912:10990"><img src="assets/update-513a4.dc69ce2b1cf3.webp" alt="" style="left:-2.85%;top:13.7%;width:106.67%;height:72.05%"></span>
           <span class="shop-tile shop-tile--compact" style="--x:68.246472%;--y:3.648753%" data-figma-node="1912:10991"><img src="assets/update-6502d.c817c3b527a7.webp" alt="" style="object-fit:cover"></span>
         </div>
-        <div class="shop-catalog"><div class="shop-center">
-          <div class="shop-mobile-intro" data-figma-node="2227:39573">
-            <div>
-              <h2>¡Descubre que puedes comprar con <span>tus Puntos!</span></h2>
-              <p>Desliza y descubre tus opciones.</p>
-            </div>
-            <span class="shop-slider-chevron" aria-hidden="true"><img src="assets/shop-slider-chevron-mobile.4def819488ed.svg" alt="" width="32" height="17"></span>
+        <div class="shop-catalog">
+          <div class="shop-mobile-shelf" data-figma-node="2240:40305" aria-hidden="true"></div>
+          <div class="shop-center">
+          <div class="shop-mobile-intro" data-figma-node="2240:40310">
+            <h2>¡Descubre que puedes comprar con <span>tus Puntos!</span></h2>
+            <span class="shop-slider-chevron" aria-hidden="true"><img src="assets/shop-mobile-chevron.5db3bd7e6ab8.svg" alt="" width="32" height="17"></span>
           </div>
           <div class="shop-copy">
             <div class="shop-calculator">
@@ -1243,22 +1248,26 @@
                 <h2 id="shop-calculator-title">¡Descubre que puedes comprar con <span>tus puntos!</span></h2>
                 <span class="shop-slider-chevron" aria-hidden="true"><img src="assets/shop-slider-chevron.24ba7076aba4.svg" alt="" width="32" height="17"></span>
               </div>
-              <p class="shop-amount" hidden>Si tienes <strong></strong> Puntos<span class="shop-mobile-ellipsis" aria-hidden="true">...</span></p>
-              <div class="shop-slider" data-stop="0" data-figma-node="2219:17058">
-                <img class="shop-slider-idle" src="assets/shop-slider-track.2eb8ef1f37a5.svg" alt="" width="525" height="18">
-                <div class="shop-slider-track" aria-hidden="true" hidden>
-                  <div class="shop-slider-fill"><img class="shop-slider-thumb" src="assets/shop-slider-thumb.1931792ce2b1.svg" alt="" width="18" height="18"></div>
-                  <div class="shop-slider-ticks"></div>
+              <p class="shop-amount" hidden>Si tienes <strong></strong> Puntos</p>
+              <div class="shop-slider-group">
+                <div class="shop-slider" data-stop="0" data-figma-node="2219:17058">
+                  <img class="shop-slider-idle" src="assets/shop-slider-track.2eb8ef1f37a5.svg" alt="" width="525" height="18">
+                  <img class="shop-mobile-track shop-mobile-track--default" src="assets/shop-mobile-track.729e5b87a332.svg" alt="" width="351" height="18">
+                  <img class="shop-mobile-track shop-mobile-track--detail" src="assets/shop-mobile-track-detail.09ec9023ad0c.svg" alt="" width="370" height="18">
+                  <div class="shop-slider-track" aria-hidden="true" hidden>
+                    <div class="shop-slider-fill"><img class="shop-slider-thumb" src="assets/shop-slider-thumb.1931792ce2b1.svg" alt="" width="18" height="18"></div>
+                    <div class="shop-slider-ticks"></div>
+                  </div>
+                  <input class="shop-slider-control" type="range" min="0" max="2" step="1" value="0" aria-label="Cantidad de Puntos" aria-valuetext="Sin cantidad seleccionada" aria-describedby="shop-calculator-keyboard shop-catalog-note">
+                  <span class="shop-slider-hit-area" aria-hidden="true"></span>
                 </div>
-                <input class="shop-slider-control" type="range" min="0" max="2" step="1" value="0" aria-label="Cantidad de Puntos" aria-valuetext="Sin cantidad seleccionada" aria-describedby="shop-calculator-keyboard shop-catalog-note">
-                <span class="shop-slider-hit-area" aria-hidden="true"></span>
+                <p class="shop-mobile-hint">Desliza y descubre tus opciones.</p>
               </div>
               <p class="shop-calculator-intro">Desliza para elegir una cantidad y descubrir tus opciones.</p>
               <span id="shop-calculator-keyboard" class="sr-only">Usa las flechas para elegir entre 5.000 y 100.000 Puntos. Pulsa Inicio para volver al estado inicial.</span>
-              <span id="shop-mobile-calculator-keyboard" class="sr-only">Usa las flechas para cambiar la cantidad. Pulsa Inicio para volver a 1000 Puntos.</span>
             </div>
           </div>
-          <div class="shop-calculator-instruction" hidden><img src="assets/shop-product-cursor.621c15d0fea8.svg" alt="" width="40" height="40"><p>Haz clic sobre cualquier producto para ver información relevante</p></div>
+          <div class="shop-calculator-instruction" hidden><img class="shop-instruction-icon" src="assets/shop-product-cursor.621c15d0fea8.svg" alt="" width="40" height="40"><img class="shop-mobile-instruction-icon" src="assets/shop-mobile-cursor.d5880c12a28f.svg" alt="" width="36" height="36"><p>Haz clic sobre cualquier producto para ver información relevante</p></div>
           <div class="shop-results" hidden>
             <article class="shop-feature" id="shop-product-detail" tabindex="-1" role="region" aria-labelledby="shop-product-name">
               <img class="shop-feature-image" src="assets/update-68df0.9523a941777d.webp" alt="">
@@ -1267,7 +1276,10 @@
             </article>
 
           </div>
-        </div><div class="shop-products" role="group" aria-label="Productos del conversor"></div></div>
+          </div>
+          <div class="shop-mobile-shelf" data-figma-node="2227:40221" aria-hidden="true"></div>
+          <div class="shop-products" role="group" aria-label="Productos del conversor"></div>
+        </div>
         <p id="shop-status" class="shop-status" role="status" aria-live="polite" aria-atomic="true"></p>
       </div>
       <p class="shop-demo-note" id="shop-catalog-note">Catálogo de demostración. Los valores son ejemplos. Algunos productos requieren Puntos + dinero.</p>
@@ -1857,6 +1869,7 @@
       'item-21','item-22','item-23','parchita','item-25','item-26','item-27','item-28','item-29','item-14'];
     const shopMobileProducts=shopMobileIds.map(id=>shopProductsById.get(id));
     const shopMobileOrder=[...shopMobileProducts,...shopProducts.filter(product=>!shopMobileIds.includes(product.id))];
+    const shopPreviewProduct=shopProductsById.get('item-9');
     let shopStop=0,shopCatalogProducts=shopProducts,shopSliderPointer;
     let shopSelected,shopSelectedButton,shopPhotoIndex=0,shopPhotoVersion=0,shopPhotoAnimation,shopLastPhotoAt=0,shopPhotosPaused=false;
     const shopTicks=$('.shop-slider-ticks');
@@ -1864,19 +1877,29 @@
       const tick=document.createElement('img');tick.src='assets/shop-slider-tick.b2272654ddb1.svg';tick.alt='';tick.width=4;tick.height=4;
       shopTicks.append(tick);
     }
+    $$('.shop-mobile-shelf').forEach(shelf=>{
+      for(let index=0;index<3;index++){
+        const tile=document.createElement('span');tile.className='shop-mobile-shelf-item';
+        tile.append(createShopProductImage(shopPreviewProduct));shelf.append(tile);
+      }
+    });
     function renderShopSlider(stop){
-      const amount=compactHome.matches&&stop===0?'1000':shopStops[stop]&&shopNumber.format(shopStops[stop]);
+      const mobile=compactHome.matches;
+      const amount=shopStops[stop]&&shopNumber.format(shopStops[stop]);
       shopSlider.dataset.stop=stop;
       shopSliderControl.value=stop;
       shopSliderControl.setAttribute('aria-valuetext',amount?amount+' Puntos':'Sin cantidad seleccionada');
-      $('strong',shopAmount).textContent=amount;
-      shopIdleTrack.hidden=Boolean(compactHome.matches||shopStop||stop);
-      shopTrack.hidden=!shopIdleTrack.hidden;
+      $('strong',shopAmount).textContent=amount||'';
+      shopIdleTrack.hidden=Boolean(mobile||shopStop||stop);
+      shopTrack.hidden=mobile?stop!==2:!shopIdleTrack.hidden;
     }
     function shopPointerStop(event){
       const bounds=shopSlider.getBoundingClientRect();
       const position=(event.clientX-bounds.left)/bounds.width;
-      if(compactHome.matches)return position<.342?0:position<.717?1:2;
+      if(compactHome.matches){
+        if(position<.04)return !shopStop&&!shopSliderPointer.dragging?1:0;
+        return position<.52?1:2;
+      }
       if(!shopSliderPointer.dragging){
         if(shopStop===0)return 1;
         // En Figma, la marca central vuelve de 100.000 a 5.000 Puntos.
@@ -1896,7 +1919,7 @@
       }
       shopButtons.forEach((button,index)=>{
         const product=shopCatalogProducts[index],img=button.firstElementChild;
-        button.hidden=!product||(!mobile&&shopStop===0);
+        button.hidden=!product||shopStop===0;
         button.tabIndex=!button.hidden&&index===0?0:-1;
         if(!product)return;
         button.dataset.product=product.id;
@@ -1916,11 +1939,11 @@
       shopSlider.style.setProperty('--shop-easing',opening?'ease-out':'ease-in');
       renderShopSlider(stop);
       renderShopProducts();
-      setShopMode(mobile||stop?'ready':'idle');
+      setShopMode(stop?'ready':'idle');
       if(mobile){
         shopProductRow.scrollLeft=0;
-        shopStatus.textContent=shopSliderControl.getAttribute('aria-valuetext')+'. '+shopCatalogProducts.length+' productos.';
-        animateShopPanel(shopProductRow,'ease-out');
+        shopStatus.textContent=stop?shopSliderControl.getAttribute('aria-valuetext')+'. '+shopInstruction.textContent:'Sin cantidad seleccionada.';
+        animateShopPanel(stop?shopInstruction:shopMobileIntro,'ease-out');
         return;
       }
       shopStatus.textContent=stop?shopNumber.format(shopStops[stop])+' Puntos. '+shopInstruction.textContent:'Sin cantidad seleccionada.';
@@ -1964,20 +1987,43 @@
       delete shopSlider.dataset.dragging;
       renderShopSlider(shopStop);
     });
-    const shopButtons=shopProducts.map((slot,index)=>{
+    function createShopProductImage(product){
+      const img=document.createElement('img');
+      img.src=product.image;img.style.cssText=product.crop;img.alt='';img.draggable=false;
+      return img;
+    }
+    function createShopProductButton(product){
       const button=document.createElement('button');button.type='button';button.className='shop-product';button.hidden=true;
-      button.style.setProperty('--column',slot.column);button.style.setProperty('--row',slot.row);
       button.setAttribute('aria-pressed','false');button.setAttribute('aria-controls','shop-product-detail');button.tabIndex=-1;
-      const img=document.createElement('img');img.src=slot.image;img.style.cssText=slot.crop;img.alt='';img.draggable=false;button.append(img);
+      button.append(createShopProductImage(product));shopProductRow.append(button);
+      return button;
+    }
+    const shopPreviewButtons=Array.from({length:3},()=>{
+      const button=createShopProductButton(shopPreviewProduct);
+      button.dataset.product=shopPreviewProduct.id;
+      button.setAttribute('aria-label',shopPreviewProduct.name);
+      button.addEventListener('click',event=>{
+        const matchingButton=shopButtons[shopCatalogProducts.indexOf(shopPreviewProduct)];
+        if(!matchingButton)return;
+        const keyboard=event.detail===0;
+        selectShopProduct(shopPreviewProduct,matchingButton,keyboard);
+        if(!keyboard)matchingButton.focus({preventScroll:true});
+      });
+      return button;
+    });
+    const shopButtons=shopProducts.map((slot,index)=>{
+      const button=createShopProductButton(slot);
+      button.style.setProperty('--column',slot.column);button.style.setProperty('--row',slot.row);
       button.addEventListener('click',event=>selectShopProduct(shopCatalogProducts[index],button,event.detail===0));
       button.addEventListener('keydown',event=>{
+        if(compactHome.matches)return;
         let next;
         const count=shopCatalogProducts.length;
         if(event.key==='Home')next=shopButtons[0];
         if(event.key==='End')next=shopButtons[count-1];
         if(event.key==='ArrowRight')next=shopButtons[(index+1)%count];
         if(event.key==='ArrowLeft')next=shopButtons[(index+count-1)%count];
-        if(!compactHome.matches&&(event.key==='ArrowDown'||event.key==='ArrowUp')){
+        if(event.key==='ArrowDown'||event.key==='ArrowUp'){
           const direction=event.key==='ArrowDown'?1:-1;
           let bestDistance=Infinity;
           shopProducts.forEach((candidate,i)=>{
@@ -1988,7 +2034,22 @@
         }
         if(next){event.preventDefault();shopButtons.forEach(item=>item.tabIndex=item===next?0:-1);next.focus();}
       });
-      shopProductRow.append(button);return button;
+      return button;
+    });
+    function setShopProductTabStop(button){
+      [...shopPreviewButtons,...shopButtons].forEach(item=>item.tabIndex=item===button?0:-1);
+    }
+    shopProductRow.addEventListener('keydown',event=>{
+      if(!compactHome.matches)return;
+      const buttons=[...shopPreviewButtons,...shopButtons].filter(button=>!button.hidden);
+      const index=buttons.indexOf(event.target);
+      if(index<0)return;
+      let next;
+      if(event.key==='Home')next=buttons[0];
+      if(event.key==='End')next=buttons.at(-1);
+      if(event.key==='ArrowRight')next=buttons[(index+1)%buttons.length];
+      if(event.key==='ArrowLeft')next=buttons[(index+buttons.length-1)%buttons.length];
+      if(next){event.preventDefault();setShopProductTabStop(next);next.focus();}
     });
     function canAnimateShopState(){
       return !motionPreference.matches&&typeof shopBoard.animate==='function';
@@ -2033,8 +2094,10 @@
       const mobile=compactHome.matches;
       shopBoard.dataset.mode=mode;shopBoard.dataset.active=String(!idle);
       shopHeading.hidden=!idle;shopIntro.hidden=!idle;shopAmount.hidden=idle;
-      shopMobileIntro.hidden=detail;
-      shopResults.hidden=!detail;shopInstruction.hidden=mobile||mode!=='ready';
+      shopMobileIntro.hidden=!idle;
+      shopResults.hidden=!detail;shopInstruction.hidden=mode!=='ready';
+      shopPreviewButtons.forEach(button=>{button.hidden=!mobile||mode!=='ready';});
+      if(mobile&&mode==='ready')setShopProductTabStop(shopPreviewButtons[0]);
       const hasGallery=!mobile&&detail&&shopSelected?.photos.length>1;
       $('.shop-detail-toolbar').hidden=!hasGallery;$('.shop-gallery-tools').hidden=!hasGallery;
     }
@@ -2063,7 +2126,9 @@
       shopFeature.dataset.generic=String(!product.seller);
       const rect=shopCenter.getBoundingClientRect(),top=siteHeader.getBoundingClientRect().bottom+16;
       if(rect.top<top||rect.bottom>innerHeight-16)window.scrollBy({top:rect.top-top,behavior:'instant'});
-      shopButtons.forEach(item=>{item.setAttribute('aria-pressed',String(item===button));item.tabIndex=item===button?0:-1;});
+      shopButtons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      setShopProductTabStop(button);
+      if(compactHome.matches)revealShopProduct(button);
       $('.shop-product-name').textContent=product.name;
       $('.shop-product-seller').textContent=product.seller?'Vendido por: '+product.seller:product.category;
       const logo=$('.shop-seller');logo.hidden=!product.logo;if(product.logo){logo.src=product.logo;logo.alt=product.seller;}
@@ -2085,13 +2150,19 @@
       shopSelectedButton?.setAttribute('aria-pressed','false');
       shopSelected=null;shopSelectedButton=null;shopPhotoVersion++;shopPhotoAnimation?.cancel();
     }
+    function revealShopProduct(button){
+      const row=shopProductRow.getBoundingClientRect(),card=button.getBoundingClientRect();
+      shopProductRow.scrollLeft+=Math.min(0,card.left-row.left)+Math.max(0,card.right-row.right);
+    }
     function closeShopDetail(){
       const button=shopSelectedButton;
       clearShopSelection();
       setShopMode('ready');
-      if(compactHome.matches)animateShopPanel(shopMobileIntro,'ease-out');
-      else animateShopPanel(shopInstruction);
-      shopStatus.textContent=compactHome.matches?'Productos disponibles.':shopInstruction.textContent;
+      if(compactHome.matches){
+        animateShopPanel(shopInstruction,'ease-out');
+        setShopProductTabStop(button);revealShopProduct(button);
+      }else animateShopPanel(shopInstruction);
+      shopStatus.textContent=shopInstruction.textContent;
       button.focus({preventScroll:true});
     }
     function updateShopLayout(){
@@ -2099,9 +2170,7 @@
       renderShopSlider(shopStop);
       renderShopProducts();
       shopProductRow.scrollLeft=0;
-      const instructions=compactHome.matches?'shop-mobile-calculator-keyboard':'shop-calculator-keyboard';
-      shopSliderControl.setAttribute('aria-describedby',instructions+' shop-catalog-note');
-      setShopMode(compactHome.matches||shopStop?'ready':'idle');
+      setShopMode(shopStop?'ready':'idle');
     }
     compactHome.addEventListener('change',updateShopLayout);
     updateShopLayout();

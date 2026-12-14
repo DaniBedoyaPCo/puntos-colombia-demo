@@ -1,0 +1,27 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="370" height="18" viewBox="0 0 370 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 49005">
+<rect id="Rectangle 152" x="1.02629" y="0.5" width="368.474" height="17" rx="8.5" stroke="#D0D5DD"/>
+<rect id="Rectangle 153" x="0.5" y="0.5" width="24.2991" height="17" rx="8.5" fill="#7D45F4" stroke="#AB8EFF"/>
+<g id="Frame 4474026">
+<circle id="Ellipse 103" cx="14.5263" cy="9" r="2" fill="#D0D5DD"/>
+<circle id="Ellipse 102" cx="45.5694" cy="9" r="2" fill="#D0D5DD"/>
+<circle id="Ellipse 104" cx="76.6124" cy="9" r="2" fill="#D0D5DD"/>
+<circle id="Ellipse 101" cx="107.655" cy="9" r="2" fill="#D0D5DD"/>
+<circle id="Ellipse 105" cx="138.699" cy="9" r="2" fill="#D0D5DD"/>
+<circle id="Ellipse 100" cx="169.742" cy="9" r="2" fill="#D0D5DD"/>
+<circle id="Ellipse 94" cx="200.785" cy="9" r="2" fill="#D0D5DD"/>
+<circle id="Ellipse 95" cx="231.828" cy="9" r="2" fill="#D0D5DD"/>
+<circle id="Ellipse 96" cx="262.871" cy="9" r="2" fill="#D0D5DD"/>
+<circle id="Ellipse 97" cx="293.914" cy="9" r="2" fill="#D0D5DD"/>
+<circle id="Ellipse 98" cx="324.957" cy="9" r="2" fill="#D0D5DD"/>
+<circle id="Ellipse 99" cx="356" cy="9" r="2" fill="#D0D5DD"/>
+</g>
+<g id="Ellipse 94_2">
+<ellipse cx="17.3797" cy="9" rx="9.47368" ry="9" fill="#DED6FF"/>
+<mask id="stroke0_0_14" fill="white">
+<path d="M26.8534 9C26.8534 13.9706 22.6118 18 17.3797 18C12.1475 18 7.90598 13.9706 7.90598 9C7.90598 4.02944 12.1475 0 17.3797 0C22.6118 0 26.8534 4.02944 26.8534 9Z"/>
+</mask>
+<ellipse cx="17.3797" cy="9" rx="9.47368" ry="9" stroke-width="2" stroke="#AB8EFF" mask="url(#stroke0_0_14)"/>
+</g>
+</g>
+</svg>
