@@ -6,7 +6,7 @@
   <meta name="description" content="Todo lo que compras te da Puntos. Todo lo que sueñas se hace realidad al instante.">
   <link rel="icon" type="image/svg+xml" href="assets/figma-fc529.7bce3d9e2e9e.svg">
   <title>Puntos Colombia — Vive tus Puntos</title>
-  <script>document.documentElement.dataset.page=location.hash.startsWith("#aliado/")?"ally":["#marcas-aliadas","#locales-aliados"].includes(location.hash)?"allies":"home";</script>
+  <script>document.documentElement.dataset.page=location.hash==="#terminos-y-condiciones"?"terms":location.hash.startsWith("#aliado/")?"ally":["#marcas-aliadas","#locales-aliados"].includes(location.hash)?"allies":"home";</script>
   <style>
     @font-face{font-family:Poppins;src:url('assets/poppins-regular.cdedb1729aca.ttf') format('truetype');font-weight:400;font-display:swap}
     @font-face{font-family:Poppins;src:url('assets/poppins-medium.fcff04f4bec2.ttf') format('truetype');font-weight:500;font-display:swap}
@@ -791,21 +791,21 @@
     html[data-page=allies] #home-page{display:none}html[data-page=allies] #allies-page{display:flex}
     html[data-page=allies] main{padding-top:32px}
     /* En Marcas aliadas se conserva solo la navegación del header, sin fila de búsqueda. */
-    html:is([data-page=allies],[data-page=ally]) .site-header .utility-navigation{display:none}
-    html:is([data-page=allies],[data-page=ally]) .header-shell{height:96px}
+    html:is([data-page=allies],[data-page=ally],[data-page=terms]) .site-header .utility-navigation{display:none}
+    html:is([data-page=allies],[data-page=ally],[data-page=terms]) .header-shell{height:96px}
     @media(min-width:1001px){
-      html:is([data-page=allies],[data-page=ally]) .header-content{gap:0}
-      html:is([data-page=allies],[data-page=ally]) .audience-navigation{margin-bottom:0}
-      html:is([data-page=allies],[data-page=ally]) .site-header .primary-navigation{height:64px}
-      html[data-page=allies] .header-shell{height:104px}
-      html[data-page=allies] .site-header .primary-navigation{height:72px}
+      html:is([data-page=allies],[data-page=ally],[data-page=terms]) .header-content{gap:0}
+      html:is([data-page=allies],[data-page=ally],[data-page=terms]) .audience-navigation{margin-bottom:0}
+      html:is([data-page=allies],[data-page=ally],[data-page=terms]) .site-header .primary-navigation{height:64px}
+      html:is([data-page=allies],[data-page=terms]) .header-shell{height:104px}
+      html:is([data-page=allies],[data-page=terms]) .site-header .primary-navigation{height:72px}
     }
     @media(max-width:1000px){
-      html:is([data-page=allies],[data-page=ally]) .header-shell{height:72px}
-      html:is([data-page=allies],[data-page=ally]) .site-header .primary-navigation{height:72px;padding:16px}
+      html:is([data-page=allies],[data-page=ally],[data-page=terms]) .header-shell{height:72px}
+      html:is([data-page=allies],[data-page=ally],[data-page=terms]) .site-header .primary-navigation{height:72px;padding:16px}
     }
 
-    html:is([data-page=allies],[data-page=ally]) :is(.floating-app,.app-morph-layer){display:none}
+    html:is([data-page=allies],[data-page=ally],[data-page=terms]) :is(.floating-app,.app-morph-layer){display:none}
     .site-header :is(.nav-link,.nav-trigger)[aria-current]:not([aria-current=false]){color:#101828;background:#f9fafb;border-radius:8px;font-weight:600}
     #allies-page{flex-direction:column;gap:54px;min-width:0;width:100%}
     .allies-container{width:calc(100% - 2*var(--gutter));max-width:1216px;margin-inline:auto}
@@ -1142,6 +1142,36 @@
     }
     @media(prefers-reduced-motion:reduce){
       .allies-autocomplete,.allies-autocomplete[hidden],.allies-match-brands button,.allies-category-tile>img{transition:none}
+    }
+
+    /* Términos y Condiciones de nuestros productos · 2227:37307 y 2236:7413. */
+    #terminos-y-condiciones{display:none}
+    html[data-page=terms] #home-page,html[data-page=terms] .faq{display:none}
+    html[data-page=terms] #terminos-y-condiciones{display:block}
+    html[data-page=terms] main{padding-top:0}
+    .terms-documents{padding-block:56px 8px}
+    .terms-documents h1{margin-bottom:40px;text-align:center}
+    .terms-documents h1 span{display:block;color:var(--primary)}
+    .terms-document-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px;margin:0;padding:0;list-style:none}
+    .terms-document-grid li{display:flex;min-width:0}
+    .terms-document{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto;align-items:start;gap:16px;width:100%;min-height:175px;padding:24px;border:1px solid var(--border);border-radius:16px;background:#fff;color:#344054}
+    .terms-document-icon{display:grid;place-items:center;box-sizing:border-box;width:48px;height:48px;border:8px solid #ded6ff;border-radius:50%;background:#c2b0ff}
+    .terms-document-chevron{align-self:start;margin-top:12px}
+    .terms-document-label{grid-column:1/-1;font-size:24px;line-height:32px;font-weight:600}
+    @media(hover:hover){.terms-document:hover{box-shadow:0 1px 3px #1018281a,0 1px 2px #1018280f}}
+    @media(max-width:1000px){
+      .terms-document-grid{gap:24px}
+      .terms-document{padding:20px}
+    }
+    @media(max-width:760px){
+      .terms-documents{padding-block:32px 0}
+      .terms-documents h1{margin-bottom:32px;font-size:20px;line-height:30px;letter-spacing:0}
+      .terms-document-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+      .terms-document{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto;align-items:center;min-height:50px;padding:8px 16px;border-radius:8px}
+      .terms-document-icon{width:32px;height:32px;border-width:4px}
+      .terms-document-label{grid-row:1;grid-column:2;font-size:14px;line-height:20px;font-weight:500}
+      .terms-document-chevron{grid-row:1;grid-column:3;align-self:center;margin-top:0}
+      html[data-page=terms] .back-top{display:none}
     }
 
     /* Detalle de aliado · Figma 1740:2546. */
@@ -1560,7 +1590,7 @@
         </div>
       </div>
     </section>
-    <section class="allies-terms allies-reveal" aria-labelledby="allies-terms-title" data-figma-node="1967:8215"><div class="allies-terms-inner allies-container"><span class="allies-terms-icon" aria-hidden="true"><img src="assets/aliados-264d1.51af678d7c28.svg" alt=""></span><div class="allies-terms-copy"><h2 id="allies-terms-title">Términos y condiciones</h2><p>Conoce los términos y condiciones de nuestros productos y la información de contacto de <span>nuestras Marcas Aliadas</span></p></div><button class="pill allies-terms-open" type="button">Consultar</button></div></section>
+    <section class="allies-terms allies-reveal" aria-labelledby="allies-terms-title" data-figma-node="1967:8215"><div class="allies-terms-inner allies-container"><span class="allies-terms-icon" aria-hidden="true"><img src="assets/aliados-264d1.51af678d7c28.svg" alt=""></span><div class="allies-terms-copy"><h2 id="allies-terms-title">Términos y condiciones</h2><p>Conoce los términos y condiciones de nuestros productos y la información de contacto de <span>nuestras Marcas Aliadas</span></p></div><a class="pill allies-terms-open" href="#terminos-y-condiciones">Consultar</a></div></section>
   </div>
 
   <div id="ally-detail-page" aria-label="Detalle de aliado" data-figma-node="1740:2546" inert>
@@ -1576,6 +1606,57 @@
       <section class="ally-recommendations ally-section" aria-labelledby="ally-recommendations-title"><h2 id="ally-recommendations-title">Recomendado para ti</h2><div class="ally-recommendation-track" aria-label="Aliados recomendados" tabindex="0"></div></section>
     </div>
   </div>
+    <section id="terminos-y-condiciones" class="terms-documents allies-container" aria-labelledby="terms-documents-title" data-figma-node="2227:37307" inert>
+      <h1 id="terms-documents-title" tabindex="-1"><span>Términos y Condiciones</span> de nuestros productos</h1>
+      <span id="terms-new-tab" class="sr-only">Abre en una pestaña nueva</span>
+      <ul class="terms-document-grid" data-figma-node="2238:15631">
+        <li><a class="terms-document" href="https://www.puntoscolombia.com/personas/aliados" target="_blank" rel="noopener noreferrer" aria-describedby="terms-new-tab">
+          <picture class="terms-document-icon"><source media="(max-width:760px)" srcset="assets/terms-partners-mobile.d233e0480a6c.svg"><img src="assets/terms-partners-desktop.c895473f1a7d.svg" alt=""></picture>
+          <img class="terms-document-chevron" src="assets/terms-chevron.67b6c326d1a1.svg" alt="">
+          <span class="terms-document-label">Marcas Aliadas</span>
+        </a></li>
+        <li><a class="terms-document" href="https://landing.puntoscolombia.com/hubfs/doclegales/Reglamento-del-Programa-de-Fidelidad-Persona-Natural.pdf#page=4" target="_blank" rel="noopener noreferrer" aria-describedby="terms-new-tab">
+          <picture class="terms-document-icon"><source media="(max-width:760px)" srcset="assets/terms-stores-mobile.8529ec1cc0e5.svg"><img src="assets/terms-stores-desktop.23e147e185dd.svg" alt=""></picture>
+          <img class="terms-document-chevron" src="assets/terms-chevron.67b6c326d1a1.svg" alt="">
+          <span class="terms-document-label">Tiendas físicas</span>
+        </a></li>
+        <li><a class="terms-document" href="https://www.puntoscolombia.com/personas/bonos-digitales" target="_blank" rel="noopener noreferrer" aria-describedby="terms-new-tab">
+          <picture class="terms-document-icon"><source media="(max-width:760px)" srcset="assets/terms-vouchers-mobile.fe6869dabe9e.svg"><img src="assets/terms-vouchers-desktop.373430e96aa5.svg" alt=""></picture>
+          <img class="terms-document-chevron" src="assets/terms-chevron.67b6c326d1a1.svg" alt="">
+          <span class="terms-document-label">Bonos</span>
+        </a></li>
+        <li><a class="terms-document" href="https://corporativo.puntoscolombia.com/hubfs/doclegales/Reglamento-del-Programa-de-Lealtad-para-Cliente-Empresarial.pdf#page=6" target="_blank" rel="noopener noreferrer" aria-describedby="terms-new-tab">
+          <picture class="terms-document-icon"><source media="(max-width:760px)" srcset="assets/terms-incentives-mobile.689c14da72a9.svg"><img src="assets/terms-incentives-desktop.eb449c54f9b1.svg" alt=""></picture>
+          <img class="terms-document-chevron" src="assets/terms-chevron.67b6c326d1a1.svg" alt="">
+          <span class="terms-document-label">Incentivos</span>
+        </a></li>
+        <li><a class="terms-document" href="https://tiendaonline.puntoscolombia.com/marketplace/condiciones-uso-catalogo-digital" target="_blank" rel="noopener noreferrer" aria-describedby="terms-new-tab">
+          <picture class="terms-document-icon"><source media="(max-width:760px)" srcset="assets/terms-shop-mobile.5388659a677f.svg"><img src="assets/terms-shop-desktop.2605e742320e.svg" alt=""></picture>
+          <img class="terms-document-chevron" src="assets/terms-chevron.67b6c326d1a1.svg" alt="">
+          <span class="terms-document-label">Tienda Online</span>
+        </a></li>
+        <li><a class="terms-document" href="https://landing.puntoscolombia.com/hubfs/2022/10-Octubre/27-boton-puntos-colombia/tyc-Boton-Puntos.pdf" target="_blank" rel="noopener noreferrer" aria-describedby="terms-new-tab">
+          <picture class="terms-document-icon"><source media="(max-width:760px)" srcset="assets/terms-button-mobile.3b7897a177c4.svg"><img src="assets/terms-button-desktop.58f69feb286e.svg" alt=""></picture>
+          <img class="terms-document-chevron" src="assets/terms-chevron.67b6c326d1a1.svg" alt="">
+          <span class="terms-document-label">Botón</span>
+        </a></li>
+        <li><a class="terms-document" href="https://landing.puntoscolombia.com/terminos-y-condiciones-plataforma-digital-viajes" target="_blank" rel="noopener noreferrer" aria-describedby="terms-new-tab">
+          <picture class="terms-document-icon"><source media="(max-width:760px)" srcset="assets/terms-travel-mobile.7aded5df4803.svg"><img src="assets/terms-travel-desktop.f18844a009df.svg" alt=""></picture>
+          <img class="terms-document-chevron" src="assets/terms-chevron.67b6c326d1a1.svg" alt="">
+          <span class="terms-document-label">Viajes</span>
+        </a></li>
+        <li><a class="terms-document" href="https://landing.puntoscolombia.com/hubfs/doclegales/Reglamento-del-Programa-de-Fidelidad-Persona-Natural.pdf#page=6" target="_blank" rel="noopener noreferrer" aria-describedby="terms-new-tab">
+          <picture class="terms-document-icon"><source media="(max-width:760px)" srcset="assets/terms-services-mobile.c30c9284efe0.svg"><img src="assets/terms-services-desktop.ee003bb7e583.svg" alt=""></picture>
+          <img class="terms-document-chevron" src="assets/terms-chevron.67b6c326d1a1.svg" alt="">
+          <span class="terms-document-label">Servicios cotidianos</span>
+        </a></li>
+        <li><a class="terms-document" href="https://landing.puntoscolombia.com/hubfs/doclegales/Reglamento-del-Programa-de-Fidelidad-Persona-Natural.pdf#page=5" target="_blank" rel="noopener noreferrer" aria-describedby="terms-new-tab">
+          <picture class="terms-document-icon"><source media="(max-width:760px)" srcset="assets/terms-stores-mobile.8529ec1cc0e5.svg"><img src="assets/terms-stores-desktop.23e147e185dd.svg" alt=""></picture>
+          <img class="terms-document-chevron" src="assets/terms-chevron.67b6c326d1a1.svg" alt="">
+          <span class="terms-document-label">Tiendas físicas 2</span>
+        </a></li>
+      </ul>
+    </section>
     <section class="faq container" id="preguntas" aria-labelledby="faq-title" data-figma-node="1219:27296"><h2 id="faq-title">¿Tienes alguna duda?</h2><div class="faq-items"><details><summary>¿Qué es Puntos Colombia?<span class="faq-icon" aria-hidden="true"></span></summary><p>Todo lo que compras te da Puntos. Todo lo que sueñas se hace realidad al instante.</p></details><details><summary>¿Cómo puedo acumular Puntos?<span class="faq-icon" aria-hidden="true"></span></summary><p>Haz tu compra en nuestras marcas aliadas. Antes de pagar, di en caja que quieres acumular Puntos Colombia y da tu número de documento de identidad.</p></details><details open><summary>¿Dónde puedo redimir mis Puntos?<span class="faq-icon" aria-hidden="true"></span></summary><p>Puedes redimir tus Puntos en nuestras marcas aliadas, en la Tienda Online, en viajes y en bonos digitales. Explora las posibilidades y elige la que más te guste.</p></details><details><summary>¿Cómo me registro?<span class="faq-icon" aria-hidden="true"></span></summary><p>Regístrate y empieza a acumular Puntos en las compras de tu día a día.</p></details></div><a class="pill help-button" href="#recursos">Visitar centro de ayuda</a></section>
   </main>
   <footer class="footer" data-figma-node="1219:27298"><a class="back-top" href="#inicio">Volver al inicio<img src="assets/figma-7eea9.32c47b83843b.svg" alt=""></a><div class="footer-columns container"><div class="footer-column"><div class="footer-group" id="acerca"><h3>Acerca de Puntos Colombia</h3><a href="#acerca" data-prototype-unlinked>Trabaja con nosotros</a><a href="#acerca" data-prototype-unlinked>Sostenibilidad</a><a href="#acerca" data-prototype-unlinked>Noticias</a><a class="contact" href="tel:6043494371">Línea ética (604) 349 4371</a><a class="contact" href="mailto:lineaetica@puntoscolombia.com">lineaetica@puntoscolombia.com</a></div><div class="footer-group" id="recursos"><h3>Recursos</h3><a href="#preguntas">Centro de ayuda</a><a href="#recursos" data-prototype-unlinked>Documentos legales</a></div></div><div class="footer-column"><div class="footer-group"><h3>Disfruta tus Puntos</h3><a href="#preguntas">¿Cómo funciona?</a><a href="#marcas-aliadas">Marcas Aliadas</a><a href="#experiencias">Tienda Online</a><a href="#experiencias">Viajes</a><a href="#experiencias" data-prototype-unlinked>Botón Puntos Colombia</a><a href="#experiencias" data-prototype-unlinked>Puntos Pay</a><a href="#experiencias" data-prototype-unlinked>Membresía</a></div><div class="footer-group" id="empresas"><h3>Empresas</h3><a href="#empresas" data-prototype-unlinked>¿Quieres ser Aliado?</a></div></div><div class="footer-column footer-contact"><div class="footer-group"><h3>Contáctanos</h3><a class="contact" href="https://wa.me/573009120488" target="_blank" rel="noopener noreferrer">Línea móvil / WhatsApp<br>(+57) 300 912 0488</a><a class="contact" href="tel:018000423600">Línea nacional 018000 423 600</a><a class="contact" href="mailto:servicio@clientes.puntoscolombia.com">servicio@clientes.puntoscolombia.com</a></div><div class="sic-logo"><img src="assets/figma-f6790.3851902e5101.png" alt="Industria y Comercio, Superintendencia"></div><div class="footer-download"><p>Descarga nuestra App:</p><div class="footer-stores"><a href="#descarga"><img src="assets/figma-4a491.553bca40639a.png" alt="App Store"></a><a href="#descarga"><img src="assets/figma-a8d94.7d163deefff0.png" alt="Google Play"></a><a href="#descarga"><img src="assets/figma-222d7.3089e527c12d.svg" alt="AppGallery"></a></div></div></div></div><div class="footer-bottom"><div class="social-links"><span>Síguenos en:</span><a class="social-white" href="#inicio" aria-label="Instagram" data-prototype-unlinked><img src="assets/figma-6bf7b.0c687fb5f861.svg" alt=""></a><a class="social-white" href="#inicio" aria-label="X" data-prototype-unlinked><img src="assets/figma-9e564.806d1eca2df1.svg" alt=""></a><a href="#inicio" aria-label="YouTube" data-prototype-unlinked><img src="assets/figma-62ba5.e002fd07e7d3.svg" alt=""></a><a href="#inicio" aria-label="TikTok" data-prototype-unlinked><img src="assets/figma-50045.5756f35670fe.svg" alt=""></a><a href="#inicio" aria-label="LinkedIn" data-prototype-unlinked><img src="assets/figma-c43da.291142dbf58c.svg" alt=""></a></div><p class="copyright">TODOS LOS DERECHOS RESERVADOS. PUNTOS COLOMBIA S.A.S. NIT: 901081311-0.<br>Carrera 48 No 32B sur 139 Piso 9 Oficina 904. Envigado, Antioquia. <a href="mailto:notificacionesjudiciales@puntoscolombia.com">notificacionesjudiciales@puntoscolombia.com</a> teléfono: <strong>01 8000 423 600.</strong> Email: <a href="mailto:servicio@clientes.puntoscolombia.com"><strong>servicio@clientes.puntoscolombia.com</strong></a></p></div></footer>
@@ -1641,7 +1722,7 @@
     ];
     let selectedOption=-1,searchController=null,filterTimer=0,searchAvailable=true,suppressSearchFocus=false;
     function cancelSearch(){clearTimeout(filterTimer);searchController?.abort();searchController=null;}
-    function headerSearchEnabled(){return searchAvailable&&!['allies','ally'].includes(document.documentElement.dataset.page);}
+    function headerSearchEnabled(){return searchAvailable&&!['allies','ally','terms'].includes(document.documentElement.dataset.page);}
     function setSearchState(state){
       if(!headerSearchEnabled())state='disabled';
       const listOpen=state==='suggestions'||state==='results';
@@ -1854,7 +1935,7 @@
       headerScrolled=window.scrollY>64?true:window.scrollY<=4?false:headerScrolled;
       siteHeader.classList.toggle('is-scrolled',headerScrolled);
       const nextCompact=!mobileLayout.matches&&headerScrolled&&!headerHovered&&!siteHeader.contains(document.activeElement)&&!siteHeader.classList.contains('mobile-open');
-      const utilityHidden=nextCompact||['allies','ally'].includes(headerRoot.dataset.page);
+      const utilityHidden=nextCompact||['allies','ally','terms'].includes(headerRoot.dataset.page);
       utilityNavigation.inert=utilityHidden;
       utilityNavigation.setAttribute('aria-hidden',String(utilityHidden));
       if(nextCompact===headerCompact)return;
@@ -3487,16 +3568,6 @@
     alliesDialog.addEventListener('cancel',event=>{event.preventDefault();closeAllyDialog();});
     alliesDialog.addEventListener('click',event=>{if(event.target!==alliesDialog)return;const rect=alliesDialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)closeAllyDialog();});
     alliesDialog.addEventListener('close',()=>{document.body.style.overflow='';});
-    $('.allies-terms-open').addEventListener('click',event=>{
-      alliesDialogRevision++;alliesDialogOpener=event.currentTarget;
-      $('#allies-dialog-title').textContent='Términos y condiciones';
-      const body=$('.allies-dialog-body',alliesDialog);body.replaceChildren();
-      const text=document.createElement('p');text.textContent='Consulta los términos y condiciones de nuestros productos y la información de contacto de nuestras Marcas Aliadas en los canales de Puntos Colombia.';
-      const link=document.createElement('a');link.className='pill';link.href='mailto:servicio@clientes.puntoscolombia.com';link.textContent='Contactar a Puntos Colombia';body.append(text,link);
-      alliesDialog.showModal();document.body.style.overflow='hidden';
-      alliesAnimate(alliesDialog,[{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}]);
-    });
-
     // Mapa ilustrativo del diseño: selección enlazada entre los pines y la lista.
     const alliesMap=$('.allies-map'),alliesMapScene=$('.allies-map-scene');
     let alliesMapZoom=1,alliesCity='Medellín';
@@ -3750,12 +3821,18 @@
     new ResizeObserver(sizeAllyDetailMap).observe(allyDetailMap);
     const allyTabLayout=()=>$('.ally-benefit-tabs').setAttribute('aria-orientation',innerWidth<=760?'horizontal':'vertical');window.addEventListener('resize',allyTabLayout);allyTabLayout();
 
+    const termsPage=$('#terminos-y-condiciones'),termsTitle=$('#terms-documents-title');
+    const routeSections={home:$('#contenido'),allies:alliesPage,ally:allyDetailPage,terms:termsPage};
+    const routeHeadings={home:$('.logo'),allies:$('#allies-title'),ally:$('#ally-detail-title'),terms:termsTitle};
+
     // Una ruta hash mantiene la entrega autónoma y permite enlaces directos en GitHub Pages.
     let alliesRouteRevision=0,alliesHandledHash=location.hash;
     function allyIdFromHash(hash){try{return hash.startsWith('#aliado/')?decodeURIComponent(hash.slice(8)):null;}catch{return null;}}
     function alliesRouteFor(hash,state){
       if(hash.startsWith('#aliado/'))return allyById.has(allyIdFromHash(hash))?'ally':'allies';
       if(['#marcas-aliadas','#locales-aliados'].includes(hash))return 'allies';
+      if(hash==='#terminos-y-condiciones')return 'terms';
+      if(hash==='#preguntas'&&(state?.page||document.documentElement.dataset.page)==='terms')return 'home';
       if(['#preguntas','#recursos','#acerca','#empresas','#contenido'].includes(hash))return state?.page||document.documentElement.dataset.page||'home';
       return 'home';
     }
@@ -3766,7 +3843,8 @@
       if(alliesDialog.open){alliesDialogRevision++;alliesDialog.close();}
       if(!initial&&!pop){
         let opener=null;
-        if(allyDetailOpener===alliesQuery)opener='#allies-query';
+        if(next==='terms'&&previous==='allies')opener='.allies-terms-open';
+        else if(allyDetailOpener===alliesQuery)opener='#allies-query';
         else if(allyDetailOpener?.dataset.ally){
           const card=allyDetailOpener.classList.contains('allies-brand')?'.allies-brand':'';
           opener=card+'[data-ally="'+allyDetailOpener.dataset.ally+'"]';
@@ -3774,7 +3852,7 @@
         history.replaceState({...history.state,page:previous,allyId:previousAlly,scrollY:window.scrollY,opener},'',location.href);
         history.pushState({page:next,fromAllies:previous==='allies'},'',hash);
       }
-      const leaving=previous==='ally'?allyDetailPage:previous==='allies'?alliesPage:$('#contenido');
+      const leaving=routeSections[previous];
       const changing=previous!==next||(next==='ally'&&previousAlly!==allyIdFromHash(hash));
       if(changing&&!initial){
         await alliesAnimate(leaving,[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -10px'}],{duration:140,easing:'ease-in'});
@@ -3783,22 +3861,22 @@
       if(next!=='home'&&shell.contains(document.activeElement))$('.logo').focus({preventScroll:true});
       if(next==='ally')renderAllyDetail(allyById.get(allyIdFromHash(hash)||state?.allyId)||allyDetailBrand);
       $('#locales-aliados').hidden=hash!=='#locales-aliados';
-      root.dataset.page=next;homePage.inert=next!=='home';alliesPage.inert=next!=='allies';allyDetailPage.inert=next!=='ally';
+      root.dataset.page=next;homePage.inert=next!=='home';alliesPage.inert=next!=='allies';allyDetailPage.inert=next!=='ally';termsPage.inert=next!=='terms';
       closeSearch();
-      document.title=next==='ally'?allyDetailBrand.name+' | Puntos Colombia':next==='allies'?'Marcas aliadas | Puntos Colombia':'Puntos Colombia — Vive tus Puntos';
-      $$('.nav-link').forEach(link=>{if(next!=='home'&&link.hash==='#marcas-aliadas')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+      document.title=next==='ally'?allyDetailBrand.name+' | Puntos Colombia':next==='allies'?'Marcas aliadas | Puntos Colombia':next==='terms'?'Términos y Condiciones | Puntos Colombia':'Puntos Colombia — Vive tus Puntos';
+      $$('.nav-link').forEach(link=>{if((next==='allies'||next==='ally')&&link.hash==='#marcas-aliadas')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
       finishAppMorph();invalidateAppGeometry();requestHeaderUpdate();observeEntrances();
       await new Promise(resolve=>requestAnimationFrame(resolve));if(revision!==alliesRouteRevision)return;
       sizeAlliesMap();sizeAllyDetailMap();if(next==='home'){positionPromotion();requestEducationLayout();}
       if(pop&&Number.isFinite(state?.scrollY))window.scrollTo({top:state.scrollY,behavior:'instant'});
-      else if(hash.startsWith('#aliado/')||['#marcas-aliadas','#inicio','', '#'].includes(hash))window.scrollTo({top:0,behavior:'instant'});
+      else if(hash.startsWith('#aliado/')||['#marcas-aliadas','#terminos-y-condiciones','#inicio','', '#'].includes(hash))window.scrollTo({top:0,behavior:'instant'});
       else document.getElementById(hash.slice(1))?.scrollIntoView({behavior:'instant',block:'start'});
       if(changing&&!initial){
-        const entering=next==='ally'?allyDetailPage:next==='allies'?alliesPage:$('#contenido');
+        const entering=routeSections[next];
         alliesAnimate(entering,[{opacity:0,translate:'0 14px'},{opacity:1,translate:'0 0'}],{duration:360});
         const candidate=pop&&state?.opener?document.querySelector(state.opener):null;
         const restored=candidate?.getClientRects().length?candidate:null;
-        const title=restored||(next==='ally'?$('#ally-detail-title'):next==='allies'?$('#allies-title'):$('.logo'));title.focus({preventScroll:true});
+        const title=restored||routeHeadings[next];title.focus({preventScroll:true});
       }
       history.replaceState({...history.state,page:next,allyId:next==='ally'?allyDetailBrand.id:null},'',location.href);
     }
