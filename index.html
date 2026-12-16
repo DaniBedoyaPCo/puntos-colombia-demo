@@ -6,7 +6,7 @@
   <meta name="description" content="Todo lo que compras te da Puntos. Todo lo que sueñas se hace realidad al instante.">
   <link rel="icon" type="image/svg+xml" href="assets/figma-fc529.7bce3d9e2e9e.svg">
   <title>Puntos Colombia — Vive tus Puntos</title>
-  <script>document.documentElement.dataset.page=location.hash==="#terminos-y-condiciones"?"terms":location.hash.startsWith("#aliado/")?"ally":["#marcas-aliadas","#locales-aliados"].includes(location.hash)?"allies":"home";</script>
+  <script>document.documentElement.dataset.page=location.hash==="#terminos-y-condiciones"?"terms":location.hash.startsWith("#aliado/")?(location.hash.includes("/producto/")?"ally-product":"ally"):["#marcas-aliadas","#locales-aliados"].includes(location.hash)?"allies":"home";</script>
   <style>
     @font-face{font-family:Poppins;src:url('assets/poppins-regular.cdedb1729aca.ttf') format('truetype');font-weight:400;font-display:swap}
     @font-face{font-family:Poppins;src:url('assets/poppins-medium.fcff04f4bec2.ttf') format('truetype');font-weight:500;font-display:swap}
@@ -791,21 +791,20 @@
     html[data-page=allies] #home-page{display:none}html[data-page=allies] #allies-page{display:flex}
     html[data-page=allies] main{padding-top:32px}
     /* En Marcas aliadas se conserva solo la navegación del header, sin fila de búsqueda. */
-    html:is([data-page=allies],[data-page=ally],[data-page=terms]) .site-header .utility-navigation{display:none}
-    html:is([data-page=allies],[data-page=ally],[data-page=terms]) .header-shell{height:96px}
+    html:is([data-page=allies],[data-page=ally],[data-page=terms],[data-page=ally-product]) .site-header .utility-navigation{display:none}
+    html:is([data-page=allies],[data-page=ally],[data-page=terms],[data-page=ally-product]) .header-shell{height:96px}
     @media(min-width:1001px){
-      html:is([data-page=allies],[data-page=ally],[data-page=terms]) .header-content{gap:0}
-      html:is([data-page=allies],[data-page=ally],[data-page=terms]) .audience-navigation{margin-bottom:0}
-      html:is([data-page=allies],[data-page=ally],[data-page=terms]) .site-header .primary-navigation{height:64px}
-      html:is([data-page=allies],[data-page=terms]) .header-shell{height:104px}
-      html:is([data-page=allies],[data-page=terms]) .site-header .primary-navigation{height:72px}
+      html:is([data-page=allies],[data-page=ally],[data-page=terms],[data-page=ally-product]) .header-content{gap:0}
+      html:is([data-page=allies],[data-page=ally],[data-page=terms],[data-page=ally-product]) .audience-navigation{margin-bottom:0}
+      html:is([data-page=allies],[data-page=ally],[data-page=terms],[data-page=ally-product]) .header-shell{height:104px}
+      html:is([data-page=allies],[data-page=ally],[data-page=terms],[data-page=ally-product]) .site-header .primary-navigation{height:72px}
     }
     @media(max-width:1000px){
-      html:is([data-page=allies],[data-page=ally],[data-page=terms]) .header-shell{height:72px}
-      html:is([data-page=allies],[data-page=ally],[data-page=terms]) .site-header .primary-navigation{height:72px;padding:16px}
+      html:is([data-page=allies],[data-page=ally],[data-page=terms],[data-page=ally-product]) .header-shell{height:72px}
+      html:is([data-page=allies],[data-page=ally],[data-page=terms],[data-page=ally-product]) .site-header .primary-navigation{height:72px;padding:16px}
     }
 
-    html:is([data-page=allies],[data-page=ally],[data-page=terms]) :is(.floating-app,.app-morph-layer){display:none}
+    html:is([data-page=allies],[data-page=ally],[data-page=terms],[data-page=ally-product]) :is(.floating-app,.app-morph-layer){display:none}
     .site-header :is(.nav-link,.nav-trigger)[aria-current]:not([aria-current=false]){color:#101828;background:#f9fafb;border-radius:8px;font-weight:600}
     #allies-page{flex-direction:column;gap:54px;min-width:0;width:100%}
     .allies-container{width:calc(100% - 2*var(--gutter));max-width:1216px;margin-inline:auto}
@@ -1174,55 +1173,71 @@
       html[data-page=terms] .back-top{display:none}
     }
 
-    /* Detalle de aliado · Figma 1740:2546. */
-    #ally-detail-page{display:none;min-width:0;width:100%;padding-bottom:72px}
-    html[data-page=ally] #home-page,html[data-page=ally] #allies-page{display:none}
-    html[data-page=ally] #ally-detail-page{display:block}
-    html[data-page=ally] main{padding-top:32px;background:#fcfcfd}
-    html[data-page=ally] :is(.faq,.help,.help-section){display:none}
-    .ally-detail-container{width:calc(100% - 2*var(--gutter));max-width:1216px;margin-inline:auto}
-    .ally-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:560px;border-radius:20px;overflow:hidden;background:#101828;box-shadow:0 4px 6px -1px #1018281a,0 2px 4px -2px #1018280f;color:white}
-    .ally-hero-photo{position:absolute;z-index:-3;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
-    .ally-hero[data-brand=mango] .ally-hero-photo{height:auto;top:-17.87%;object-fit:initial}
+    /* Detalle de aliado · 1740:2546 y documentación de sus componentes. */
+    #ally-detail-page,#ally-product-page{display:none;min-width:0;width:100%}
+    html:is([data-page=ally],[data-page=ally-product]) #home-page{display:none}
+    html[data-page=ally] #ally-detail-page,html[data-page=ally-product] #ally-product-page{display:block}
+    html:is([data-page=ally],[data-page=ally-product]) main{padding-top:32px;background:#fcfcfd}
+    html:is([data-page=ally],[data-page=ally-product]) :is(.faq,.help,.help-section){display:none}
+    html[data-page=ally] .footer{margin-top:32px}
+    .ally-detail-container{display:flex;flex-direction:column;gap:56px;width:calc(100% - 2*var(--gutter));max-width:1216px;margin-inline:auto}
+    .ally-hero{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:560px;border-radius:16px;overflow:hidden;background:#101828;box-shadow:0 4px 6px -1px #1018281a,0 2px 4px -2px #1018280f;color:white}
+    .ally-hero-photo{position:absolute;z-index:-3;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+    .ally-hero[data-brand=mango] .ally-hero-photo{height:303.98%;top:-17.87%;object-fit:fill}
     .ally-hero[data-logo-photo=true] .ally-hero-photo{inset:12% 8% 12% auto;width:45%;height:76%;object-fit:contain}
     .ally-hero:after{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#101828f0,#1018289e 48%,#1018281f)}
-    .ally-hero-content{padding:116px 64px 64px;width:620px;max-width:100%}
+    .ally-hero-content{padding:86px 64px 64px;width:620px;max-width:100%}
     .ally-hero-logo{width:112px;height:82px;border-radius:12px;overflow:hidden;background:white;display:grid;place-items:center;margin-bottom:24px}
+    .ally-hero[data-brand=mango] .ally-hero-logo{background:#000}
     .ally-hero-logo img{width:100%;height:100%;object-fit:contain}
     .ally-hero h1{font-size:60px;line-height:72px;letter-spacing:-1.2px;color:white;overflow-wrap:anywhere}
-    .ally-hero-meta{font-size:14px;line-height:20px;border-bottom:1px solid #ffffff80;padding-bottom:4px;margin-top:4px}
-    .ally-hero-description{font-size:16px;line-height:24px;color:#ffffffd6;padding-top:16px}
+    .ally-hero-benefit{font-size:18px;line-height:28px;border-bottom:1px solid #fff;padding-bottom:4px;margin-top:4px}
+    .ally-hero-description{font-size:16px;line-height:24px;font-weight:500;color:#ffffffd6;padding-top:16px}
+    .ally-hero-meta{margin-top:8px;font-size:14px;line-height:20px}
     .ally-hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}
-    .ally-hero-actions .pill{padding:12px 20px;min-height:48px;gap:8px;background:white;color:#344054}
-    .ally-hero-actions .yellow-button{background:#fcb90d;color:black}
+    .ally-hero-actions .pill{padding:11px 19px;min-height:48px;gap:8px;font-size:16px;line-height:24px;transition:background 200ms linear,border-color 200ms linear,color 200ms linear}
+    .ally-hero-actions .yellow-button{background:#fcb90d;border-color:#fcb90d;color:black}
+    .ally-hero-actions .yellow-button:hover{background:#ffcd42;border-color:#ffcd42}
     .ally-detail-icon{width:20px;height:20px;flex:none;object-fit:contain}
-    .ally-back{position:absolute;top:24px;left:24px;display:flex;gap:8px;align-items:center;padding:12px 20px;border-radius:32px;font-weight:600;min-height:48px}
+    .ally-back{position:absolute;top:24px;left:24px;display:flex;gap:8px;align-items:center;padding:12px 20px;border-radius:32px;font-weight:600;min-height:48px;transition:background 200ms linear}
     .ally-back:hover{background:#ffffff1f}
-    .ally-section{padding-block:80px;min-width:0}
+    .ally-section{min-width:0}
     .ally-section h2{font-size:36px;line-height:44px;letter-spacing:-.72px;margin:8px 0 32px}
-    .ally-product-track,.ally-recommendation-track{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:8px}
-    .ally-product-card{position:relative;isolation:isolate;overflow:hidden;flex:0 0 365px;height:395px;border-radius:8px;border:1px solid #d0d5dd;display:flex;align-items:flex-end;padding:24px 32px;text-align:left;color:white;background:white;scroll-snap-align:start}
+    .ally-product-track{display:flex;gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+    .ally-product-track::-webkit-scrollbar{display:none}
+    .ally-product-card{position:relative;isolation:isolate;overflow:hidden;flex:0 0 365px;height:395px;border-radius:16px;border:1px solid #d0d5dd;display:flex;align-items:flex-end;padding:24px 32.5px;text-align:left;color:white;background:#344054;scroll-snap-align:start}
     .ally-product-photo{position:absolute;z-index:-3;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s}
+    .ally-product-card[data-product=chaqueta-borreguito] .ally-product-photo{height:129.42%;top:-3.48%;object-fit:fill}
+    .ally-product-card[data-product=chaqueta-ante] .ally-product-photo{width:137.55%;height:165.89%;left:-5.91%;top:-16.69%;object-fit:fill}
     .ally-product-card:hover .ally-product-photo{transform:scale(1.035)}
-    .ally-product-card:after{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#000,transparent 62%)}
+    .ally-product-card:after{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#000,#0008 28%,transparent 60%)}
     .ally-product-copy{display:block;min-width:0;width:100%}
     .ally-product-copy strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:24px;line-height:32px;font-weight:600}
-    .ally-product-copy>span{display:block;font-size:14px;line-height:22px;color:#d0d5dd}
-    .ally-product-copy del{color:#98a2b3;margin-right:6px}
+    .ally-product-price{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:5px;font-size:16px;line-height:24px}
+    .ally-product-copy .ally-product-price{color:#d0d5dd}
+    .ally-product-copy del{color:#98a2b3}
+    .ally-product-price :is(span,del){white-space:nowrap}
     .ally-discount{position:absolute;right:16px;top:16px;background:#fff5f8;color:#910046;padding:4px 12px;border-radius:16px;font-size:14px;line-height:20px}
-    .ally-benefits{padding-top:72px;padding-bottom:54px;border-bottom:1px solid #f2f4f7}
-    .ally-section-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:32px}
-    .ally-section-heading h2{margin:8px 0 0}.ally-more{color:#5000b4;font-weight:600;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:8px}
-    .ally-benefit-layout{display:grid;grid-template-columns:126px minmax(0,1fr);gap:24px}
-    .ally-benefit-tabs{display:flex;flex-direction:column;gap:4px;border-right:1px solid #eaecf0;padding-right:24px}
-    .ally-benefit-tabs button{font-weight:600;color:#475467;padding:10px 14px;min-height:44px;border-radius:6px;text-align:left}
-    .ally-benefit-tabs button[aria-selected=true]{background:#fff;color:#344054;box-shadow:0 1px 3px #1018281a,0 1px 2px #1018280f}
-    .ally-benefit-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-    .ally-benefit-card{border:1px solid #d0d5dd;border-radius:8px;padding:24px;color:#475467;font-size:16px;line-height:24px}
-    .ally-benefit-card h3{display:flex;align-items:center;gap:12px;font-size:24px;line-height:32px;color:#344054;font-weight:600;margin:0 0 8px}
-    .ally-benefit-card h3 img{width:32px;height:32px;flex:none}
-    .ally-benefit-unavailable{grid-column:1/-1;background:#f9fafb;border-radius:8px;padding:24px;color:#475467}
-    .ally-stores{border-bottom:1px solid #f2f4f7;scroll-margin-top:120px}
+    .ally-product-track:focus-visible,.ally-product-track .ally-product-card:focus-visible{outline:3px solid #9268ff;outline-offset:-4px}
+    .ally-product-track[data-dragging=true]{cursor:grabbing;scroll-snap-type:none;user-select:none}
+    .ally-product-track[data-dragging=true] .ally-product-card{cursor:grabbing}
+    .ally-benefit-layout{display:grid;grid-template-columns:105px minmax(0,1fr);gap:24px}
+    .ally-benefit-layout[data-single=true]{grid-template-columns:minmax(0,1fr)}
+    .ally-benefit-tabs{display:flex;flex-direction:column;gap:4px}
+    .ally-benefit-tabs button{font-weight:600;color:#475467;padding:10px 14px;min-height:44px;border-radius:6px;text-align:left;transition:background 200ms linear,color 200ms linear}
+    .ally-benefit-tabs button:hover,.ally-benefit-tabs button[aria-selected=true]{background:#fff;color:#344054}
+    .ally-benefit-tabs button[aria-selected=true]{box-shadow:0 1px 3px #1018281a,0 1px 2px #1018280f}
+    .ally-benefit-select{display:none}
+    .ally-benefit-panel{height:460px;padding:30px;overflow:auto;scrollbar-width:thin;scrollbar-color:#eaecf0 transparent;border:1px solid #d0d5dd;border-radius:16px;background:white}
+    .ally-benefit-panel:focus-visible{outline:3px solid #9268ff;outline-offset:3px}
+    .ally-benefit-panel h3{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid #eaecf0;font-size:16px;line-height:24px;color:#344054;font-weight:600}
+    .ally-benefit-copy{padding:24px 24px 0;font-size:14px;line-height:20px;color:#344054}
+    .ally-benefit-copy h4{margin:0 0 8px;font:500 16px/24px Poppins,Arial,sans-serif;color:#101828}
+    .ally-benefit-copy p+p,.ally-benefit-copy h4:not(:first-child){margin-top:16px}
+    .ally-benefit-copy ul{margin:0 0 16px;padding-left:24px}
+    .ally-benefit-copy a{color:#5000b4;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+    .ally-benefit-notice{display:inline-flex;align-items:center;gap:4px;margin:8px 0;padding:4px 10px;border-radius:16px;background:#f2f4f7;color:#344054;font-weight:500}
+    .ally-stores{padding-block:16px 0}
     .ally-stores .allies-map{width:100%;min-width:0;height:586px;aspect-ratio:auto}
     .ally-stores .ally-store-list{display:flex;flex-direction:column}
     .ally-stores .allies-location-layout{grid-template-columns:minmax(0,800fr) minmax(300px,373fr)}
@@ -1233,19 +1248,82 @@
     .ally-location-note{font-size:14px;line-height:22px;color:#667085;margin-top:16px}
     .ally-store-empty{padding:28px 24px;border:1px solid #d0d5dd;border-radius:16px;color:#475467;align-self:start}
     .ally-store-empty p{margin-bottom:20px}
-    .ally-recommendations{padding-top:54px;padding-bottom:0}
-    .ally-recommendation{height:335px;flex:0 0 365px;min-width:0;position:relative;isolation:isolate;overflow:hidden;border-radius:8px;background:#101828;color:white;display:flex;align-items:flex-end;scroll-snap-align:start;text-align:left;padding:32px 24px;box-shadow:0 4px 6px -1px #1018281a}
+    .ally-recommendations{padding-block:54px}
+    .ally-recommendation-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+    .ally-recommendation{height:335px;min-width:0;position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:#101828;color:white;display:flex;align-items:flex-end;text-align:left;padding:32px 24px;box-shadow:0 4px 6px -1px #1018281a;transition:box-shadow 200ms linear}
+    .ally-recommendation:hover{box-shadow:0 8px 16px -4px #10182838}
     .ally-recommendation>img{position:absolute;z-index:-3;inset:0;width:100%;height:100%;object-fit:cover}
-    .ally-recommendation:after{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#101828f5,#1018289e 42%,#1018281f)}
-    .ally-recommendation-logo{display:block;width:88px;height:64px;border-radius:12px;overflow:hidden;background:white;margin-bottom:16px}
+    .ally-recommendation[data-brand=diesel]>img{height:165.67%;object-fit:fill}
+    .ally-recommendation[data-brand=tennis]>img{height:102.35%;object-fit:cover}
+    .ally-recommendation[data-brand=naf-naf]>img{height:154.57%;top:-15.79%;object-fit:fill}
+    .ally-recommendation:after{content:'';position:absolute;z-index:-1;inset:0;background:linear-gradient(0deg,#101828f5,#1018289e 58%,#1018281f)}
+    .ally-recommendation-logo{display:grid;place-items:center;width:88px;height:64px;border-radius:12px;overflow:hidden;background:white;margin-bottom:16px}
     .ally-recommendation-logo img{width:100%;height:100%;object-fit:contain}
-    .ally-recommendation-copy{display:block;width:100%;min-width:0}.ally-recommendation-copy strong{display:block;border-top:1px solid #98a2b3;padding-top:4px;font-size:24px;line-height:32px}
-    .ally-recommendation-copy>span:last-child{font-size:14px;line-height:24px}
-    #ally-detail-page :is(button,a):focus-visible{outline:3px solid #9268ff;outline-offset:4px}
-    @media(max-width:1100px){.ally-hero-content{padding:110px 40px 48px}.ally-benefit-card{padding:18px}.ally-benefit-card h3{font-size:20px;gap:8px}.ally-benefit-cards{gap:16px}.ally-stores .allies-location-layout{gap:24px}}
-    @media(min-width:761px) and (max-width:1000px){.ally-benefit-layout{grid-template-columns:minmax(0,1fr)}.ally-benefit-tabs{flex-direction:row;border-right:0;border-bottom:1px solid #eaecf0;padding:0 0 12px}.ally-stores .allies-location-layout{grid-template-columns:minmax(0,1fr)}.ally-stores .allies-map{height:432px}}
-    @media(max-width:760px){html[data-page=ally] main{padding-top:24px}.ally-detail-container{width:calc(100% - 32px)}#ally-detail-page{padding-bottom:48px}.ally-hero{min-height:580px;border-radius:16px}.ally-hero-content{padding:112px 24px 32px;width:100%}.ally-hero:after{background:linear-gradient(0deg,#101828fa,#101828b8 60%,#10182835)}.ally-hero[data-brand=mango] .ally-hero-photo{height:100%;width:100%;top:0;object-fit:cover;object-position:58% 25%}.ally-back{top:12px;left:8px;padding:12px 16px;font-size:14px}.ally-hero-logo{width:96px;height:72px;margin-bottom:20px}.ally-hero h1{font-size:40px;line-height:48px;letter-spacing:-.8px}.ally-hero-actions{gap:12px}.ally-hero-actions .pill{padding:12px 16px;font-size:14px}.ally-section{padding-block:48px}.ally-section h2{font-size:26px;line-height:34px;letter-spacing:-.52px;margin:0 0 24px}.ally-product-track,.ally-recommendation-track{gap:16px}.ally-product-card{flex-basis:86%;max-width:365px;height:350px;padding:24px}.ally-product-copy strong{font-size:20px;line-height:28px}.ally-section-heading{align-items:flex-start;flex-direction:column;gap:8px;margin-bottom:24px}.ally-section-heading h2{margin:0}.ally-benefit-layout{grid-template-columns:minmax(0,1fr);gap:20px}.ally-benefit-tabs{flex-direction:row;border-right:0;border-bottom:1px solid #eaecf0;padding:0 0 12px}.ally-benefit-cards{grid-template-columns:1fr;gap:12px}.ally-benefit-card{padding:20px}.ally-benefit-card h3{font-size:22px;line-height:30px}.ally-stores .allies-location-layout{grid-template-columns:minmax(0,1fr);gap:20px}.ally-stores .allies-map{height:300px;min-height:0}.ally-stores .allies-store-copy strong{font-size:18px;line-height:26px}.ally-recommendation{flex-basis:86%;max-width:365px}.ally-stores{scroll-margin-top:96px}.ally-hero[data-logo-photo=true] .ally-hero-photo{inset:8% 8% auto auto;width:54%;height:35%}}
-    @media(prefers-reduced-motion:reduce){#ally-detail-page *{transition:none!important;scroll-behavior:auto!important}}
+    .ally-recommendation[data-brand=diesel] .ally-recommendation-logo{background:#ed1c24}
+    .ally-recommendation[data-brand=diesel] .ally-recommendation-logo img{height:73%}
+    .ally-recommendation[data-brand=tennis] .ally-recommendation-logo img{object-fit:cover}
+    .ally-recommendation-copy{display:block;width:100%;min-width:0}
+    .ally-recommendation-copy strong{display:block;border-top:1px solid #98a2b3;padding-top:4px;font-size:24px;line-height:32px}
+    .ally-recommendation-copy>span:last-child{display:block;font-size:16px;line-height:24px}
+    #ally-detail-page :is(button,a):focus-visible,#ally-product-page a:focus-visible{outline:3px solid #9268ff;outline-offset:4px}
+    #ally-detail-page .ally-product-card:focus-visible{outline-offset:-4px}
+    .ally-product-detail{gap:32px;padding-bottom:48px}
+    .ally-product-return{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:44px;color:#5000b4;font-weight:600}
+    .ally-product-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:48px}
+    .ally-product-layout>img{width:100%;max-height:560px;object-fit:contain;background:#f2f4f7;border-radius:16px}
+    .ally-product-info{display:grid;align-content:start;justify-items:start;gap:16px}
+    .ally-product-info h1{font-size:36px;line-height:44px;overflow-wrap:anywhere}
+    .ally-product-brand,.ally-product-reference{font-size:14px;line-height:20px;color:#475467}
+    .ally-product-info .ally-product-price{font-weight:600}
+    .ally-product-info del{color:#667085;font-weight:400}
+    @media(min-width:761px) and (max-width:1040px){
+      .ally-hero-content{padding-inline:48px}
+      .ally-stores .allies-location-layout{grid-template-columns:minmax(0,1fr)}
+      .ally-stores .allies-map{height:432px}
+    }
+    @media(max-width:760px){
+      html:is([data-page=ally],[data-page=ally-product]) main{padding-top:24px}
+      html[data-page=ally] .footer{margin-top:0}
+      .ally-detail-container{width:calc(100% - 32px);gap:32px}
+      .ally-hero{min-height:620px;border-radius:8px}
+      .ally-hero-content{padding:92px 24px 32px;width:100%}
+      .ally-hero-content:has(.ally-hero-actions:not([hidden])){padding-bottom:56px}
+      .ally-hero:after{background:linear-gradient(0deg,#101828f5,#1018289e 58%,#1018281f)}
+      .ally-hero[data-brand=mango] .ally-hero-photo{height:100%;top:0;object-fit:cover}
+      .ally-hero[data-logo-photo=true] .ally-hero-photo{inset:12% 16% auto auto;width:68%;height:36%}
+      .ally-back{top:24px;left:24px;min-height:44px;padding:10px 4px;font-size:14px;line-height:22px}
+      .ally-hero-logo{width:88px;height:64px;margin-bottom:16px}
+      .ally-hero h1{font-size:30px;line-height:38px;letter-spacing:-.6px}
+      .ally-hero-benefit,.ally-hero-description{font-size:14px;line-height:20px;font-weight:400}
+      .ally-hero-meta{margin-top:16px;font-size:12px;line-height:18px;color:#d0d5dd}
+      .ally-hero-actions{flex-direction:column;gap:12px}
+      .ally-hero-actions .pill{width:100%;min-height:36px;padding:7px 13px;font-size:14px;line-height:20px}
+      .ally-section h2{font-size:20px;line-height:30px;letter-spacing:0;margin:0 0 24px}
+      .ally-product-track{gap:24px}
+      .ally-product-card{flex-basis:min(330px,calc(100% - 24px));border-radius:8px;padding:24px 16px}
+      .ally-product-copy strong{font-size:14px;line-height:20px;font-weight:500}
+      .ally-product-price{font-size:14px;line-height:20px}
+      .ally-benefit-layout{display:flex;flex-direction:column;gap:24px}
+      .ally-benefit-tabs{display:none}
+      .ally-benefit-select{display:block;position:relative;width:min(343px,100%)}
+      .ally-benefit-select-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;height:44px;padding:0 14px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;color:#101828;text-align:left;font-weight:500;box-shadow:0 1px 2px #1018280d}
+      .ally-benefit-options{position:absolute;inset:calc(100% + 4px) 0 auto;z-index:2;display:flex;flex-direction:column;gap:4px;padding:4px;border:1px solid #d0d5dd;border-radius:8px;background:#fff;box-shadow:0 4px 12px #1018281f}
+      .ally-benefit-options button{width:100%;min-height:44px;padding:8px 10px;color:#344054;text-align:left;border-radius:6px}
+      .ally-benefit-options button:hover,.ally-benefit-options button[aria-selected=true]{background:#f9fafb}
+      .ally-benefit-panel{height:493px;padding:24px 8px 24px 24px;border-radius:8px}
+      .ally-benefit-panel h3{padding-bottom:8px}
+      .ally-benefit-copy{padding:8px 10px 0 0}
+      .ally-stores .allies-location-layout{grid-template-columns:minmax(0,1fr);gap:20px}
+      .ally-stores .allies-map{height:300px;min-height:0}
+      .ally-stores .allies-store-copy strong{font-size:18px;line-height:26px}
+      .ally-recommendations{padding-block:0 64px}
+      .ally-recommendation-track{grid-template-columns:minmax(0,1fr);gap:12px}
+      .ally-recommendation{border-radius:8px}
+      .ally-recommendation-copy strong,.ally-recommendation-copy>span:last-child{font-size:14px;line-height:20px}
+      .ally-product-layout{grid-template-columns:minmax(0,1fr);gap:24px}
+      .ally-product-info h1{font-size:26px;line-height:34px;letter-spacing:-.52px}
+    }
+    @media(prefers-reduced-motion:reduce){:is(#ally-detail-page,#ally-product-page) *{transition:none!important;scroll-behavior:auto!important}}
     /* Home móvil — Figma 1704:249: carrusel proporcional, banner fijo e indicadores en el espacio entre ambos. */
     @media(max-width:760px){
       .promotions,.promotion-viewport,.promotion-track,.promotion{height:auto;aspect-ratio:968/408}
@@ -1597,15 +1675,49 @@
     <div class="ally-detail-container">
       <section class="ally-hero" aria-labelledby="ally-detail-title">
         <img class="ally-hero-photo" alt="" src="assets/detalle-d9600.530bae691c4d.webp">
-        <a class="ally-back" href="#marcas-aliadas" data-ally-back><img class="ally-detail-icon" src="assets/detalle-b760e.b7310c719d90.svg" alt="">Volver a Aliados</a>
-        <div class="ally-hero-content"><span class="ally-hero-logo"><img id="ally-detail-logo" src="assets/detalle-fe983.7f0d61d21e92.png" alt=""></span><h1 id="ally-detail-title" tabindex="-1"></h1><p class="ally-hero-meta"></p><p class="ally-hero-description"></p><div class="ally-hero-actions"><a class="pill yellow-button" href="https://tiendaonline.puntoscolombia.com/" target="_blank" rel="noopener noreferrer"><img class="ally-detail-icon" src="assets/detalle-46264.49445aa3119b.svg" alt="">Ir a Tienda Online</a><button class="pill" type="button" data-ally-stores><img class="ally-detail-icon" src="assets/detalle-1cc38.7c85aaeb5c26.svg" alt="">Tiendas cercanas</button></div></div>
+        <a class="ally-back" href="#marcas-aliadas" data-ally-back><picture><source media="(max-width:760px)" srcset="assets/ally-detail-back-mobile.15daacd45ddb.svg"><img class="ally-detail-icon" src="assets/detalle-b760e.b7310c719d90.svg" alt=""></picture>Volver a Aliados</a>
+        <div class="ally-hero-content">
+          <span class="ally-hero-logo"><img id="ally-detail-logo" src="assets/detalle-fe983.7f0d61d21e92.png" alt=""></span>
+          <h1 id="ally-detail-title" tabindex="-1"></h1>
+          <p class="ally-hero-benefit"></p>
+          <p class="ally-hero-description"></p>
+          <p class="ally-hero-meta"></p>
+          <div class="ally-hero-actions" hidden></div>
+        </div>
       </section>
-      <section class="ally-products ally-section" aria-labelledby="ally-products-title"><h2 id="ally-products-title">Productos destacados</h2><div class="ally-product-track" aria-label="Productos destacados del aliado" tabindex="0"></div></section>
-      <section class="ally-benefits ally-section" aria-labelledby="ally-benefits-title"><div class="ally-section-heading"><h2 id="ally-benefits-title"></h2><a class="ally-more" target="_blank" rel="noopener noreferrer">Más información<img src="assets/detalle-23aea.fd55e240309d.svg" class="ally-detail-icon" alt=""></a></div><div class="ally-benefit-layout"><div class="ally-benefit-tabs" role="tablist" aria-label="Beneficios" aria-orientation="vertical"><button type="button" role="tab" id="ally-tab-accumulate" aria-controls="ally-benefit-panel" aria-selected="true" data-benefit-tab="accumulate">Acumula</button><button type="button" role="tab" id="ally-tab-redeem" aria-controls="ally-benefit-panel" aria-selected="false" tabindex="-1" data-benefit-tab="redeem">Redime</button></div><div class="ally-benefit-cards" id="ally-benefit-panel" role="tabpanel" aria-labelledby="ally-tab-accumulate" tabindex="0"></div></div></section>
-      <section class="ally-stores ally-section" id="tiendas-del-aliado" aria-labelledby="ally-stores-title"><h2 id="ally-stores-title" tabindex="-1"></h2><div class="allies-cities ally-cities" role="group" aria-label="Seleccionar ciudad"></div><div class="allies-location-layout ally-location-layout"><div class="allies-map ally-map" role="region" aria-label="Mapa ilustrativo de Medellín"><div class="allies-map-canvas ally-map-canvas"><div class="allies-map-scene ally-map-scene"></div></div><div class="allies-map-controls"><button type="button" class="allies-icon-button" data-ally-map="in" aria-label="Acercar mapa"><img class="icon" src="assets/aliados-d7690.284e7a38302d.svg" alt=""></button><button type="button" class="allies-icon-button" data-ally-map="out" aria-label="Alejar mapa"><img class="icon" src="assets/aliados-72e72.ab73445aa1c4.svg" alt=""></button><button type="button" class="allies-icon-button" data-ally-map="reset" aria-label="Restablecer mapa"><img class="icon" src="assets/aliados-a2503.dca11fe4b4bf.svg" alt=""></button></div><span class="allies-map-caption">Zona de referencia · Medellín</span></div><div><div class="allies-store-list ally-store-list"></div><div class="ally-store-empty"><p></p><a class="pill" target="_blank" rel="noopener noreferrer">Consultar tiendas del aliado</a></div></div></div><p class="ally-location-note"></p><span class="sr-only" id="ally-detail-status" role="status" aria-live="polite"></span></section>
-      <section class="ally-recommendations ally-section" aria-labelledby="ally-recommendations-title"><h2 id="ally-recommendations-title">Recomendado para ti</h2><div class="ally-recommendation-track" aria-label="Aliados recomendados" tabindex="0"></div></section>
+      <section class="ally-products ally-section" aria-labelledby="ally-products-title" data-figma-node="2356:98" hidden>
+        <h2 id="ally-products-title">Productos destacados</h2>
+        <div class="ally-product-track" role="region" aria-label="Productos destacados del aliado" tabindex="0"></div>
+      </section>
+      <section class="ally-benefits ally-section" aria-labelledby="ally-benefits-title" data-figma-node="2170:32594" hidden>
+        <h2 id="ally-benefits-title">Condiciones de uso</h2>
+        <div class="ally-benefit-layout">
+          <div class="ally-benefit-tabs" role="tablist" aria-label="Condiciones de uso" aria-orientation="vertical"></div>
+          <div class="ally-benefit-select">
+            <button class="ally-benefit-select-toggle" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="ally-benefit-options"><span></span><img src="assets/allies-directory-select.8769b2a87d6e.svg" alt=""></button>
+            <div id="ally-benefit-options" class="ally-benefit-options" role="listbox" aria-label="Condiciones de uso" hidden></div>
+          </div>
+          <div class="ally-benefit-panel" id="ally-benefit-panel" tabindex="0"></div>
+        </div>
+      </section>
+      <section class="ally-stores ally-section" id="tiendas-del-aliado" aria-labelledby="ally-stores-title" hidden><h2 id="ally-stores-title" tabindex="-1"></h2><div class="allies-cities ally-cities" role="group" aria-label="Seleccionar ciudad"></div><div class="allies-location-layout ally-location-layout"><div class="allies-map ally-map" role="region" aria-label="Mapa ilustrativo de Medellín"><div class="allies-map-canvas ally-map-canvas"><div class="allies-map-scene ally-map-scene"></div></div><div class="allies-map-controls"><button type="button" class="allies-icon-button" data-ally-map="in" aria-label="Acercar mapa"><img class="icon" src="assets/aliados-d7690.284e7a38302d.svg" alt=""></button><button type="button" class="allies-icon-button" data-ally-map="out" aria-label="Alejar mapa"><img class="icon" src="assets/aliados-72e72.ab73445aa1c4.svg" alt=""></button><button type="button" class="allies-icon-button" data-ally-map="reset" aria-label="Restablecer mapa"><img class="icon" src="assets/aliados-a2503.dca11fe4b4bf.svg" alt=""></button></div><span class="allies-map-caption">Zona de referencia · Medellín</span></div><div><div class="allies-store-list ally-store-list"></div><div class="ally-store-empty"><p></p><a class="pill" target="_blank" rel="noopener noreferrer">Consultar tiendas del aliado</a></div></div></div><p class="ally-location-note"></p><span class="sr-only" id="ally-detail-status" role="status" aria-live="polite"></span></section>
+      <section class="ally-recommendations ally-section" aria-labelledby="ally-recommendations-title" data-figma-node="2164:30098" hidden><h2 id="ally-recommendations-title">Recomendado para ti</h2><div class="ally-recommendation-track"></div></section>
     </div>
   </div>
+    <section id="ally-product-page" aria-labelledby="ally-product-title" inert>
+      <div class="ally-detail-container ally-product-detail">
+        <a class="ally-product-return" data-ally-product-back href="#marcas-aliadas"><img class="ally-detail-icon" src="assets/allies-directory-previous.5ad6e5c0b76b.svg" alt=""><span>Volver al aliado</span></a>
+        <div class="ally-product-layout">
+          <img id="ally-product-image" alt="">
+          <div class="ally-product-info">
+            <p class="ally-product-brand"></p>
+            <h1 id="ally-product-title" tabindex="-1"></h1>
+            <div class="ally-product-price"></div>
+            <p class="ally-product-reference">Precio de referencia del prototipo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
     <section id="terminos-y-condiciones" class="terms-documents allies-container" aria-labelledby="terms-documents-title" data-figma-node="2227:37307" inert>
       <h1 id="terms-documents-title" tabindex="-1"><span>Términos y Condiciones</span> de nuestros productos</h1>
       <span id="terms-new-tab" class="sr-only">Abre en una pestaña nueva</span>
@@ -1722,7 +1834,7 @@
     ];
     let selectedOption=-1,searchController=null,filterTimer=0,searchAvailable=true,suppressSearchFocus=false;
     function cancelSearch(){clearTimeout(filterTimer);searchController?.abort();searchController=null;}
-    function headerSearchEnabled(){return searchAvailable&&!['allies','ally','terms'].includes(document.documentElement.dataset.page);}
+    function headerSearchEnabled(){return searchAvailable&&!['allies','ally','terms','ally-product'].includes(document.documentElement.dataset.page);}
     function setSearchState(state){
       if(!headerSearchEnabled())state='disabled';
       const listOpen=state==='suggestions'||state==='results';
@@ -1935,7 +2047,7 @@
       headerScrolled=window.scrollY>64?true:window.scrollY<=4?false:headerScrolled;
       siteHeader.classList.toggle('is-scrolled',headerScrolled);
       const nextCompact=!mobileLayout.matches&&headerScrolled&&!headerHovered&&!siteHeader.contains(document.activeElement)&&!siteHeader.classList.contains('mobile-open');
-      const utilityHidden=nextCompact||['allies','ally','terms'].includes(headerRoot.dataset.page);
+      const utilityHidden=nextCompact||['allies','ally','terms','ally-product'].includes(headerRoot.dataset.page);
       utilityNavigation.inert=utilityHidden;
       utilityNavigation.setAttribute('aria-hidden',String(utilityHidden));
       if(nextCompact===headerCompact)return;
@@ -3700,57 +3812,273 @@
     });
     const allyDetailPhotos={mango:'assets/detalle-d9600.530bae691c4d.webp',diesel:'assets/detalle-5d0da.0566e479d21c.webp',tennis:'assets/detalle-318bb.188c9613230e.webp','naf-naf':'assets/detalle-df65d.48087b376bf4.png',bancolombia:'assets/aliados-fe79d.3c27ae44366d.webp',superdry:'assets/aliados-e39aa.a5ffcd4434fa.webp',starbucks:'assets/aliados-7324d.648783a33e97.png',adidas:'assets/update-efc67.cc87e90a7962.webp'};
     const allyMangoProducts=[
-      {name:'Chaqueta efecto piel terminaciones borreguito',image:'assets/detalle-41c03.a88cc97213d5.webp',oldPrice:'$799.900',price:'$559.930',discount:'30% dcto'},
-      {name:'Bolso hombro efecto piel',image:'assets/detalle-b4aa1.23dea20da49a.webp',oldPrice:'$279.900',price:'$195.930',discount:'30% dcto'},
-      {name:'Chaqueta efecto ante pelo',image:'assets/detalle-506ee.acbb07dceb3f.webp',price:'$799.900'}
+      {id:'chaqueta-borreguito',name:'Chaqueta efecto piel terminaciones borreguito',image:'assets/detalle-41c03.a88cc97213d5.webp',oldPrice:'$799.900',price:'$559.930',discount:'30% dcto'},
+      {id:'bolso-hombro',name:'Bolso hombro efecto piel',image:'assets/detalle-b4aa1.23dea20da49a.webp',oldPrice:'$279.900',price:'$195.930',discount:'30% dcto'},
+      {id:'chaqueta-ante',name:'Chaqueta efecto ante pelo',image:'assets/detalle-506ee.acbb07dceb3f.webp',price:'$799.900'}
     ];
-    let allyDetailBrand=null,allyDetailOpener=null,allyDetailCity='Medellín',allyDetailStore=0,allyDetailZoom=1,allyDetailTab='accumulate';
+    const allyProductPage=$('#ally-product-page'),allyProductTitle=$('#ally-product-title');
+    const allyProductsSection=$('.ally-products'),allyProductTrack=$('.ally-product-track');
+    const allyConditionsSection=$('.ally-benefits'),allyBenefitLayout=$('.ally-benefit-layout'),allyBenefitPanel=$('#ally-benefit-panel');
+    const allyBenefitTabs=$('.ally-benefit-tabs'),allyBenefitPicker=$('.ally-benefit-select');
+    const allyBenefitToggle=$('.ally-benefit-select-toggle'),allyBenefitOptions=$('#ally-benefit-options');
+    const allyDetailMobile=matchMedia('(max-width:760px)');
+    const allyMarketplace='https://tiendaonline.puntoscolombia.com/';
+    const allyRules='https://landing.puntoscolombia.com/hubfs/doclegales/Reglamento-del-Programa-de-Fidelidad-Persona-Natural.pdf';
+    const allySupport='https://ayuda.puntoscolombia.com/';
+    const allyAccumulateHelp='https://ayuda.puntoscolombia.com/en-donde-acumulo-puntos-colombia';
+    const allyRedeemHelp='https://ayuda.puntoscolombia.com/como-redimo-puntos-polombia-con-clave-personal';
+    let allyDetailBrand=null,allyDetailOpener=null,allyDetailCity='Medellín',allyDetailStore=0,allyDetailZoom=1;
+    let allyBenefitTopics=[],allyDetailTab=null;
     const allyDetailMap=$('.ally-map'),allyDetailMapScene=$('.ally-map-scene');
-    function allyElement(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text)el.textContent=text;return el;}
-    function allyImage(src,className=''){const img=allyElement('img',className);img.src=src;img.alt='';img.loading='lazy';return img;}
+    function allyElement(tag,className,text){
+      const el=document.createElement(tag);
+      if(className)el.className=className;
+      if(text)el.textContent=text;
+      return el;
+    }
+    function allyImage(src,className=''){
+      const img=allyElement('img',className);
+      img.src=src;
+      img.alt='';
+      img.loading='lazy';
+      img.draggable=false;
+      return img;
+    }
+    function allyExternalLink(label,url,className=''){
+      const link=allyElement('a',className,label);
+      link.href=url;
+      link.target='_blank';
+      link.rel='noopener noreferrer';
+      return link;
+    }
     function allyPhoto(brand){return allyDetailPhotos[brand.id]||allyOfficialDetails[brand.id]?.photo||brand.logo;}
+    function allyTransaction(brand){
+      const record=allyOfficialDetails[brand.id];
+      const accumulate=record?.accumulate??brand.benefit==='acumula';
+      const redeem=record?.redeem??brand.benefit==='redime';
+      if(accumulate&&redeem)return 'Acumula y Redime';
+      if(accumulate)return 'Acumula';
+      if(redeem)return 'Redime';
+      return 'Beneficios por confirmar';
+    }
     function allyMeta(brand){
-      if(brand.example)return brand.description;
-      const record=allyOfficialDetails[brand.id],category=record?.category||brand.categories.filter(c=>c!=='Destacados').join(' y ')||'Marcas aliadas';
-      const benefit=record?(record.accumulate&&record.redeem?'Acumula y Redime':record.accumulate?'Acumula':record.redeem?'Redime':''):'';
-      return category+(benefit?' • '+benefit:'');
+      const category=allyOfficialDetails[brand.id]?.category||categoriesForAlly(brand).join(' y ');
+      return (brand.example?'Marca de ejemplo':category)+' • '+allyTransaction(brand);
     }
-    function renderAllyBenefit(tab){
-      allyDetailTab=tab;const brand=allyDetailBrand,record=allyOfficialDetails[brand.id],panel=$('#ally-benefit-panel');panel.replaceChildren();
-      $$('.ally-benefit-tabs button').forEach(button=>{const active=button.dataset.benefitTab===tab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;if(active)panel.setAttribute('aria-labelledby',button.id);});
-      if(brand.example||!record||!record[tab]){
-        const text=brand.example?'Esta marca es un ejemplo para explorar el prototipo.':!record?'Consulta los beneficios disponibles en los canales del aliado.':'Este aliado no tiene beneficios de '+(tab==='accumulate'?'acumulación':'redención')+' en la ficha disponible.';
-        panel.append(allyElement('p','ally-benefit-unavailable',text));return;
+    function allyProductsFor(brand){
+      if(brand.id==='mango')return allyMangoProducts;
+      if(brand.example)return [];
+      return shopProducts.filter(product=>product.seller&&normalizeAlly(product.seller)===normalizeAlly(brand.name))
+        .map(product=>({id:product.id,name:product.name,image:product.photos?.[0]?.src||product.image,product}));
+    }
+    function allyProductPrice(item){
+      const parts=[];
+      if(item.oldPrice)parts.push(allyElement('del','',item.oldPrice));
+      if(item.product){
+        const {points,cash}=item.product;
+        parts.push(allyElement('span','','Desde '+shopNumber.format(points)+' Puntos'));
+        if(cash)parts.push(allyElement('span','','+ $'+shopNumber.format(cash)));
+      }else{
+        parts.push(allyElement('span','',item.price),allyElement('span','','• Puntos + Dinero'));
       }
-      const mango=brand.id==='mango';
-      const cards=tab==='accumulate'?[
-        ['Generosidad',mango?'Por cada $700 en compras, acumulas 1 Punto.':record.rate.replace(/^\*/,'')||'Consulta cómo acumular Puntos con este aliado.','assets/detalle-06a23.de0850d057e3.svg'],
-        ['Vigencia',mango?'Tienen una vigencia de 12 meses a partir de su acumulación.':'Consulta la vigencia de los Puntos en las condiciones del aliado.','assets/detalle-0e205.7b8094b3e062.svg'],
-        ['Saldo',mango?'Reflejado hasta 3 días hábiles después de la operación.':'Revisa los tiempos de carga de Puntos en las condiciones del aliado.','assets/detalle-c8a72.fb748548cae9.svg']
-      ]:[
-        ['Redime','Disfruta tus Puntos Colombia con '+brand.name+'.','assets/detalle-c8a72.fb748548cae9.svg'],
-        ['Cómo hacerlo','Consulta los canales y medios de redención disponibles para este aliado.','assets/detalle-06a23.de0850d057e3.svg'],
-        ['Condiciones','Revisa los términos del aliado antes de redimir tus Puntos.','assets/detalle-0e205.7b8094b3e062.svg']
-      ];
-      cards.forEach(([title,text,icon])=>{const card=allyElement('article','ally-benefit-card'),heading=allyElement('h3');heading.append(allyImage(icon),document.createTextNode(title));card.append(heading,allyElement('p','',text));panel.append(card);});
+      return parts;
     }
-    function renderAllyProducts(brand){
-      const track=$('.ally-product-track');track.replaceChildren();
-      const products=brand.id==='mango'?allyMangoProducts:shopProducts.filter(product=>normalizeAlly(product.name+' '+(product.seller||'')).includes(normalizeAlly(brand.name))).map(product=>({name:product.name,image:product.photos?.[0]?.src||product.image,product}));
-      $('.ally-products').hidden=!products.length;
-      products.forEach(item=>{
-        const card=allyElement('button','ally-product-card');card.type='button';card.setAttribute('aria-label','Ver '+item.name);card.append(allyImage(item.image,'ally-product-photo'));
-        const copy=allyElement('span','ally-product-copy');copy.append(allyElement('strong','',item.name));const price=allyElement('span');
-        if(item.oldPrice)price.append(allyElement('del','',item.oldPrice));
-        price.append(document.createTextNode(item.product?'Desde '+shopNumber.format(item.product.points)+' Puntos'+(item.product.cash?' + $'+shopNumber.format(item.product.cash):''):item.price+' • Puntos + dinero'));
-        copy.append(price);card.append(copy);if(item.discount)card.append(allyElement('span','ally-discount',item.discount));
-        card.addEventListener('click',()=>{
-          alliesDialogRevision++;alliesDialogOpener=card;$('#allies-dialog-title').textContent=item.name;const body=$('.allies-dialog-body',alliesDialog);body.replaceChildren(allyImage(item.image,'allies-match-detail-image'),allyElement('p','',price.textContent));
-          const link=allyElement('a','pill','Ver en Tienda Online');link.href='https://tiendaonline.puntoscolombia.com/';link.target='_blank';link.rel='noopener noreferrer';body.append(link);
-          if(brand.id==='mango')body.append(allyElement('p','ally-location-note','Precio de referencia. Consulta disponibilidad y precio actual en la tienda.'));
-          alliesDialog.showModal();document.body.style.overflow='hidden';
-        });track.append(card);
-      });track.scrollLeft=0;
+    function renderAllyProducts(brand,products){
+      allyProductTrack.replaceChildren();
+      const visible=products.slice(0,6);
+      allyProductsSection.hidden=visible.length<2;
+      if(allyProductsSection.hidden)return;
+      visible.forEach(item=>{
+        const card=allyElement('a','ally-product-card');
+        card.id='ally-product-card-'+item.id;
+        card.dataset.product=item.id;
+        card.href='#aliado/'+encodeURIComponent(brand.id)+'/producto/'+encodeURIComponent(item.id);
+        card.append(allyImage(item.image,'ally-product-photo'));
+        const copy=allyElement('span','ally-product-copy');
+        const price=allyElement('span','ally-product-price');
+        price.append(...allyProductPrice(item));
+        copy.append(allyElement('strong','',item.name),price);
+        card.append(copy);
+        if(item.discount&&Array.from(item.discount).length<=10)card.append(allyElement('span','ally-discount',item.discount));
+        allyProductTrack.append(card);
+      });
+      allyProductTrack.scrollLeft=0;
+    }
+    function renderAllyProduct(brand,item){
+      const back=$('[data-ally-product-back]',allyProductPage);
+      back.href='#aliado/'+encodeURIComponent(brand.id);
+      $('span',back).textContent='Volver a '+brand.name;
+      const image=$('#ally-product-image');
+      image.src=item.image;
+      image.alt=item.name;
+      $('.ally-product-brand',allyProductPage).textContent=brand.name;
+      allyProductTitle.textContent=item.name;
+      $('.ally-product-price',allyProductPage).replaceChildren(...allyProductPrice(item));
+    }
+    function allyTopicsFor(brand,hasOnline,hasStores){
+      if(brand.example)return [];
+      const record=allyOfficialDetails[brand.id],topics=[];
+      if(record?.accumulate)topics.push({
+        id:'accumulate',tab:'Acumula',title:'Acumulación',icon:'assets/ally-detail-accumulate.845618034d69.svg',mobileIcon:'assets/ally-detail-coins-mobile.71d935193545.svg',
+        introduction:record.rate||'Consulta la regla de acumulación de esta marca.',
+        physical:hasStores?['Al pagar en una tienda aliada, indica que quieres acumular Puntos Colombia y menciona tu número de documento.']:[],
+        online:hasOnline?['Consulta los medios de pago y la acumulación disponible antes de finalizar la compra.']:[],
+        notice:'Las condiciones pueden variar según el canal y el medio de pago.',
+        links:[['Consultar cómo acumular Puntos',allyAccumulateHelp]]
+      });
+      if(record?.redeem)topics.push({
+        id:'redeem',tab:'Redime',title:'Redención',icon:'assets/ally-detail-redeem.7d0da572d068.svg',
+        introduction:'Consulta los canales de '+brand.name+' en los que puedes usar tus Puntos Colombia.',
+        physical:hasStores?['En las tiendas habilitadas, indica en caja que quieres redimir Puntos y consulta el método de validación.']:[],
+        online:hasOnline?['Revisa las opciones de pago con Puntos en el producto que elijas.']:[],
+        links:[['Consultar cómo redimir Puntos',allyRedeemHelp]]
+      });
+      topics.push({
+        id:'contact',tab:'Contacto',title:'Contacto',icon:'assets/ally-detail-phone.8f780dbc049e.svg',
+        introduction:'Consulta al equipo de Puntos Colombia sobre el uso de tus Puntos con esta marca.',
+        links:[['Centro de ayuda de Puntos Colombia',allySupport]]
+      });
+      if(record?.source)topics.push({
+        id:'terms',tab:'TYC',title:'Términos y condiciones',icon:'assets/ally-detail-conditions.f95525955417.svg',
+        introduction:'Consulta las condiciones de acumulación y redención del programa, y verifica las condiciones de la marca antes de comprar.',
+        links:[['Reglamento del programa',allyRules],['Ficha oficial de '+brand.name,record.source]]
+      });
+      return topics.slice(0,6);
+    }
+    function syncAllyBenefitPanel(){
+      const useTabs=!allyDetailMobile.matches&&allyBenefitTopics.length>1;
+      allyBenefitPanel.setAttribute('role',useTabs?'tabpanel':'region');
+      allyBenefitPanel.setAttribute('aria-labelledby',useTabs?'ally-tab-'+allyDetailTab:'ally-benefit-topic-title');
+    }
+    function closeAllyBenefitPicker(restoreFocus=false){
+      if(allyBenefitOptions.hidden)return;
+      allyBenefitOptions.hidden=true;
+      allyBenefitToggle.setAttribute('aria-expanded','false');
+      if(restoreFocus)allyBenefitToggle.focus();
+    }
+    function openAllyBenefitPicker(){
+      if(!allyDetailMobile.matches||allyBenefitTopics.length<2)return;
+      allyBenefitOptions.hidden=false;
+      allyBenefitToggle.setAttribute('aria-expanded','true');
+      alliesAnimate(allyBenefitOptions,[{opacity:0},{opacity:1}],{duration:200,easing:'linear'});
+      $('[aria-selected=true]',allyBenefitOptions)?.focus();
+    }
+    function renderAllyBenefit(tab,animate=true){
+      const topic=allyBenefitTopics.find(item=>item.id===tab);
+      if(!topic)return;
+      allyDetailTab=tab;
+      $$('.ally-benefit-tabs button').forEach(button=>{
+        const active=button.dataset.benefitTab===tab;
+        button.setAttribute('aria-selected',String(active));
+        button.tabIndex=active?0:-1;
+      });
+      $$('.ally-benefit-options button').forEach(button=>button.setAttribute('aria-selected',String(button.dataset.benefitOption===tab)));
+      $('span',allyBenefitToggle).textContent=topic.title;
+      syncAllyBenefitPanel();
+      const heading=allyElement('h3','',topic.title);
+      heading.id='ally-benefit-topic-title';
+      const icon=allyImage(topic.icon);
+      if(topic.mobileIcon){
+        const picture=allyElement('picture');
+        const source=allyElement('source');
+        source.media='(max-width:760px)';
+        source.srcset=topic.mobileIcon;
+        picture.append(source,icon);
+        heading.prepend(picture);
+      }else heading.prepend(icon);
+      const copy=allyElement('div','ally-benefit-copy');
+      copy.append(allyElement('p','',topic.introduction));
+      [['Mundo físico',topic.physical],['Mundo online',topic.online]].forEach(([label,lines])=>{
+        if(!lines?.length)return;
+        const list=allyElement('ul');
+        lines.forEach(text=>list.append(allyElement('li','',text)));
+        copy.append(allyElement('h4','',label),list);
+      });
+      if(topic.notice){
+        const notice=allyElement('p','ally-benefit-notice','¡Importante!');
+        notice.prepend(allyImage('assets/ally-detail-info.4986aaf681b5.svg'));
+        copy.append(notice,allyElement('p','',topic.notice));
+      }
+      topic.links.forEach(([label,url])=>{
+        const paragraph=allyElement('p');
+        paragraph.append(allyExternalLink(label,url));
+        copy.append(paragraph);
+      });
+      const content=allyElement('div','ally-benefit-content');
+      content.append(heading,copy);
+      allyBenefitPanel.replaceChildren(content);
+      allyBenefitPanel.scrollTop=0;
+      if(animate)alliesAnimate(content,[{opacity:0},{opacity:1}],{duration:200,easing:'linear'});
+    }
+    function renderAllyConditions(brand,hasOnline,hasStores){
+      closeAllyBenefitPicker();
+      allyBenefitTopics=allyTopicsFor(brand,hasOnline,hasStores);
+      allyConditionsSection.hidden=allyBenefitTopics.length===0;
+      allyBenefitTabs.hidden=allyBenefitPicker.hidden=allyBenefitTopics.length<2;
+      allyBenefitLayout.dataset.single=String(allyBenefitTopics.length<2);
+      allyBenefitTabs.replaceChildren();
+      allyBenefitOptions.replaceChildren();
+      allyBenefitPanel.replaceChildren();
+      if(allyConditionsSection.hidden)return;
+      allyBenefitTopics.forEach(topic=>{
+        const tab=allyElement('button','',topic.tab);
+        tab.type='button';
+        tab.id='ally-tab-'+topic.id;
+        tab.dataset.benefitTab=topic.id;
+        tab.setAttribute('role','tab');
+        tab.setAttribute('aria-controls','ally-benefit-panel');
+        allyBenefitTabs.append(tab);
+        const option=allyElement('button','',topic.title);
+        option.type='button';
+        option.tabIndex=-1;
+        option.dataset.benefitOption=topic.id;
+        option.setAttribute('role','option');
+        allyBenefitOptions.append(option);
+      });
+      renderAllyBenefit(allyBenefitTopics[0].id,false);
+    }
+    function renderAllyActions(actions){
+      const group=$('.ally-hero-actions');
+      group.replaceChildren();
+      const available=actions.slice(0,2);
+      group.hidden=!available.length;
+      available.forEach(({label,url,icon},index)=>{
+        const className=index===0?'pill yellow-button':'pill';
+        const action=url?allyExternalLink(label,url,className):allyElement('button',className,label);
+        if(!url){
+          action.type='button';
+          action.dataset.allyStores='';
+          action.setAttribute('aria-controls','tiendas-del-aliado');
+          action.setAttribute('aria-expanded','false');
+        }
+        const hostname=url?new URL(url).hostname:'puntoscolombia.com';
+        const external=hostname!=='puntoscolombia.com'&&!hostname.endsWith('.puntoscolombia.com');
+        action.prepend(allyImage(external?'assets/ally-detail-external.b3bb51868fb0.svg':icon,'ally-detail-icon'));
+        group.append(action);
+      });
+    }
+    function renderAllyRecommendations(brand){
+      const track=$('.ally-recommendation-track');
+      track.replaceChildren();
+      const categories=new Set(categoriesForAlly(brand).map(canonicalAlliesCategory));
+      const candidates=brand.id==='mango'
+        ?['diesel','tennis','naf-naf'].map(id=>allyById.get(id))
+        :alliesCatalog.filter(other=>other.id!==brand.id&&!other.example&&categoriesForAlly(other).some(category=>categories.has(canonicalAlliesCategory(category))));
+      const recommendations=brand.example?[]:candidates.filter(Boolean).slice(0,3);
+      $('.ally-recommendations').hidden=!recommendations.length;
+      recommendations.forEach(other=>{
+        const card=allyElement('a','ally-recommendation');
+        card.id='ally-recommendation-'+other.id;
+        card.href='#aliado/'+encodeURIComponent(other.id);
+        card.dataset.brand=other.id;
+        card.append(allyImage(allyPhoto(other)));
+        const copy=allyElement('span','ally-recommendation-copy'),logo=allyElement('span','ally-recommendation-logo');
+        logo.append(allyImage(other.logo));
+        const name=({diesel:'DIESEL','naf-naf':'NAF NAF'})[other.id]||other.name;
+        copy.append(logo,allyElement('strong','',name),allyElement('span','',allyMeta(other)));
+        card.append(copy);
+        track.append(card);
+      });
     }
     function sizeAllyDetailMap(){
       if(!allyDetailMap.clientWidth)return;
@@ -3784,87 +4112,214 @@
       $('#ally-detail-status').textContent=hasReference?'3 tiendas de referencia en Medellín.':'Sin tiendas disponibles para '+allyDetailCity+'.';
     }
     function renderAllyDetail(brand){
-      allyDetailBrand=brand;const hero=$('.ally-hero'),record=allyOfficialDetails[brand.id];
-      hero.dataset.brand=brand.id;hero.dataset.logoPhoto=String(allyPhoto(brand)===brand.logo);$('.ally-hero-photo').src=allyPhoto(brand);$('#ally-detail-logo').src=brand.logo;$('#ally-detail-logo').alt=brand.name;
-      $('#ally-detail-title').textContent=brand.name;$('.ally-hero-meta').textContent=allyMeta(brand);
-      $('.ally-hero-description').textContent=brand.id==='mango'?'Encuentra prendas y accesorios para renovar tu estilo mientras disfrutas los beneficios de tus Puntos Colombia.':brand.example?'Explora esta marca de ejemplo del catálogo.':'Conoce cómo disfrutar tus Puntos Colombia con '+brand.name+'.';
-      $('#ally-benefits-title').textContent='Tus beneficios con '+brand.name;$('#ally-stores-title').textContent='Tiendas '+brand.name;
-      $('.ally-more').href=record?.source||'https://www.puntoscolombia.com/personas/aliados';$('.ally-more').hidden=!!brand.example;
-      $('.ally-hero-actions .yellow-button').hidden=!!brand.example;
-      allyDetailCity='Medellín';allyDetailStore=0;allyDetailZoom=1;allyDetailMapScene.style.setProperty('--allies-map-zoom',1);
-      renderAllyProducts(brand);renderAllyBenefit(record&&!record.accumulate&&record.redeem?'redeem':'accumulate');renderAllyStores();
-      const track=$('.ally-recommendation-track');track.replaceChildren();
-      const recommendations=brand.id==='mango'?['diesel','tennis','naf-naf']:alliesCatalog.filter(other=>other.id!==brand.id&&!other.example).sort((a,b)=>Number(b.categories.some(category=>brand.categories.includes(category)))-Number(a.categories.some(category=>brand.categories.includes(category)))).slice(0,4).map(other=>other.id);
-      recommendations.forEach(id=>{
-        const other=allyById.get(id);if(!other)return;
-        const card=allyElement('a','ally-recommendation');card.href='#aliado/'+encodeURIComponent(id);card.setAttribute('aria-label','Ver '+other.name);card.append(allyImage(allyPhoto(other)));
-        const copy=allyElement('span','ally-recommendation-copy'),logo=allyElement('span','ally-recommendation-logo');logo.append(allyImage(other.logo));copy.append(logo,allyElement('strong','',other.name),allyElement('span','',allyMeta(other)));card.append(copy);track.append(card);
-      });track.scrollLeft=0;
+      allyDetailBrand=brand;
+      const hero=$('.ally-hero'),record=allyOfficialDetails[brand.id],photo=allyPhoto(brand);
+      const products=allyProductsFor(brand),hasOnline=products.length>0,hasStores=brand.id==='mango';
+      hero.dataset.brand=brand.id;
+      hero.dataset.logoPhoto=String(photo===brand.logo);
+      $('.ally-hero-photo').src=photo;
+      $('#ally-detail-logo').src=brand.logo;
+      $('#ally-detail-title').textContent=brand.name;
+      $('.ally-hero-benefit').textContent=record?.rate||allyTransaction(brand);
+      $('.ally-hero-meta').textContent=allyMeta(brand);
+      $('.ally-hero-description').textContent=brand.id==='mango'
+        ?'Encuentra prendas y accesorios para renovar tu estilo mientras disfrutas los beneficios de tus Puntos Colombia.'
+        :brand.example?'Explora esta marca de ejemplo del catálogo.':'Conoce cómo disfrutar tus Puntos Colombia con '+brand.name+'.';
+      $('#ally-stores-title').textContent='Tiendas '+brand.name;
+      $('#tiendas-del-aliado').hidden=true;
+      allyDetailCity='Medellín';
+      allyDetailStore=0;
+      allyDetailZoom=1;
+      allyDetailMapScene.style.setProperty('--allies-map-zoom',1);
+      const actions=[];
+      if(hasOnline)actions.push({label:'Ir a Tienda Online',url:allyMarketplace,icon:'assets/detalle-46264.49445aa3119b.svg'});
+      if(hasStores)actions.push({label:'Tiendas cerca de mí',icon:'assets/ally-detail-location.56c6acbbebce.svg'});
+      renderAllyActions(actions);
+      renderAllyProducts(brand,products);
+      renderAllyConditions(brand,hasOnline,hasStores);
+      renderAllyRecommendations(brand);
     }
     // Las capas del mapa se reutilizan de la referencia Figma como recursos originales.
     allyDetailMapScene.innerHTML="<span class=\"allies-map-art\" style=\"left:0px;top:0px\"><img src=\"assets/detalle-95b4b.c88518d1218e.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:0px;top:144px\"><img src=\"assets/detalle-e99d5.b5be2f9fdb83.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:0px;top:188px\"><img src=\"assets/detalle-7381b.f541c942e866.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:0px;top:341px\"><img src=\"assets/detalle-01995.5fc9aaaa38da.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:0px;top:519px\"><img src=\"assets/detalle-dd121.258989759d6d.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:234px;top:505px\"><img src=\"assets/detalle-8d771.c403e6e5b9e1.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:0px;top:392px\"><img src=\"assets/detalle-f3630.8c7e4b17fe54.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:146px;top:563px\"><img src=\"assets/detalle-88fb7.91737377c9af.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:512px;top:318px\"><img src=\"assets/detalle-0a46e.d08216b1b4ea.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:528px;top:478px\"><img src=\"assets/detalle-f80e5.e27b86bbe8e3.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:550px;top:581px\"><img src=\"assets/detalle-5c142.6cb484b2f765.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:280px;top:0px\"><img src=\"assets/detalle-f6e08.1c06e7ab7741.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:332px;top:0px\"><img src=\"assets/detalle-3e652.7497beed16c1.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:512px;top:0px\"><img src=\"assets/detalle-87741.8fcce63e7659.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:592px;top:0px\"><img src=\"assets/detalle-b3e94.ee4f6aa827a8.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:106px;top:0px\"><img src=\"assets/detalle-e2549.87e0f1284fe6.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:119px;top:0px\"><img src=\"assets/detalle-011dc.fbf4b6a2c43d.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:0px;top:0px\"><img src=\"assets/detalle-e0e44.4e6611312f0d.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:387px;top:454px\"><img src=\"assets/detalle-95fe8.9bf7a4766aa7.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:749px;top:164px\"><img src=\"assets/detalle-3457b.61c3c336e4ea.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:713px;top:159px\"><img src=\"assets/detalle-ef416.242f4c4b7472.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:344px;top:208px\"><img src=\"assets/detalle-f2cc0.750e76f13e7d.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:498px;top:215px\"><img src=\"assets/detalle-36119.c84c872fcd34.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:226px;top:79px\"><img src=\"assets/detalle-9f19e.6a68068724de.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:246px;top:121px\"><img src=\"assets/detalle-960c3.d8185fd3334f.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:610px;top:184px\"><img src=\"assets/detalle-16d9b.050dd5ede221.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:283px;top:375px\"><img src=\"assets/detalle-49497.35e496ef31e4.svg\" alt=\"\"></span><span class=\"allies-map-art\" style=\"left:257px;top:274px\"><img src=\"assets/detalle-3b852.ba606f1b53b3.svg\" alt=\"\"></span>";
     [[379,209],[178,87],[682,192]].forEach(([left,top],i)=>{const pin=allyElement('button','allies-map-pin');pin.type='button';pin.dataset.allyStore=i;pin.style.cssText='left:'+left+'px;top:'+top+'px';pin.setAttribute('aria-label','Seleccionar tienda '+['El Tesoro','Viva Envigado','Mayorca'][i]);pin.append(allyImage('assets/detalle-d39b8.2193f5b6a7da.svg'));allyDetailMapScene.append(pin);});
     $$('.allies-cities:not(.ally-cities) button').forEach(source=>{const button=allyElement('button','',source.textContent);button.type='button';button.dataset.allyCity=source.dataset.city;$('.ally-cities').append(button);});
     allyDetailPage.addEventListener('click',event=>{
-      const tab=event.target.closest('[data-benefit-tab]');if(tab)renderAllyBenefit(tab.dataset.benefitTab);
-      const city=event.target.closest('[data-ally-city]');if(city){allyDetailCity=city.dataset.allyCity;allyDetailStore=0;renderAllyStores();}
-      const store=event.target.closest('[data-ally-store]');if(store)selectAllyDetailStore(Number(store.dataset.allyStore),!!store.closest('.ally-map'));
-      const zoom=event.target.closest('[data-ally-map]');if(zoom){allyDetailZoom=zoom.dataset.allyMap==='reset'?1:Math.max(1,Math.min(2.5,allyDetailZoom+(zoom.dataset.allyMap==='in'?.25:-.25)));allyDetailMapScene.style.setProperty('--allies-map-zoom',allyDetailZoom);}
-      if(event.target.closest('[data-ally-stores]')){$('#tiendas-del-aliado').scrollIntoView({behavior:motionPreference.matches?'instant':'smooth'});$('#ally-stores-title').focus({preventScroll:true});}
-      if(event.target.closest('[data-ally-back]')&&history.state?.fromAllies){event.preventDefault();history.back();}
+      const tab=event.target.closest('[data-benefit-tab]');
+      if(tab)renderAllyBenefit(tab.dataset.benefitTab);
+      const option=event.target.closest('[data-benefit-option]');
+      if(option){
+        renderAllyBenefit(option.dataset.benefitOption);
+        closeAllyBenefitPicker(true);
+      }
+      const city=event.target.closest('[data-ally-city]');
+      if(city){allyDetailCity=city.dataset.allyCity;allyDetailStore=0;renderAllyStores();}
+      const store=event.target.closest('[data-ally-store]');
+      if(store)selectAllyDetailStore(Number(store.dataset.allyStore),!!store.closest('.ally-map'));
+      const zoom=event.target.closest('[data-ally-map]');
+      if(zoom){allyDetailZoom=zoom.dataset.allyMap==='reset'?1:Math.max(1,Math.min(2.5,allyDetailZoom+(zoom.dataset.allyMap==='in'?.25:-.25)));allyDetailMapScene.style.setProperty('--allies-map-zoom',allyDetailZoom);}
+      const locate=event.target.closest('[data-ally-stores]');
+      if(locate){
+        const stores=$('#tiendas-del-aliado');
+        stores.hidden=false;
+        locate.setAttribute('aria-expanded','true');
+        renderAllyStores();
+        sizeAllyDetailMap();
+        stores.scrollIntoView({behavior:motionPreference.matches?'instant':'smooth',block:'start'});
+        $('#ally-stores-title').focus({preventScroll:true});
+      }
+      if(event.target.closest('[data-ally-back]')&&history.state?.fromAllies&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+        event.preventDefault();
+        history.back();
+      }
     });
-    $('.ally-benefit-tabs').addEventListener('keydown',event=>{
-      if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-      event.preventDefault();const tabs=$$('.ally-benefit-tabs button'),index=tabs.indexOf(document.activeElement),next=event.key==='Home'?0:event.key==='End'?tabs.length-1:(index+(['ArrowUp','ArrowLeft'].includes(event.key)?-1:1)+tabs.length)%tabs.length;
-      renderAllyBenefit(tabs[next].dataset.benefitTab);tabs[next].focus({preventScroll:true});
+    allyProductPage.addEventListener('click',event=>{
+      if(event.target.closest('[data-ally-product-back]')&&history.state?.fromAllyProductSource&&!event.metaKey&&!event.ctrlKey&&!event.shiftKey&&!event.altKey){
+        event.preventDefault();
+        history.back();
+      }
+    });
+    allyBenefitToggle.addEventListener('click',()=>{
+      if(allyBenefitOptions.hidden)openAllyBenefitPicker();else closeAllyBenefitPicker(true);
+    });
+    allyBenefitPicker.addEventListener('focusout',event=>{
+      if(!allyBenefitPicker.contains(event.relatedTarget))closeAllyBenefitPicker();
+    });
+    document.addEventListener('click',event=>{
+      if(!allyBenefitPicker.contains(event.target))closeAllyBenefitPicker();
+    });
+    allyBenefitPicker.addEventListener('keydown',event=>{
+      if(event.key==='Escape'&&!allyBenefitOptions.hidden){
+        event.preventDefault();
+        closeAllyBenefitPicker(true);
+      }else if(event.target===allyBenefitToggle&&['ArrowDown','ArrowUp'].includes(event.key)){
+        event.preventDefault();
+        openAllyBenefitPicker();
+      }
+    });
+    function moveAllyBenefitFocus(event,buttons){
+      if(!['ArrowUp','ArrowDown','Home','End'].includes(event.key))return;
+      const index=buttons.indexOf(document.activeElement);
+      if(index<0)return;
+      event.preventDefault();
+      const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(index+(event.key==='ArrowUp'?-1:1)+buttons.length)%buttons.length;
+      buttons[next].focus({preventScroll:true});
+      return buttons[next];
+    }
+    allyBenefitOptions.addEventListener('keydown',event=>moveAllyBenefitFocus(event,$$('button',allyBenefitOptions)));
+    allyBenefitTabs.addEventListener('keydown',event=>{
+      const tab=moveAllyBenefitFocus(event,$$('button',allyBenefitTabs));
+      if(tab)renderAllyBenefit(tab.dataset.benefitTab);
+    });
+    allyDetailMobile.addEventListener('change',()=>{
+      closeAllyBenefitPicker();
+      syncAllyBenefitPanel();
     });
     new ResizeObserver(sizeAllyDetailMap).observe(allyDetailMap);
-    const allyTabLayout=()=>$('.ally-benefit-tabs').setAttribute('aria-orientation',innerWidth<=760?'horizontal':'vertical');window.addEventListener('resize',allyTabLayout);allyTabLayout();
+
+    // El carrusel solo se mueve por interacción de la persona.
+    let allyProductDrag=null,allyProductDragged=false;
+    allyProductTrack.addEventListener('pointerdown',event=>{
+      if(event.pointerType!=='mouse'||event.button!==0||allyProductTrack.scrollWidth<=allyProductTrack.clientWidth)return;
+      allyProductDrag={pointerId:event.pointerId,x:event.clientX,start:allyProductTrack.scrollLeft};
+      allyProductDragged=false;
+    });
+    allyProductTrack.addEventListener('pointermove',event=>{
+      if(event.pointerId!==allyProductDrag?.pointerId)return;
+      const distance=event.clientX-allyProductDrag.x;
+      if(!allyProductDragged&&Math.abs(distance)<8)return;
+      if(!allyProductDragged){
+        allyProductDragged=true;
+        allyProductTrack.dataset.dragging='true';
+        allyProductTrack.setPointerCapture(event.pointerId);
+      }
+      allyProductTrack.scrollLeft=allyProductDrag.start-distance;
+    });
+    function endAllyProductDrag(event){
+      if(event.pointerId!==allyProductDrag?.pointerId)return;
+      allyProductDrag=null;
+      delete allyProductTrack.dataset.dragging;
+      if(allyProductDragged)setTimeout(()=>{allyProductDragged=false;},0);
+    }
+    allyProductTrack.addEventListener('pointerup',endAllyProductDrag);
+    allyProductTrack.addEventListener('pointercancel',endAllyProductDrag);
+    allyProductTrack.addEventListener('lostpointercapture',endAllyProductDrag);
+    allyProductTrack.addEventListener('pointerleave',event=>{if(!allyProductDragged)endAllyProductDrag(event);});
+    allyProductTrack.addEventListener('click',event=>{
+      if(allyProductDragged)event.preventDefault();
+    },true);
+    allyProductTrack.addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+      const cards=$$('.ally-product-card',allyProductTrack);
+      if(!cards.length)return;
+      const current=cards.indexOf(document.activeElement);
+      const index=event.key==='Home'?0:event.key==='End'?cards.length-1:Math.max(0,Math.min(cards.length-1,current+(event.key==='ArrowLeft'?-1:1)));
+      event.preventDefault();
+      cards[index].focus({preventScroll:true});
+      cards[index].scrollIntoView({block:'nearest',inline:'nearest',behavior:motionPreference.matches?'instant':'smooth'});
+    });
 
     const termsPage=$('#terminos-y-condiciones'),termsTitle=$('#terms-documents-title');
-    const routeSections={home:$('#contenido'),allies:alliesPage,ally:allyDetailPage,terms:termsPage};
-    const routeHeadings={home:$('.logo'),allies:$('#allies-title'),ally:$('#ally-detail-title'),terms:termsTitle};
+    const routeSections={home:$('#contenido'),allies:alliesPage,ally:allyDetailPage,'ally-product':allyProductPage,terms:termsPage};
+    const routeHeadings={home:$('.logo'),allies:$('#allies-title'),ally:$('#ally-detail-title'),'ally-product':allyProductTitle,terms:termsTitle};
 
     // Una ruta hash mantiene la entrega autónoma y permite enlaces directos en GitHub Pages.
-    let alliesRouteRevision=0,alliesHandledHash=location.hash;
-    function allyIdFromHash(hash){try{return hash.startsWith('#aliado/')?decodeURIComponent(hash.slice(8)):null;}catch{return null;}}
-    function alliesRouteFor(hash,state){
-      if(hash.startsWith('#aliado/'))return allyById.has(allyIdFromHash(hash))?'ally':'allies';
+    let alliesRouteRevision=0,alliesHandledHash=location.hash,allyProductTarget=null;
+    function allyRouteTarget(hash,state){
+      const match=hash.match(/^#aliado\/([^/]+)(?:\/producto\/([^/]+))?$/);
+      if(!match&&hash.startsWith('#aliado/'))return null;
+      try{
+        const brand=allyById.get(match?decodeURIComponent(match[1]):state?.allyId);
+        if(!brand)return null;
+        const id=match?decodeURIComponent(match[2]||''):state?.productId;
+        return {brand,product:id?allyProductsFor(brand).find(item=>item.id===id):null};
+      }catch{return null;}
+    }
+    function alliesRouteFor(hash,state,target){
+      if(hash.startsWith('#aliado/'))return target?.product?'ally-product':target?.brand?'ally':'allies';
       if(['#marcas-aliadas','#locales-aliados'].includes(hash))return 'allies';
       if(hash==='#terminos-y-condiciones')return 'terms';
-      if(hash==='#preguntas'&&(state?.page||document.documentElement.dataset.page)==='terms')return 'home';
+      if(hash==='#preguntas'&&['ally','ally-product','terms'].includes(state?.page||document.documentElement.dataset.page))return 'home';
       if(['#preguntas','#recursos','#acerca','#empresas','#contenido'].includes(hash))return state?.page||document.documentElement.dataset.page||'home';
       return 'home';
     }
-    async function showAlliesRoute(hash,{initial=false,pop=false,state=null}={}){
+    async function showAlliesRoute(hash,{initial=false,pop=false,state=null,source=null}={}){
       const revision=++alliesRouteRevision;alliesHandledHash=hash;
-      const root=document.documentElement,previous=root.dataset.page||'home',next=alliesRouteFor(hash,state),previousAlly=allyDetailBrand?.id;
-      closeMenus();closeMobile();closeSearch();closeAlliesFilters();closeAlliesAutocomplete();
+      const root=document.documentElement,previous=root.dataset.page||'home';
+      const target=allyRouteTarget(hash,state),next=alliesRouteFor(hash,state,target);
+      const brand=target?.brand||(next==='ally-product'?allyProductTarget?.brand:allyDetailBrand);
+      const product=target?.product||allyProductTarget?.product;
+      const previousAlly=previous==='ally-product'?allyProductTarget?.brand.id:allyDetailBrand?.id;
+      closeMenus();closeMobile();closeSearch();closeAlliesFilters();closeAlliesAutocomplete();closeAllyBenefitPicker();
       if(alliesDialog.open){alliesDialogRevision++;alliesDialog.close();}
       if(!initial&&!pop){
         let opener=null;
         if(next==='terms'&&previous==='allies')opener='.allies-terms-open';
-        else if(allyDetailOpener===alliesQuery)opener='#allies-query';
-        else if(allyDetailOpener?.dataset.ally){
+        else if(source?.matches('.ally-product-card,.ally-recommendation'))opener='#'+CSS.escape(source.id);
+        else if(previous==='allies'&&allyDetailOpener===alliesQuery)opener='#allies-query';
+        else if(previous==='allies'&&allyDetailOpener?.dataset.ally){
           const card=allyDetailOpener.classList.contains('allies-brand')?'.allies-brand':'';
           opener=card+'[data-ally="'+allyDetailOpener.dataset.ally+'"]';
         }
-        history.replaceState({...history.state,page:previous,allyId:previousAlly,scrollY:window.scrollY,opener},'',location.href);
-        history.pushState({page:next,fromAllies:previous==='allies'},'',hash);
+        history.replaceState({...history.state,page:previous,allyId:previousAlly,productId:previous==='ally-product'?allyProductTarget?.product.id:null,scrollY:window.scrollY,opener},'',location.href);
+        history.pushState({page:next,fromAllies:previous==='allies',fromAllyProductSource:previous==='ally'&&next==='ally-product'},'',hash);
       }
       const leaving=routeSections[previous];
-      const changing=previous!==next||(next==='ally'&&previousAlly!==allyIdFromHash(hash));
+      const changing=previous!==next||(next==='ally'&&previousAlly!==brand?.id)||(next==='ally-product'&&(previousAlly!==brand?.id||allyProductTarget?.product.id!==product?.id));
       if(changing&&!initial){
         await alliesAnimate(leaving,[{opacity:1,translate:'0 0'},{opacity:0,translate:'0 -10px'}],{duration:140,easing:'ease-in'});
         if(revision!==alliesRouteRevision)return;
       }
       if(next!=='home'&&shell.contains(document.activeElement))$('.logo').focus({preventScroll:true});
-      if(next==='ally')renderAllyDetail(allyById.get(allyIdFromHash(hash)||state?.allyId)||allyDetailBrand);
+      if(next==='ally'&&brand&&(initial||changing)&&(!pop||previous!=='ally-product'||allyDetailBrand?.id!==brand.id))renderAllyDetail(brand);
+      if(next==='ally-product'&&brand&&product){
+        allyProductTarget={brand,product};
+        renderAllyProduct(brand,product);
+      }
       $('#locales-aliados').hidden=hash!=='#locales-aliados';
-      root.dataset.page=next;homePage.inert=next!=='home';alliesPage.inert=next!=='allies';allyDetailPage.inert=next!=='ally';termsPage.inert=next!=='terms';
+      root.dataset.page=next;homePage.inert=next!=='home';alliesPage.inert=next!=='allies';allyDetailPage.inert=next!=='ally';allyProductPage.inert=next!=='ally-product';termsPage.inert=next!=='terms';
       closeSearch();
-      document.title=next==='ally'?allyDetailBrand.name+' | Puntos Colombia':next==='allies'?'Marcas aliadas | Puntos Colombia':next==='terms'?'Términos y Condiciones | Puntos Colombia':'Puntos Colombia — Vive tus Puntos';
-      $$('.nav-link').forEach(link=>{if((next==='allies'||next==='ally')&&link.hash==='#marcas-aliadas')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+      document.title=next==='ally'?allyDetailBrand.name+' | Puntos Colombia':next==='ally-product'?product.name+' | Puntos Colombia':next==='allies'?'Marcas aliadas | Puntos Colombia':next==='terms'?'Términos y Condiciones | Puntos Colombia':'Puntos Colombia — Vive tus Puntos';
+      $$('.nav-link').forEach(link=>{if(['allies','ally','ally-product'].includes(next)&&link.hash==='#marcas-aliadas')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
       finishAppMorph();invalidateAppGeometry();requestHeaderUpdate();observeEntrances();
       await new Promise(resolve=>requestAnimationFrame(resolve));if(revision!==alliesRouteRevision)return;
       sizeAlliesMap();sizeAllyDetailMap();if(next==='home'){positionPromotion();requestEducationLayout();}
@@ -3878,14 +4333,14 @@
         const restored=candidate?.getClientRects().length?candidate:null;
         const title=restored||routeHeadings[next];title.focus({preventScroll:true});
       }
-      history.replaceState({...history.state,page:next,allyId:next==='ally'?allyDetailBrand.id:null},'',location.href);
+      history.replaceState({...history.state,page:next,allyId:['ally','ally-product'].includes(next)?brand?.id:null,productId:next==='ally-product'?product?.id:null},'',location.href);
     }
     document.addEventListener('click',event=>{
       const anchor=event.target.closest('a[href^="#"]');
       if(!anchor||anchor.hasAttribute('data-prototype-unlinked')||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
       const hash=anchor.getAttribute('href');
       if(!hash.startsWith('#aliado/')&&!['#marcas-aliadas','#locales-aliados','#inicio','#contenido'].includes(hash)&&!document.getElementById(hash.slice(1)))return;
-      event.preventDefault();showAlliesRoute(hash);
+      event.preventDefault();showAlliesRoute(hash,{source:anchor});
     });
     window.addEventListener('popstate',event=>showAlliesRoute(location.hash,{pop:true,state:event.state}));
     window.addEventListener('hashchange',()=>{if(location.hash!==alliesHandledHash)showAlliesRoute(location.hash,{initial:true,state:history.state});});
