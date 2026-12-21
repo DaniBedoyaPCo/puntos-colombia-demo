@@ -1372,7 +1372,6 @@
     .business-intro h1{font-size:clamp(38px,4.167vw,60px);line-height:1.2;letter-spacing:-.02em;text-wrap:initial}
     .business-description{line-height:24px}
     .business-hero-actions{display:grid;align-content:start;gap:24px;width:min(100%,396px)}
-    .business-hero-actions .business-mobile{display:none}
     .business-button{display:inline-flex;justify-content:center;align-items:center;gap:12px;min-height:60px;padding:10px 17px;border:1px solid #d0d5dd;border-radius:32px;background:#fff;box-shadow:0 1px 2px #1018280d;color:#344054;font-size:18px;line-height:28px;font-weight:600;text-align:center}
     .business-button:hover{background:#f2f4f7}
     .business-button-primary{background:#fcb90d;border-color:#fcb90d;color:#000}
@@ -1512,44 +1511,58 @@
       .business-benefit h4{font-size:19px;line-height:26px}
     }
     @media(max-width:760px){
-      html[data-page=business] main{padding-top:16px;gap:64px}
+      html[data-page=business] main{padding-top:24px;gap:64px}
+      html[data-page=business] .site-header:not(.mobile-open,.has-no-search) .primary-navigation{width:100%;max-width:375px;align-self:center;padding:0 16px}
+      html[data-page=business] .site-header .utility-navigation{padding-block:4px}
+      html[data-page=business] .search-shell:not(.is-multiline) .search-row{height:48px}
+      html[data-page=business] .search-shell:not(.is-multiline) .search-submit{width:48px}
+      html[data-page=business] .search-shell:not(.is-multiline) textarea{height:24px;min-height:24px;font-size:16px;line-height:24px}
       html[data-page=business] .footer{margin-top:64px}
       html[data-page=business] .faq{width:calc(100% - 32px)}
       html[data-page=business] .faq h2{font-size:20px;line-height:30px;font-weight:700}
+      html[data-page=business] .faq-items{padding-inline-end:8px}
+      html[data-page=business] .back-top{width:calc(100% - 32px);align-self:center}
+      html[data-page=business] .footer-toggle{min-height:40px;padding-inline:16px}
+      html[data-page=business] .footer-group:not(#footer-empresas) .footer-toggle{margin-bottom:4px}
       .business-page{gap:64px}
       .business-page .container{width:calc(100% - 32px)}
       .business-page .business-desktop{display:none}
       .business-page .business-mobile{display:inline}
       .business-hero{padding:0}
       .business-hero::after{display:none}
-      .business-shortcuts{gap:2px;margin-inline:-16px;padding-bottom:2px;scroll-padding-inline:8px}
-      .business-quick,.business-quick.business-mobile{display:flex;flex-direction:column;width:82px;min-height:86px;justify-content:center;gap:10px;padding:8px 3px;border-radius:8px;background:#fff;color:#1d2939;font-size:12px;line-height:18px}
+      .business-shortcuts{gap:2px;margin-inline:-16px;scroll-padding-inline:8px}
+      .business-quick,.business-quick.business-mobile{display:flex;flex-direction:column;width:82px;min-height:86px;justify-content:center;gap:10px;padding:6px 3px;border-radius:8px;background:#fff;color:#1d2939;font-size:12px;line-height:18px}
       .business-quick:hover,.business-quick[aria-pressed=true]{background:#f8f7ff}
       .business-quick>span{width:46px;height:46px;background:#f8f7ff}
       .business-gifts{order:-8}.business-soat{order:-7}.business-store{order:-6}.business-services{order:-5}.business-travel{order:-4}.business-earn{order:-3}.business-assistance{order:-2}.business-transfer{order:-1}
       .business-shortcuts.is-editing .business-quick{outline:1px dashed #9268ff;outline-offset:-3px}
       .business-shortcuts .business-quick.is-selected{background:#ded6ff}
-      .business-intro{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+      .business-intro{display:flex;flex-direction:column;gap:16px;margin:16px 1px 0}
       .business-intro h1{font-size:20px;line-height:30px;letter-spacing:0;text-align:center}
       .business-description{font-size:14px;line-height:20px}
       .business-hero-cards{order:1;display:block;touch-action:pan-y}
       .business-description{order:2}
       .business-hero-actions{order:3;width:100%;gap:16px}
-      .business-hero-actions .business-mobile{display:inline-flex}
       .business-hero-option:not(.is-current),.business-hero-selector{display:none}
       .business-hero-feature{height:208px}
+      .business-hero-option .business-hero-feature .business-feature-image{inset:0;width:100%;height:100%;object-fit:cover}
+      .business-hero-dots.business-mobile{order:4;display:flex;align-items:center;justify-content:center;height:8px}
+      .business-hero-dots button{display:grid;place-items:center;width:20px;height:24px;border-radius:12px}
+      .business-hero-dots button::after{content:"";width:8px;height:8px;border-radius:50%;background:#eaecf0}
+      .business-hero-dots button[aria-pressed=true]::after{background:#5000b4}
       .business-button{min-height:36px;gap:8px;padding:6px 14px;font-size:14px;line-height:20px}
       .business-button img{width:20px;height:20px}
       .business-brands{gap:16px;padding-top:0}
       .business-brands h2{max-width:330px}
       .business-section-title{font-size:20px;line-height:30px;letter-spacing:0}
       .business-brand-list{overflow:auto;scrollbar-width:none;mask-image:none}
-      .business-brand-track.business-mobile{display:flex;gap:20px;width:max-content;padding-inline:3px}
+      .business-brand-track.business-mobile{display:flex;gap:20px;width:max-content;padding:2px 3px}
       .business-brand-tile{width:76px;height:76px;flex-basis:76px;border-radius:8px}
       .business-brand-tile span{font-size:10px;line-height:16px}
       .business-brand-tile[href="#aliado/carulla"]{border:0}
       .business-brand-tile[href="#aliado/carulla"] img{width:100%;height:100%}
       .business-text-link{gap:8px;font-size:14px;line-height:20px}
+      .business-text-link img{width:20px;height:20px}
       .business-promos{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
       .business-slides{height:250px}
       .business-slide{border-radius:8px;padding:16px;align-items:center}
@@ -1563,7 +1576,7 @@
       .business-travel-badge{width:32px;height:32px;border-width:4px}
       .business-travel-badge img{width:16px;height:16px}
       .business-slide-dots{position:static;translate:none;justify-content:center;padding:0;background:transparent}
-      .business-slide-dots button{width:16px;height:16px}
+      .business-slide-dots button{width:16px;height:16px;align-items:end}
       .business-slide-dots button::after{width:8px;height:8px}
       .business-office{height:80px;justify-content:flex-start;align-items:center;border-radius:8px;padding:8px 8px 8px 48.65%}
       .business-office-image img{left:-13.94%;top:-75.79%;width:75.5%;height:183.36%}
@@ -1572,11 +1585,13 @@
       .business-office-copy strong{font-size:14px;line-height:20px}
       .business-office-copy img{width:20px;height:20px}
       .business-catalog{gap:16px}
+      .business-catalog .business-section-title{margin-bottom:-2px}
       .business-catalog-controls .business-text-link{display:none}
-      .business-catalog-more-mobile{display:inline-flex;justify-self:center;margin-top:4px}
-      .business-category-select{appearance:none;min-height:44px;width:100%;padding:8px 40px 8px 13px;border:1px solid #d0d5dd;border-radius:8px;background:#fff url('assets/allies-directory-select.8769b2a87d6e.svg') right 13px center/20px no-repeat;box-shadow:0 1px 2px #1018280d;color:#101828;font:500 16px/24px Poppins,Arial,sans-serif}
-      .business-product-grid{display:flex;gap:24px;overflow-x:auto;margin:0 -16px 0 0;padding:0 16px 4px 0;scrollbar-width:none;scroll-snap-type:x mandatory}
-      .business-product-grid .business-product:nth-child(n+5){display:none}
+      .business-catalog-more-mobile{display:inline-flex;justify-self:center;min-height:36px;padding:8px 14px;border-radius:32px}
+      .business-catalog-more-mobile img{width:20px;height:20px}
+      .business-category-select{appearance:none;min-height:44px;width:100%;padding:8px 40px 8px 13px;border:1px solid #d0d5dd;border-radius:8px;background:#fff url('assets/empresas-select-mobile.8769b2a87d6e.svg') right 13px center/20px no-repeat;box-shadow:0 1px 2px #1018280d;color:#101828;font:500 16px/24px Poppins,Arial,sans-serif}
+      .business-product-grid{display:flex;gap:24px;overflow-x:auto;margin:0 -16px 0 0;padding-right:16px;scrollbar-width:none;scroll-snap-type:x mandatory}
+      .business-product-grid .business-product:nth-child(n+3){display:none}
       .business-product{flex:0 0 min(280px,calc(100% - 29px));scroll-snap-align:start;border-radius:8px;padding:16px}
       .business-product[data-product=tv] .business-product-photo{inset:0;width:100%;height:100%;object-fit:cover}
       .business-product[data-product=dispenser] .business-product-photo{top:3.24%;height:101.08%}
@@ -1585,12 +1600,13 @@
       .business-product-copy strong{font-size:14px;line-height:20px}
       .business-product-badge{top:16px;right:16px;padding:2px 9px;font-size:12px;line-height:18px}
       .business-benefits{gap:24px}
-      .business-registration,.business-registration.business-partner{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px;border-radius:8px}
+      .business-registration,.business-registration.business-partner{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px;border-radius:16px;background:#fafbff}
       .business-registration-content,.business-partner .business-registration-content{padding-top:0}
-      .business-registration-content h3{font-size:16px;line-height:24px}
+      .business-registration-content h3{padding-inline-start:8px;font-size:16px;line-height:24px}
       .business-registration-content>p{font-size:14px;line-height:20px}
       .business-benefit-grid{gap:16px;margin-top:16px}
       .business-benefit{min-height:0;padding:8px clamp(8px,4vw,16px);border-radius:8px;font-size:14px;line-height:20px}
+      .business-partner .business-benefit{padding-block:16px}
       .business-benefit picture img{width:24px;height:24px}
       .business-benefit h4{font-size:14px;line-height:20px;font-weight:500;letter-spacing:0}
       .business-benefit-more{display:none}
@@ -1598,9 +1614,12 @@
       .business-registration-media{height:68px;align-items:center;justify-content:flex-start;padding:10px 16px;overflow:hidden;border:1px solid #d0d5dd;border-radius:8px;background:#d3ddff}
       .business-partner .business-registration-media{justify-content:flex-end}
       .business-registration-image{bottom:auto;top:-17px;left:calc(100% - 206px);width:261px;height:174px;object-fit:fill}
-      .business-partner .business-registration-image{top:auto;bottom:-20px;left:4px;width:83px;height:83px}
+      .business-partner .business-registration-image{top:auto;bottom:-23px;left:0;width:87px;height:87px}
       .business-registration-media .business-button{width:calc(100% - 50px);max-width:254px;font-size:14px;line-height:20px}
       .business-partner .business-registration-media .business-button{width:calc(100% - 74px);max-width:222px}
+    }
+    @media(max-width:360px){
+      .business-intro h1{display:grid;align-items:center;min-height:60px}
     }
 </style>
 </head>
@@ -2026,7 +2045,7 @@
       </ul>
     </section>
   <div id="empresas-page" class="business-page" inert>
-    <section class="business-hero container" aria-labelledby="business-title" data-figma-node="2574:10382" data-mobile-figma-node="2453:13683">
+    <section class="business-hero container" aria-labelledby="business-title" data-figma-node="2574:10382" data-mobile-figma-node="2574:10605">
       <nav class="business-shortcuts" aria-label="Productos y servicios para empresas">
         <a class="business-quick business-travel" href="#empresas-viajes"><span><img src="assets/product-travel.dc9b99461a79.svg" alt=""></span>Viajes</a>
         <a class="business-quick business-services" href="https://ayuda.puntoscolombia.com/que-puedo-hacer-en-la-seccion-de-servicios"><span><img src="assets/empresas-services.717d03cd763f.svg" alt=""></span>Servicios</a>
@@ -2040,11 +2059,10 @@
         <button class="business-quick business-shortcut-edit business-mobile" type="button" aria-pressed="false"><span><img src="assets/empresas-edit.720106734057.svg" alt=""></span>Editar orden</button>
       </nav>
       <div class="business-intro">
-        <h1 id="business-title" tabindex="-1"><span class="business-desktop">Tu empresa viaja con Puntos</span><span class="business-mobile">Más oportunidades para tu empresa</span></h1>
+        <h1 id="business-title" tabindex="-1"><span class="business-desktop">Tu empresa viaja con Puntos</span><span class="business-mobile">Tu empresa viaja con Puntos</span></h1>
         <p class="business-description">Descubre todo lo que puedes hacer con tus Puntos y aprovecha los beneficios del programa.</p>
         <div class="business-hero-actions">
-          <a class="business-button business-button-primary business-desktop" href="https://viajes.puntoscolombia.com/">Ir a Viajes</a>
-          <a class="business-button business-button-primary business-mobile" href="#empresas-beneficios">Conoce los beneficios</a>
+          <a class="business-button business-button-primary" href="https://viajes.puntoscolombia.com/"><span class="business-desktop">Ir a Viajes</span><span class="business-mobile">Ir a Viajes</span></a>
           <a class="business-button" href="#empresas-productos">Explora productos</a>
         </div>
         <div class="business-hero-cards" aria-label="Formas de usar tus Puntos">
@@ -2062,8 +2080,14 @@
           </div>
           <div class="business-hero-option">
             <button type="button" class="business-hero-selector"><img src="assets/empresas-hero-fuel-icon.8865761c2619.svg" alt="">Tanquea con Primax<img class="business-plus" src="assets/empresas-plus.f439561e6f9b.svg" alt=""></button>
-            <a class="business-hero-feature" href="#aliado/primax" hidden><img class="business-feature-image" src="assets/empresas-hero-fuel.68ae1a60ec08.webp" alt=""><span>Acumula y Redime Puntos en Primax</span><img src="assets/empresas-chevron-white.b1dba220bca1.svg" alt=""></a>
+            <a class="business-hero-feature" href="#aliado/primax" hidden><picture><source media="(max-width:760px)" srcset="assets/empresas-hero-fuel-mobile.f2c81fc7fc3b.webp"><img class="business-feature-image" src="assets/empresas-hero-fuel.68ae1a60ec08.webp" alt=""></picture><span>Acumula y Redime Puntos en Primax</span><img src="assets/empresas-chevron-white.b1dba220bca1.svg" alt=""></a>
           </div>
+        </div>
+        <div class="business-hero-dots business-mobile" role="group" aria-label="Seleccionar tu forma de usar Puntos">
+          <button type="button" aria-label="Viajes" aria-pressed="true"></button>
+          <button type="button" aria-label="Tienda online" aria-pressed="false"></button>
+          <button type="button" aria-label="Bonos" aria-pressed="false"></button>
+          <button type="button" aria-label="Primax" aria-pressed="false"></button>
         </div>
       </div>
     </section>
@@ -2133,7 +2157,7 @@
         <a class="business-text-link" href="https://tiendaonline.puntoscolombia.com/">Ver todo<img src="assets/empresas-arrow-purple.abb7abb68dd4.svg" alt=""></a>
       </div>
       <div class="business-product-grid"></div>
-      <a class="business-text-link business-catalog-more-mobile" href="https://tiendaonline.puntoscolombia.com/">Ver todo<img src="assets/empresas-arrow-purple.abb7abb68dd4.svg" alt=""></a>
+      <a class="business-text-link business-catalog-more-mobile" href="https://tiendaonline.puntoscolombia.com/">Ver todo<img src="assets/empresas-catalog-arrow-mobile.fd55e240309d.svg" alt=""></a>
       <p class="business-catalog-empty" hidden>Explora más opciones en la Tienda Online. <a href="https://tiendaonline.puntoscolombia.com/">Ver productos</a></p>
     </section>
 
@@ -4684,9 +4708,13 @@
       'allies':'assets/empresas-allies.632729874252.svg',
       'redeem':'assets/empresas-redeem.8d7bcdb7a433.svg',
       'members':'assets/empresas-members.c7e28bc4a843.svg',
+      'members-mobile':'assets/empresas-members-mobile.a3487bcb5743.svg',
       'loyalty':'assets/empresas-loyalty.a0d12dac7c65.svg',
+      'loyalty-mobile':'assets/empresas-loyalty-mobile.2d6f8f9d4c2b.svg',
       'sales':'assets/empresas-sales.b71a318f58b1.svg',
+      'sales-mobile':'assets/empresas-sales-mobile.380af1e20f6d.svg',
       'transactions':'assets/empresas-transactions.651cfe97c538.svg',
+      'transactions-mobile':'assets/empresas-transactions-mobile.e45a96bffa9b.svg',
     };
     const businessCategories=[
       ['destacados','Destacados'],['oficina','Oficina'],['tecnologia','Tecnología'],['papeleria','Papelería'],
@@ -4780,16 +4808,18 @@
     const businessHeroCards=$('.business-hero-cards',businessPage);
     const businessIntro=$('.business-intro',businessPage);
     const businessHeroOptions=$$('.business-hero-option',businessHeroCards);
+    const businessHeroDots=$$('.business-hero-dots button',businessIntro);
     const businessCarousel=$('.business-carousel',businessPage);
     const businessSlides=$$('.business-slide',businessCarousel);
     const businessSlideDots=$$('.business-slide-dots button',businessCarousel);
-    const businessHeroHeading=$('.business-desktop',businessTitle);
-    const businessHeroAction=$('.business-hero-actions .business-desktop',businessPage);
+    const businessHeroAction=$('.business-hero-actions .business-button-primary',businessIntro);
     const businessHeroStates=[
-      ['Tu empresa viaja con Puntos','Ir a Viajes','https://viajes.puntoscolombia.com/'],
-      ['Visita la Tienda Online','Ir a Tienda Online','https://tiendaonline.puntoscolombia.com/'],
-      ['Bonos para redimir en +200 aliados','Redime Bonos','https://ayuda.puntoscolombia.com/como-redimo-puntos-colombia-en-bonos-1'],
-      ['La gasolina te rinde con Primax','¿Cómo redimir en Primax?','#aliado/primax']
+      {heading:'Tu empresa viaja con Puntos',label:'Ir a Viajes',href:'https://viajes.puntoscolombia.com/'},
+      {heading:'Visita la Tienda Online',label:'Ir a Tienda Online',href:'https://tiendaonline.puntoscolombia.com/',
+        mobileHeading:'Visita la Tienda online',mobileLabel:'Ir a Tienda online'},
+      {heading:'Bonos para redimir en +200 aliados',mobileHeading:'Redime bonos en +200 Aliados',
+        label:'Redime Bonos',href:'https://ayuda.puntoscolombia.com/como-redimo-puntos-colombia-en-bonos-1'},
+      {heading:'La gasolina te rinde con Primax',label:'¿Cómo redimir en Primax?',href:'#aliado/primax'}
     ];
     const businessBannerContours=$$('img.business-travel-shape,img.business-travel-outline,img.business-travel-shape-mobile',businessSlides[0]);
     businessSlides.slice(1).forEach(slide=>{
@@ -4798,10 +4828,13 @@
     let businessHeroIndex=0,businessSlideIndex=0,businessHeroTimer,businessCarouselTimer;
     function setBusinessHero(index,focus=false){
       businessHeroIndex=index;
-      const [heading,label,href]=businessHeroStates[index];
-      businessHeroHeading.textContent=heading;
-      businessHeroAction.textContent=label;
+      const {heading,label,href,mobileHeading=heading,mobileLabel=label}=businessHeroStates[index];
+      $('.business-desktop',businessTitle).textContent=heading;
+      $('.business-mobile',businessTitle).textContent=mobileHeading;
+      $('.business-desktop',businessHeroAction).textContent=label;
+      $('.business-mobile',businessHeroAction).textContent=mobileLabel;
       businessHeroAction.href=href;
+      businessHeroDots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));
       businessHeroOptions.forEach((option,i)=>{
         const active=i===index;
         option.classList.toggle('is-current',active);
@@ -4864,17 +4897,21 @@
         scheduleBusinessHero();
       }
     },{passive:true});
-    businessSlideDots.forEach((dot,index)=>dot.addEventListener('click',()=>{setBusinessSlide(index);scheduleBusinessCarousel();}));
-    businessCarousel.addEventListener('keydown',event=>{
-      if(!businessSlideDots.includes(event.target)||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
-      event.preventDefault();
-      const current=businessSlideDots.indexOf(event.target);
-      const next=event.key==='Home'?0:event.key==='End'?businessSlides.length-1:
-        (current+(event.key==='ArrowLeft'?-1:1)+businessSlides.length)%businessSlides.length;
-      setBusinessSlide(next);
-      businessSlideDots[next].focus();
-      scheduleBusinessCarousel();
-    });
+    function bindBusinessPagination(dots,select,schedule){
+      const activate=index=>{select(index);schedule();};
+      dots.forEach((dot,index)=>dot.addEventListener('click',()=>activate(index)));
+      dots[0].parentElement.addEventListener('keydown',event=>{
+        if(!dots.includes(event.target)||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+        event.preventDefault();
+        const current=dots.indexOf(event.target),last=dots.length-1;
+        const next=event.key==='Home'?0:event.key==='End'?last:
+          (current+(event.key==='ArrowLeft'?-1:1)+dots.length)%dots.length;
+        activate(next);
+        dots[next].focus();
+      });
+    }
+    bindBusinessPagination(businessHeroDots,setBusinessHero,scheduleBusinessHero);
+    bindBusinessPagination(businessSlideDots,setBusinessSlide,scheduleBusinessCarousel);
     const businessSlidesViewport=$('.business-slides',businessCarousel);
     let businessSlideTouch;
     businessSlidesViewport.addEventListener('touchstart',event=>{businessSlideTouch=event.changedTouches[0].clientX;},{passive:true});
