@@ -1369,6 +1369,7 @@
     .business-quick img{width:20px;height:20px}
     .business-quick.business-mobile{display:none}
     .business-intro{display:grid;grid-template-columns:minmax(0,620fr) minmax(0,502fr);grid-template-rows:auto auto 1fr;column-gap:clamp(24px,6.5vw,94px);row-gap:32px;margin-top:48px}
+    .business-intro[hidden],.business-hero-option[hidden],.business-hero-dots[hidden],.business-hero-dots button[hidden]{display:none}
     .business-intro h1{font-size:clamp(38px,4.167vw,60px);line-height:1.2;letter-spacing:-.02em;text-wrap:initial}
     .business-description{line-height:24px}
     .business-hero-actions{display:grid;align-content:start;gap:24px;width:min(100%,396px)}
@@ -1381,7 +1382,7 @@
     .business-hero-option{display:flex;justify-content:center;height:48px}
     .business-hero-option.is-current{height:208px}
     .business-hero-selector{display:flex;align-items:center;gap:8px;width:calc(100% - var(--business-card-inset,16px));height:48px;padding:9px 20px;border:1px solid #d0d5dd;border-radius:32px;background:#fff;box-shadow:0 1px 2px #1018280d;color:#344054;font-weight:600;text-align:left}
-    @media(min-width:761px) and (prefers-reduced-motion:no-preference){.business-hero-option{transition:height 300ms ease-out}.business-hero-selector{transition:width 300ms ease-out}}
+    @media(min-width:761px) and (prefers-reduced-motion:no-preference){.business-hero-option{transition:height 650ms cubic-bezier(.16,1,.3,1)}.business-hero-selector{transition:width 650ms cubic-bezier(.16,1,.3,1)}}
     .business-hero-selector img{width:20px;height:20px;flex:none}
     .business-plus{margin-left:auto}
     .business-hero-feature{position:relative;isolation:isolate;display:flex;align-items:flex-end;justify-content:space-between;gap:8px;width:100%;height:100%;overflow:hidden;padding:12px 20px;border:1px solid #d0d5dd;border-radius:16px;box-shadow:0 4px 8px -2px #1018281a,0 2px 4px -2px #1018280f;color:#fff;font-weight:600}
@@ -1392,35 +1393,35 @@
     .business-hero-feature::before{content:"";z-index:-1;background:linear-gradient(180deg,#33333300 50%,#000)}
     .business-hero-feature>img:last-child{width:20px;height:20px;flex:none;margin-bottom:2px}
     .business-hero-feature[hidden],.business-hero-selector[hidden],.business-slide[hidden]{display:none}
+    .business-hero-feature.is-leaving{position:absolute;inset:0;pointer-events:none}
 
     .business-brands{display:grid;justify-items:center;gap:24px;padding-top:24px}
     .business-section-title{color:#475467;font-size:36px;line-height:44px;font-weight:700;letter-spacing:-.02em;text-align:center}
-    .business-brand-list{width:100%;min-width:0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-    .business-brand-track.business-desktop{display:flex;justify-content:center;gap:12px;width:max-content;position:relative;left:50%;translate:-50%}
+    .business-brand-list{width:100%;min-width:0;--brand-gap:12px}
+    .business-brand-viewport{overflow-x:auto;overscroll-behavior-x:contain;overflow-anchor:none;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+    .business-brand-track,.business-brand-group{display:flex;gap:var(--brand-gap);width:max-content}
+    .business-brand-group{padding-block:4px;margin-block:-4px}
     .business-brand-tile{position:relative;display:flex;flex:0 0 116px;width:116px;height:116px;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;border:1px solid #d0d5dd;border-radius:12px;background:#fff}
-    .business-brand-tile[data-brand=frisby]{--business-brand-color:#f8c02d}
-    .business-brand-tile[data-brand=americanino]{--business-brand-color:#021831;--business-brand-badge:#d3ddff;--business-brand-ink:#41558c}
-    .business-brand-tile[data-brand=primax]{--business-brand-color:#ff6a00}
-    .business-brand-tile[data-brand=exito]{--business-brand-color:#ffe801}
-    .business-brand-tile[data-brand=sony]{--business-brand-color:#000;--business-brand-badge:#ded6ff;--business-brand-ink:#5000b4}
     .business-brand-tile img{width:94%;height:auto;min-height:0;flex:1;object-fit:contain}
-    .business-brand-tile .business-brand-logo-active{position:absolute;inset:0;width:100%;height:100%;padding:4px;opacity:0;background:var(--business-brand-color,transparent)}
-    .business-brand-tile[data-brand=primax] .business-brand-logo-active{padding:13%}
-    .business-brand-tile[data-brand=exito] .business-brand-logo-active{padding:6%}
-    .business-brand-tile[data-brand=carulla] .business-brand-logo-active{padding:0}
-    .business-brand-tile:has(span) .business-brand-logo-active{height:calc(100% - 20px)}
-    .business-brand-tile:is(:hover,:focus-visible) .business-brand-logo-active{opacity:1}
-    .business-brand-tile:is(:hover,:focus-visible) span{background:var(--business-brand-badge);color:var(--business-brand-ink)}
     .business-brand-tile span{padding:2px 6px;width:100%;color:#667085;background:#f2f4f7;text-align:center;font-size:12px;line-height:20px}
+    @media(min-width:761px){
+      .business-brand-track{padding-block:4px}
+      .business-brand-viewport{margin-block:-4px}
+      .business-brand-tile{transition:translate 300ms ease-out}
+      .business-brand-tile:focus-visible{outline-offset:-3px}
+      .business-brand-tile:focus-visible{translate:0 -2px}
+      @media(hover:hover){.business-brand-tile:hover{translate:0 -2px}}
+    }
     .business-text-link{display:inline-flex;align-items:center;gap:12px;color:#5000b4;font-size:18px;line-height:28px;font-weight:600}
     .business-text-link img{width:24px;height:24px}
     .business-text-link:hover{text-decoration:underline}
 
     .business-promos{display:grid;grid-template-columns:minmax(0,834fr) minmax(0,350fr);gap:32px}
     .business-carousel{position:relative;min-width:0}
-    .business-slides{position:relative;height:408px}
+    .business-slides{position:relative;height:408px;overflow:clip;border-radius:16px;touch-action:pan-y}
     .business-slide,.business-office{position:relative;isolation:isolate;height:100%;overflow:hidden;border-radius:16px;background:#d3ddff}
     .business-slide{display:flex;align-items:flex-start;padding:40px}
+    .business-slide.is-leaving{position:absolute;inset:0;pointer-events:none}
     .business-travel-image img,.business-office-image img,.business-office-shape img,.business-slide-photo{position:absolute;z-index:-2;max-width:none}
     .business-travel-image img{top:0;left:12.4%;width:162%;height:100%}
     .business-travel-shape,.business-travel-outline{position:absolute;z-index:-1;width:111%;max-width:none;translate:-50% -50%;pointer-events:none}
@@ -1464,9 +1465,11 @@
     .business-product::before,.business-product-photo{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
     .business-product::before{content:"";background:linear-gradient(to top,#000 10%,#6660 64%)}
     .business-product-photo{z-index:-2;object-fit:fill}
+    .business-product-photo.is-catalog-photo{object-fit:contain}
     .business-product[data-product=tv] .business-product-photo{top:-7%;left:2.92%;width:94.17%;height:114%}
     .business-product-badge{position:absolute;top:24px;right:24px;padding:4px 12px;border-radius:24px;background:#fff5f8;color:#910046;font-size:14px;font-weight:500;line-height:20px}
     .business-product-logo{width:40px;height:40px;align-self:flex-end;margin-bottom:12px;flex:none}
+    .business-product-wordmark{display:grid;place-items:center;border:1px solid #eaecf0;border-radius:50%;background:#fff;color:#344054;font-size:11px;font-weight:600}
     .business-product-copy{display:grid;min-width:0;color:#d0d5dd;font-size:14px;line-height:20px}
     .business-product-copy span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .business-product-copy strong{overflow:hidden;color:#fff;font-size:16px;line-height:24px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}
@@ -1477,9 +1480,7 @@
       .business-product[data-product=tv]:hover:not(:focus-visible) .business-product-photo{scale:1.175}
       @media(prefers-reduced-motion:reduce){.business-product :is(.business-product-copy,.business-product-logo),.business-product::before,.business-product-photo{transition:none}.business-product:hover:not(:focus-visible) .business-product-photo{scale:1!important}}
     }
-    .business-catalog-empty{padding:24px;border:1px solid #d0d5dd;border-radius:8px;color:var(--text)}
-    .business-product-grid[hidden],.business-catalog-empty[hidden]{display:none}
-    .business-catalog-empty a{color:var(--primary);text-decoration:underline}
+    .business-catalog[hidden]{display:none}
 
     .business-benefits{display:grid;gap:24px}
     .business-registration{display:grid;grid-template-columns:minmax(0,824fr) minmax(0,296fr);align-items:start;gap:24px;overflow:hidden;padding:40px 24px 56px 48px;border:1px solid #d0d5dd;border-radius:16px;background:#f8f9fc}
@@ -1490,12 +1491,15 @@
     .business-partner .business-registration-content{padding-top:4px}
     .business-registration-content>p{margin-top:12px;color:#344054}
     .business-benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 24px;margin-top:30px}
-    .business-benefit{min-height:200px;padding:24px 24px 16px;border:1px solid #d0d5dd;border-radius:16px;color:#475467}
+    .business-benefit{min-height:200px;padding:24px;border:1px solid #d0d5dd;border-radius:16px;color:#475467}
     .business-benefit picture img{display:block;width:42px;height:42px;margin-bottom:4px}
     .business-benefit h4{margin:0 0 4px;color:#344054;font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.02em}
-    .business-benefit-more{opacity:0}
-    .business-benefit:hover .business-benefit-more,.business-benefit:focus-within .business-benefit-more{opacity:1}
-    @media(min-width:761px) and (hover:none){.business-benefit-more{opacity:1}}
+    @media(min-width:761px){
+      .business-benefit{transition:border-color 300ms ease-out,background-color 300ms ease-out}
+      .business-benefit:hover{border-color:#ab8eff;background:#f8f7ff}
+      .business-registration-media .business-button{transition:background-color 200ms linear,border-color 200ms linear}
+    }
+    @media(prefers-reduced-motion:reduce){.business-brand-tile,.business-benefit,.business-registration-media .business-button{transition:none}}
     .business-registration-media{position:relative;display:flex;align-items:flex-end;justify-content:center;min-width:0;height:566px;padding:24px 10px;border-radius:16px;background:#d3ddff}
     .business-registration-image{position:absolute;bottom:0;left:-162.6%;width:327%;max-width:none;height:114.03%;object-fit:fill;pointer-events:none}
     .business-partner .business-registration-image{left:auto;right:-14%;width:165%;height:86%;transform:scaleX(-1)}
@@ -1530,17 +1534,11 @@
       .business-page .business-mobile{display:inline}
       .business-hero{padding:0}
       .business-hero::after{display:none}
-      .business-shortcuts{gap:2px;margin-inline:-16px;scroll-padding-inline:8px}
-      .business-quick,.business-quick.business-mobile{display:flex;flex-direction:column;width:82px;min-height:86px;justify-content:center;gap:10px;padding:6px 3px;border-radius:8px;background:#fff;color:#1d2939;font-size:12px;line-height:18px}
-      .business-quick:hover,.business-quick[aria-pressed=true]{background:#f8f7ff}
-      .business-quick>span{width:46px;height:46px;background:#f8f7ff}
-      .business-gifts{order:-8}.business-soat{order:-7}.business-store{order:-6}.business-services{order:-5}.business-travel{order:-4}.business-earn{order:-3}.business-assistance{order:-2}.business-transfer{order:-1}
-      .business-shortcuts.is-editing .business-quick{outline:1px dashed #9268ff;outline-offset:-3px}
-      .business-shortcuts .business-quick.is-selected{background:#ded6ff}
-      .business-intro{display:flex;flex-direction:column;gap:16px;margin:16px 1px 0}
+      .business-shortcuts{display:none}
+      .business-intro{display:flex;flex-direction:column;gap:16px;margin:0 1px}
       .business-intro h1{font-size:20px;line-height:30px;letter-spacing:0;text-align:center}
       .business-description{font-size:14px;line-height:20px}
-      .business-hero-cards{order:1;display:block;touch-action:pan-y}
+      .business-hero-cards{position:relative;order:1;display:block;touch-action:pan-y;overflow:clip;border-radius:16px}
       .business-description{order:2}
       .business-hero-actions{order:3;width:100%;gap:16px}
       .business-hero-option:not(.is-current),.business-hero-selector{display:none}
@@ -1555,9 +1553,9 @@
       .business-brands{gap:16px;padding-top:0}
       .business-brands h2{max-width:330px}
       .business-section-title{font-size:20px;line-height:30px;letter-spacing:0}
-      .business-brand-list{overflow:auto;scrollbar-width:none;mask-image:none}
-      .business-brand-track.business-mobile{display:flex;gap:20px;width:max-content;padding:2px 3px}
-      .business-brand-tile{width:76px;height:76px;flex-basis:76px;border-radius:8px}
+      .business-brand-list{--brand-gap:16px}
+      .business-brand-viewport.business-mobile{display:block;mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
+      .business-brand-tile{width:80px;height:80px;flex-basis:80px;border-radius:8px}
       .business-brand-tile span{font-size:10px;line-height:16px}
       .business-brand-tile[href="#aliado/carulla"]{border:0}
       .business-brand-tile[href="#aliado/carulla"] img{width:100%;height:100%}
@@ -1575,8 +1573,8 @@
       .business-slide .business-button{padding-inline:14px}
       .business-travel-badge{width:32px;height:32px;border-width:4px}
       .business-travel-badge img{width:16px;height:16px}
-      .business-slide-dots{position:static;translate:none;justify-content:center;padding:0;background:transparent}
-      .business-slide-dots button{width:16px;height:16px;align-items:end}
+      .business-slide-dots{position:static;translate:none;justify-content:center;gap:0;padding:0;background:transparent}
+      .business-slide-dots button{width:20px;height:16px;align-items:end}
       .business-slide-dots button::after{width:8px;height:8px}
       .business-office{height:80px;justify-content:flex-start;align-items:center;border-radius:8px;padding:8px 8px 8px 48.65%}
       .business-office-image img{left:-13.94%;top:-75.79%;width:75.5%;height:183.36%}
@@ -1591,10 +1589,8 @@
       .business-catalog-more-mobile img{width:20px;height:20px}
       .business-category-select{appearance:none;min-height:44px;width:100%;padding:8px 40px 8px 13px;border:1px solid #d0d5dd;border-radius:8px;background:#fff url('assets/empresas-select-mobile.8769b2a87d6e.svg') right 13px center/20px no-repeat;box-shadow:0 1px 2px #1018280d;color:#101828;font:500 16px/24px Poppins,Arial,sans-serif}
       .business-product-grid{display:flex;gap:24px;overflow-x:auto;margin:0 -16px 0 0;padding-right:16px;scrollbar-width:none;scroll-snap-type:x mandatory}
-      .business-product-grid .business-product:nth-child(n+3){display:none}
       .business-product{flex:0 0 min(280px,calc(100% - 29px));scroll-snap-align:start;border-radius:8px;padding:16px}
       .business-product[data-product=tv] .business-product-photo{inset:0;width:100%;height:100%;object-fit:cover}
-      .business-product[data-product=dispenser] .business-product-photo{top:3.24%;height:101.08%}
       .business-product-logo{position:absolute;top:16px;left:16px;width:32px;height:32px}
       .business-product-copy{font-size:12px;line-height:18px}
       .business-product-copy strong{font-size:14px;line-height:20px}
@@ -1606,10 +1602,9 @@
       .business-registration-content>p{font-size:14px;line-height:20px}
       .business-benefit-grid{gap:16px;margin-top:16px}
       .business-benefit{min-height:0;padding:8px clamp(8px,4vw,16px);border-radius:8px;font-size:14px;line-height:20px}
-      .business-partner .business-benefit{padding-block:16px}
+      .business-partner .business-benefit{padding:16px}
       .business-benefit picture img{width:24px;height:24px}
       .business-benefit h4{font-size:14px;line-height:20px;font-weight:500;letter-spacing:0}
-      .business-benefit-more{display:none}
       .business-partner .business-registration-media{grid-column:auto;grid-row:auto}
       .business-registration-media{height:68px;align-items:center;justify-content:flex-start;padding:10px 16px;overflow:hidden;border:1px solid #d0d5dd;border-radius:8px;background:#d3ddff}
       .business-partner .business-registration-media{justify-content:flex-end}
@@ -2047,23 +2042,20 @@
   <div id="empresas-page" class="business-page" inert>
     <section class="business-hero container" aria-labelledby="business-title" data-figma-node="2574:10382" data-mobile-figma-node="2574:10605">
       <nav class="business-shortcuts" aria-label="Productos y servicios para empresas">
-        <a class="business-quick business-travel" href="#empresas-viajes"><span><img src="assets/product-travel.dc9b99461a79.svg" alt=""></span>Viajes</a>
-        <a class="business-quick business-services" href="https://ayuda.puntoscolombia.com/que-puedo-hacer-en-la-seccion-de-servicios"><span><img src="assets/empresas-services.717d03cd763f.svg" alt=""></span>Servicios</a>
-        <a class="business-quick business-earn" href="#empresas-beneficios"><span><picture><source media="(max-width:760px)" srcset="assets/empresas-coins.e15158bb220b.svg"><img src="assets/empresas-accumulate.2fcd33d82eee.svg" alt=""></picture></span>Gana Puntos</a>
-        <a class="business-quick business-gifts" href="https://ayuda.puntoscolombia.com/como-redimo-puntos-colombia-en-bonos-1"><span><picture><source media="(max-width:760px)" srcset="assets/empresas-vouchers.e8cc40ec147f.svg"><img src="assets/empresas-gift.17d3296f927a.svg" alt=""></picture></span>Bonos</a>
-        <a class="business-quick business-store" href="#empresas-productos"><span><img src="assets/product-store.c6cd1befaaf6.svg" alt=""></span>Tienda</a>
-        <a class="business-quick business-soat" href="https://www.puntoscolombia.com/personas/servicios-experiencias/soat"><span><img src="assets/product-soat.cb0364cac73d.svg" alt=""></span>SOAT</a>
-        <a class="business-quick business-assistance business-mobile" href="https://ayuda.puntoscolombia.com/redime-tus-puntos-colombia-en-asistencias-medicas"><span><img src="assets/empresas-assistance.87fef98b9df9.svg" alt=""></span>Asistencias</a>
-        <a class="business-quick business-transfer" href="https://ayuda.puntoscolombia.com/transferencias-de-puntos-a-cuentas-empresariales"><span><img src="assets/proposal-b8d64.74df08fa2460.svg" alt=""></span>Transfiere</a>
-        <a class="business-quick business-desktop" href="#empresas-beneficios"><span><img src="assets/empresas-challenges.eb6df533040f.svg" alt=""></span>Retos</a>
-        <button class="business-quick business-shortcut-edit business-mobile" type="button" aria-pressed="false"><span><img src="assets/empresas-edit.720106734057.svg" alt=""></span>Editar orden</button>
+        <a class="business-quick" href="#empresas-viajes"><span><img src="assets/product-travel.dc9b99461a79.svg" alt=""></span>Viajes</a>
+        <a class="business-quick" href="https://ayuda.puntoscolombia.com/que-puedo-hacer-en-la-seccion-de-servicios"><span><img src="assets/empresas-services.717d03cd763f.svg" alt=""></span>Servicios</a>
+        <a class="business-quick" href="#empresas-beneficios"><span><img src="assets/empresas-accumulate.2fcd33d82eee.svg" alt=""></span>Gana Puntos</a>
+        <a class="business-quick" href="https://ayuda.puntoscolombia.com/como-redimo-puntos-colombia-en-bonos-1"><span><img src="assets/empresas-gift.17d3296f927a.svg" alt=""></span>Bonos</a>
+        <a class="business-quick" href="#empresas-productos"><span><img src="assets/product-store.c6cd1befaaf6.svg" alt=""></span>Tienda</a>
+        <a class="business-quick" href="https://www.puntoscolombia.com/personas/servicios-experiencias/soat"><span><img src="assets/product-soat.cb0364cac73d.svg" alt=""></span>SOAT</a>
+        <a class="business-quick" href="https://ayuda.puntoscolombia.com/transferencias-de-puntos-a-cuentas-empresariales"><span><img src="assets/proposal-b8d64.74df08fa2460.svg" alt=""></span>Transfiere</a>
+        <a class="business-quick" href="#empresas-beneficios"><span><img src="assets/empresas-challenges.eb6df533040f.svg" alt=""></span>Retos</a>
       </nav>
       <div class="business-intro">
         <h1 id="business-title" tabindex="-1"><span class="business-desktop">Tu empresa viaja con Puntos</span><span class="business-mobile">Tu empresa viaja con Puntos</span></h1>
         <p class="business-description">Descubre todo lo que puedes hacer con tus Puntos y aprovecha los beneficios del programa.</p>
         <div class="business-hero-actions">
           <a class="business-button business-button-primary" href="https://viajes.puntoscolombia.com/"><span class="business-desktop">Ir a Viajes</span><span class="business-mobile">Ir a Viajes</span></a>
-          <a class="business-button" href="#empresas-productos">Explora productos</a>
         </div>
         <div class="business-hero-cards" aria-label="Formas de usar tus Puntos">
           <div class="business-hero-option is-current">
@@ -2095,8 +2087,8 @@
     <section class="business-brands container" aria-labelledby="business-brands-title" data-figma-node="2344:24066" data-mobile-figma-node="2453:15822">
       <h2 class="business-section-title" id="business-brands-title">Disfruta tus Puntos en más de 500 aliados</h2>
       <div class="business-brand-list">
-        <div class="business-brand-track business-desktop"></div>
-        <div class="business-brand-track business-mobile"></div>
+        <div class="business-brand-viewport business-desktop"></div>
+        <div class="business-brand-viewport business-mobile"></div>
       </div>
       <a class="business-text-link" href="#marcas-aliadas">Conócelas todas<img src="assets/empresas-arrow-purple.abb7abb68dd4.svg" alt=""></a>
     </section>
@@ -2156,14 +2148,13 @@
         <select class="business-category-select business-mobile" id="business-category-select"></select>
         <a class="business-text-link" href="https://tiendaonline.puntoscolombia.com/">Ver todo<img src="assets/empresas-arrow-purple.abb7abb68dd4.svg" alt=""></a>
       </div>
-      <div class="business-product-grid"></div>
+      <div class="business-product-grid" id="business-products" aria-live="polite"></div>
       <a class="business-text-link business-catalog-more-mobile" href="https://tiendaonline.puntoscolombia.com/">Ver todo<img src="assets/empresas-catalog-arrow-mobile.fd55e240309d.svg" alt=""></a>
-      <p class="business-catalog-empty" hidden>Explora más opciones en la Tienda Online. <a href="https://tiendaonline.puntoscolombia.com/">Ver productos</a></p>
     </section>
 
-    <div class="business-benefits container" id="empresas-beneficios">
+    <div class="business-benefits container" id="empresas-beneficios" data-figma-node="2396:9121" data-mobile-figma-node="2480:15149">
       <h2 class="business-section-title">Dos formas de vivir Puntos Colombia en tu empresa</h2>
-      <section class="business-registration" aria-labelledby="business-register-title" data-figma-node="2344:24632" data-mobile-figma-node="2465:17355">
+      <section class="business-registration" aria-labelledby="business-register-title" data-figma-node="2655:13823" data-mobile-figma-node="2570:10034">
         <div class="business-registration-content">
           <h3 id="business-register-title"><span class="business-desktop">1. Registra tu empresa en Puntos Colombia</span><span class="business-mobile">1. Regístrate como empresa usuaria</span></h3>
           <p><span class="business-desktop">Acumula y redime Puntos con las compras y pagos de tu empresa en nuestras marcas aliadas.</span><span class="business-mobile">Tu empresa puede acumular y redimir Puntos por las compras que realizan con nuestra red de Aliados</span></p>
@@ -2174,7 +2165,7 @@
           <a class="business-button business-button-primary" href="https://www.puntoscolombia.com/empresas/landing-registro">Registrar mi empresa<img src="assets/education-arrow.de80ceecda39.svg" alt=""></a>
         </div>
       </section>
-      <section class="business-registration business-partner" id="empresas-aliado" aria-labelledby="business-partner-title" data-figma-node="2344:24545" data-mobile-figma-node="2465:17394">
+      <section class="business-registration business-partner" id="empresas-aliado" aria-labelledby="business-partner-title" data-figma-node="2655:13888" data-mobile-figma-node="2570:10073">
         <div class="business-registration-content">
           <h3 id="business-partner-title"><span class="business-desktop">2. Conviértete en una marca aliada</span><span class="business-mobile">2. Regístrate como Marca Aliada</span></h3>
           <p><span class="business-desktop">Haz que tus clientes acumulen y rediman Puntos Colombia en tu negocio y forma parte del programa de lealtad más grande del país.</span><span class="business-mobile">Haz que tus clientes acumulen y rediman Puntos en el programa de lealtad más grande del país.</span></p>
@@ -2182,7 +2173,7 @@
         </div>
         <div class="business-registration-media">
           <img class="business-registration-image" src="assets/empresas-terminal.5e1ea726177b.webp" alt="">
-          <a class="business-button business-button-primary" href="https://aliados.puntoscolombia.com/landing/index.html">Quiero ser Aliado<img src="assets/education-arrow.de80ceecda39.svg" alt=""></a>
+          <a class="business-button business-button-primary" href="https://corporativo.puntoscolombia.com/">Quiero ser Aliado<img src="assets/education-arrow.de80ceecda39.svg" alt=""></a>
         </div>
       </section>
     </div>
@@ -2635,51 +2626,91 @@
     compactHome.addEventListener('change',()=>{setEducationStep(educationIndex);requestEducationLayout();updateEducationPlayback();});
     document.fonts.ready.then(requestEducationLayout);
     setEducationStep(0);requestEducationLayout();
-    // Cinta continua a 18 px/s, incluso cuando caben todos los accesos.
+    function loopRibbon(viewport,{hoverArea=viewport,track,group,copies=1,initialOffset=0,fillViewport=false}){
+      const links=$$('a',group);
+      for(let i=0;i<copies;i++){
+        const copy=group.cloneNode(true);
+        copy.setAttribute('aria-hidden','true');
+        $$('a',copy).forEach((link,index)=>{
+          link.tabIndex=-1;
+          link.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse')event.preventDefault();});
+          link.addEventListener('click',event=>{
+            if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+            event.preventDefault();
+            links[index].click();
+          });
+        });
+        track.append(copy);
+      }
+      let visible=false,hovering=false,frame=0,lastTime=0,position=0,cycle=0;
+      let pauseUntil=0,resumeTimer,initialPositionSet=false,automaticScroll;
+      function measure(){
+        if(!viewport.clientWidth)return;
+        if(fillViewport)track.style.setProperty('--product-viewport',viewport.clientWidth+'px');
+        cycle=group.getBoundingClientRect().width+(parseFloat(getComputedStyle(track).gap)||0);
+        if(!initialPositionSet&&cycle>0){
+          viewport.scrollLeft=initialOffset%cycle;
+          automaticScroll=viewport.scrollLeft;
+          initialPositionSet=true;
+        }
+      }
+      function blocked(){
+        return !visible||document.hidden||educationMotion.matches||hovering||hoverArea.matches(':focus-within');
+      }
+      function animate(now){
+        const elapsed=lastTime?Math.min((now-lastTime)/1000,.05):0;
+        lastTime=now;
+        if(cycle>0){
+          position=(position+18*elapsed)%cycle;
+          viewport.scrollLeft=position;
+          automaticScroll=viewport.scrollLeft;
+        }
+        frame=requestAnimationFrame(animate);
+      }
+      function update(){
+        cancelAnimationFrame(frame);
+        clearTimeout(resumeTimer);
+        lastTime=0;
+        position=viewport.scrollLeft;
+        if(blocked())return;
+        const remaining=pauseUntil-performance.now();
+        if(remaining>0)resumeTimer=setTimeout(update,remaining);
+        else frame=requestAnimationFrame(animate);
+      }
+      function pause(){
+        pauseUntil=performance.now()+4000;
+        update();
+      }
+      const sizes=new ResizeObserver(measure);
+      sizes.observe(group);
+      sizes.observe(viewport);
+      measure();
+      ['wheel','pointerdown','touchstart','touchend','touchcancel','keydown'].forEach(type=>viewport.addEventListener(type,pause,{passive:true}));
+      viewport.addEventListener('scroll',()=>{if(viewport.scrollLeft!==automaticScroll)pause();},{passive:true});
+      hoverArea.addEventListener('pointerenter',event=>{
+        if(event.pointerType==='touch')return;
+        hovering=true;
+        update();
+      });
+      hoverArea.addEventListener('pointerleave',event=>{
+        if(event.pointerType==='touch')return;
+        hovering=false;
+        pause();
+      });
+      hoverArea.addEventListener('focusin',update);
+      hoverArea.addEventListener('focusout',()=>queueMicrotask(pause));
+      new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update();}).observe(hoverArea);
+      document.addEventListener('visibilitychange',update);
+      educationMotion.addEventListener('change',update);
+    }
+
     const productScroll=$('.product-scroll'),productRibbon=$('.product-shortcuts');
     const productTrack=document.createElement('div'),productGroup=document.createElement('div');
     productTrack.className='product-track';productGroup.className='product-group';
-    productGroup.append(...productScroll.children);productTrack.append(productGroup);productScroll.append(productTrack);
-    const productCopy=productGroup.cloneNode(true);productCopy.setAttribute('aria-hidden','true');
-    $$('a',productCopy).forEach((link,i)=>{
-      link.tabIndex=-1;
-      link.addEventListener('pointerdown',event=>{if(event.pointerType==='mouse')event.preventDefault();});
-      link.addEventListener('click',event=>{event.preventDefault();$('a:nth-child('+(i+1)+')',productGroup).click();});
-    });
-    productTrack.append(productCopy);
-    let productVisible=false,productFrame=0,productLastTime=0,productPosition=0,productPauseUntil=0,productResumeTimer;
-    let productCycleWidth=0;
-    const productCycle=()=>productCycleWidth;
-    const measureProductCycle=()=>{
-      // Cada vuelta cubre el visor completo, incluso cuando caben los ocho accesos.
-      productTrack.style.setProperty('--product-viewport',productScroll.clientWidth+'px');
-      productCycleWidth=productGroup.getBoundingClientRect().width+parseFloat(getComputedStyle(productTrack).gap);
-    };
-    const productSizeObserver=new ResizeObserver(measureProductCycle);productSizeObserver.observe(productGroup);productSizeObserver.observe(productScroll);measureProductCycle();
-    function animateProducts(now){
-      productFrame=0;
-      const elapsed=productLastTime?Math.min((now-productLastTime)/1000,.05):0;productLastTime=now;
-      const cycle=productCycle();
-      if(now>=productPauseUntil&&!productRibbon.matches(':hover,:focus-within')&&cycle>0){
-        productPosition=(productPosition+18*elapsed)%cycle;productScroll.scrollLeft=productPosition;
-      }else productPosition=productScroll.scrollLeft;
-      if(productVisible&&!document.hidden&&!educationMotion.matches)productFrame=requestAnimationFrame(animateProducts);
-    }
-    function updateProductPlayback(){
-      cancelAnimationFrame(productFrame);clearTimeout(productResumeTimer);productFrame=0;productLastTime=0;productPosition=productScroll.scrollLeft;
-      if(!productVisible||document.hidden||educationMotion.matches||productRibbon.matches(':hover,:focus-within'))return;
-      const remaining=productPauseUntil-performance.now();
-      if(remaining>0){productResumeTimer=setTimeout(updateProductPlayback,remaining+20);return;}
-      productFrame=requestAnimationFrame(animateProducts);
-    }
-    function pauseProductInteraction(){productPauseUntil=performance.now()+4000;productPosition=productScroll.scrollLeft;updateProductPlayback();}
-    ['wheel','pointerdown','touchstart','keydown'].forEach(event=>productScroll.addEventListener(event,pauseProductInteraction,{passive:true}));
-    productScroll.addEventListener('scroll',()=>{if(performance.now()<productPauseUntil||productRibbon.matches(':hover,:focus-within'))productPosition=productScroll.scrollLeft;},{passive:true});
-    productRibbon.addEventListener('focusin',updateProductPlayback);productRibbon.addEventListener('pointerenter',updateProductPlayback);
-    productRibbon.addEventListener('focusout',()=>queueMicrotask(pauseProductInteraction));productRibbon.addEventListener('pointerleave',pauseProductInteraction);
-    new IntersectionObserver(entries=>{productVisible=entries[0].isIntersecting;updateProductPlayback();}).observe(productRibbon);
-    document.addEventListener('visibilitychange',updateProductPlayback);educationMotion.addEventListener('change',updateProductPlayback);
-    window.addEventListener('resize',pauseProductInteraction);updateProductPlayback();
+    productGroup.append(...productScroll.children);
+    productTrack.append(productGroup);
+    productScroll.append(productTrack);
+    loopRibbon(productScroll,{hoverArea:productRibbon,track:productTrack,group:productGroup,fillViewport:true});
 
     // Distribución de las 14 marcas del frame 1219:27237.
     const brandPanel=$('#brand-panel');
@@ -4680,20 +4711,10 @@
     const businessAssets={
       'tv':'assets/empresas-tv.b87e26fa5e34.webp',
       'tv-mobile':'assets/empresas-tv-mobile.17f4ac80af59.webp',
-      'dispenser':'assets/empresas-dispenser.471d0b89ee95.webp',
-      'dispenser-mobile':'assets/empresas-dispenser-mobile.50801134188d.webp',
       'exito-logo':'assets/empresas-exito-logo.d0ae37f02e6e.webp',
       'exito-logo-mobile':'assets/empresas-exito-logo-mobile.cf156cbb189d.webp',
-      'finlandek-logo':'assets/empresas-finlandek-logo.0971877202ca.webp',
-      'finlandek-logo-mobile':'assets/empresas-finlandek-logo-mobile.81cde905ebb4.webp',
       'americanino':'assets/new-3c084.6892a6205766.svg',
       'frisby':'assets/figma-b110d.b987e7af1eaf.svg',
-      'frisby-hover':'assets/empresas-frisby-hover.5c4275b47ec4.svg',
-      'americanino-hover':'assets/empresas-americanino-hover.0e1d387ea9d0.svg',
-      'primax-hover':'assets/empresas-primax-hover.997fb6c1577c.svg',
-      'exito-hover':'assets/empresas-exito-hover.0b6e9c320674.svg',
-      'sony-hover':'assets/empresas-sony-hover.f4d67e09f1d5.svg',
-      'carulla-hover':'assets/empresas-carulla-hover.84f7fe0e4804.svg',
       'americanino-mobile':'assets/empresas-americanino-mobile.aef2fa49250c.svg',
       'exito-mobile':'assets/empresas-exito-mobile.85f7a52d57d2.svg',
       'sony-mobile':'assets/empresas-sony-mobile.3c60a03b38e7.svg',
@@ -4716,62 +4737,135 @@
       'transactions':'assets/empresas-transactions.651cfe97c538.svg',
       'transactions-mobile':'assets/empresas-transactions-mobile.e45a96bffa9b.svg',
     };
-    const businessCategories=[
+    const businessCatalogImages={
+      'dispenser':'assets/empresas-catalog-dispenser.7c28609a74e2.webp',
+      'chair-carles':'assets/empresas-catalog-chair-carles.44afd04b9ad3.webp',
+      'chair-melissa':'assets/empresas-catalog-chair-melissa.77355af30891.webp',
+      'coffee-onoff':'assets/empresas-catalog-coffee-onoff.ec43ca0bf79e.webp',
+      'coffee-capsules':'assets/empresas-catalog-coffee-capsules.9122276a080a.webp',
+      'paper-letter':'assets/empresas-catalog-paper-letter.be39fa038167.webp',
+      'paper-reprograf':'assets/empresas-catalog-paper-reprograf.9393d5a48945.webp',
+      'paper-primavera':'assets/empresas-catalog-paper-primavera.47d09408850b.webp',
+      'headphones-jbl':'assets/empresas-catalog-headphones-jbl.386d695ae6d7.webp',
+      'headphones-soundcore':'assets/empresas-catalog-headphones-soundcore.ddcdb8bf69f6.webp',
+      'drill-supra':'assets/empresas-catalog-drill-supra.fa04e4782e4e.webp',
+      'drill-ferrenovo':'assets/empresas-catalog-drill-ferrenovo.4b358ed6443a.webp',
+      'drill-hammersmith':'assets/empresas-catalog-drill-hammersmith.ca80ba05f8f8.webp',
+    };
+    const businessStore='https://tiendaonline.puntoscolombia.com';
+    const businessCategoryLabels=[
       ['destacados','Destacados'],['oficina','Oficina'],['tecnologia','Tecnología'],['papeleria','Papelería'],
       ['cafeteria','Cafetería'],['ferreteria','Ferretería'],['incentivos','Incentivos']
     ];
-    const businessProducts={
-      tv:{name:'Televisor SAMSUNG 55 pulgadas QLED Uhd4K Smart TV',seller:'Grupo Éxito',points:'400.000 Puntos',price:'1 Punto + $2.479.894',logo:'exito',discount:'20% Dcto'},
-      dispenser:{name:'Dispensador de agua',seller:'Finlandek',points:'5.000 Puntos',price:'1.000 Puntos + $200.000',logo:'finlandek'}
-    };
-    const businessCategoryButtons=$('.business-category-buttons',businessPage);
+    const businessStoreProducts=[
+      ["dispenser", "Dispensador de agua Whirlpool 86 cm", "whirlpool",
+        "/dispensador-de-agua-whirlpool-86-cm-263552/p", ["oficina", "cafeteria"]],
+      ["chair-carles", "Silla de oficina Carles", "FIOTTI",
+        "/silla-oficina-giratoria-carles-negro-530022-2045/p", ["oficina"]],
+      ["chair-melissa", "Silla de oficina Fiotti Melissa", "FIOTTI",
+        "/silla-de-oficina-fiotti-melissa-negra-775108-2045/p", ["oficina"]],
+      ["coffee-onoff", "Cafetera ONOFF de 750 ml", "Plus Solutions",
+        "/caftera-750-ml-onoff-926364-2226/p", ["cafeteria"]],
+      ["coffee-capsules", "Cafetera ONOFF de cápsulas y café molido", "Plus Solutions",
+        "/cup-fetera-258787-2226/p", ["cafeteria"]],
+      ["paper-letter", "Resma de papel blanco tamaño carta", "JACANAS EU",
+        "/resma-papel-blanco-reprograf-tamano-carta-x500-hojas-75-gr-547731-277/p", ["papeleria"]],
+      ["paper-reprograf", "Resma de papel carta Reprograf", "Grupo Éxito",
+        "/resma-carta-papel-natural-reprograf-541223-137614/p", ["papeleria"]],
+      ["paper-primavera", "Resma de papel carta Primavera", "papelesprimavera",
+        "/resma-de-papel-carta-primavera-x-500-956903/p", ["papeleria"]],
+      ["headphones-jbl", "Audífonos JBL Wave Beam 2", "Tecno Optima",
+        "/audifonos-inalambricos-jbl-wave-beam2-cancelacion-ruido-ip54-negro-808233-742/p", ["tecnologia"]],
+      ["headphones-soundcore", "Audífonos Soundcore Space One", "Tecno Optima",
+        "/audifonos-diadema-soundcore-space-one-cancelacion-ruido-55h-ia-traduccion-simultanea-blanco-853366-742/p", ["tecnologia"]],
+      ["drill-supra", "Taladro atornillador inalámbrico 110 V", "SUPRA GROUP",
+        "/taladro-atornillador-inalambrico-110-v-1360-rpm-color-amarillo-frecuencia-60-rpm-110v-420489-1526/p", ["ferreteria"]],
+      ["drill-ferrenovo", "Taladro atornillador Ferrenovo Max", "moreproducts",
+        "/taladro-atornillador-inalambrico-ferrenovo-max-785654/p", ["ferreteria"]],
+      ["drill-hammersmith", "Taladro y destornillador Hammersmith", "Franquicias Direct TV",
+        "/taladro-y-destornillador-electrico-inalambrico-hammersmith-806278/p", ["ferreteria"]],
+    ];
+    const businessProducts=[
+      {id:'tv',name:'Televisor SAMSUNG 55 pulgadas QLED Uhd4K Smart TV',seller:'Grupo Éxito',
+        path:'/televisor-samsung-55-pulgadas-qled-uhd4k-smart-tv-qn55q7faakxzl-792836/p',categories:['tecnologia'],
+        image:businessAssets.tv,mobileImage:businessAssets['tv-mobile'],
+        points:'400.000 Puntos',price:'Desde 1 Punto + $2.479.894',discount:'20% Dcto'},
+      ...businessStoreProducts.map(([id,name,seller,path,categories])=>
+        ({id,name,seller,path,categories,image:businessCatalogImages[id]}))
+    ];
+    const businessFeaturedIds=['tv','dispenser','chair-carles','coffee-onoff','headphones-jbl','paper-reprograf','drill-supra','chair-melissa','coffee-capsules'];
+    const businessCatalog=$('#empresas-productos');
+    const businessCategoryButtons=$('.business-category-buttons',businessCatalog);
     const businessCategorySelect=$('#business-category-select');
-    const businessProductGrid=$('.business-product-grid',businessPage);
-    const businessCatalogEmpty=$('.business-catalog-empty',businessPage);
-    const businessFeaturedProducts=['tv','dispenser','tv','dispenser','tv','dispenser','tv','dispenser','tv'];
-    const businessProductsByCategory={destacados:businessFeaturedProducts,oficina:['dispenser'],tecnologia:['tv'],cafeteria:['dispenser']};
-    businessCategoryButtons.innerHTML=businessCategories.map(([value,label])=>
-      `<button type="button" data-business-category="${value}" aria-pressed="false">${label}</button>`).join('');
-    businessCategorySelect.innerHTML=businessCategories.map(([value,label])=>`<option value="${value}">${label}</option>`).join('');
+    const businessProductGrid=$('.business-product-grid',businessCatalog);
+    const businessProductsByCategory=new Map(businessCategoryLabels.map(([id])=>{
+      const products=id==='destacados'?businessFeaturedIds.map(featured=>businessProducts.find(product=>product.id===featured)).filter(Boolean):
+        businessProducts.filter(product=>product.categories.includes(id));
+      return [id,[...new Map(products.map(product=>[product.path,product])).values()].slice(0,9)];
+    }));
+    const businessCategories=businessCategoryLabels.filter(([id])=>businessProductsByCategory.get(id).length>=3);
+    const businessAvailableCategories=new Set(businessCategories.map(([id])=>id));
+    businessCatalog.hidden=!businessCategories.length;
+    businessCategoryButtons.innerHTML=businessCategories.map(([id,label])=>
+      `<button type="button" data-business-category="${id}" aria-pressed="false" aria-controls="business-products">${label}</button>`).join('');
+    businessCategorySelect.replaceChildren(...businessCategories.map(([id,label])=>new Option(label,id)));
     function setBusinessCategory(category){
-      const products=businessProductsByCategory[category]||[];
+      if(!businessAvailableCategories.has(category))return;
       businessCategorySelect.value=category;
       $$('button',businessCategoryButtons).forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.businessCategory===category)));
-      businessProductGrid.hidden=!products.length;
-      businessCatalogEmpty.hidden=Boolean(products.length);
-      businessProductGrid.innerHTML=products.map(id=>{
-        const {name,seller,points,price,logo,discount}=businessProducts[id];
-        return `<a class="business-product" data-product="${id}" href="https://tiendaonline.puntoscolombia.com/">
-          <picture><source media="(max-width:760px)" srcset="${businessAssets[id+'-mobile']}"><img class="business-product-photo" src="${businessAssets[id]}" alt=""></picture>
+      businessProductGrid.innerHTML=businessProductsByCategory.get(category).map(product=>{
+        const {id,name,seller,path,image,mobileImage,points,price,discount}=product;
+        const sellerLogo=seller==='Grupo Éxito'
+          ?`<picture><source media="(max-width:760px)" srcset="${businessAssets['exito-logo-mobile']}"><img class="business-product-logo" src="${businessAssets['exito-logo']}" alt=""></picture>`
+          :`<span class="business-product-logo business-product-wordmark" aria-hidden="true">${seller.split(/\s+/).slice(0,2).map(word=>word[0]).join('').toUpperCase()}</span>`;
+        return `<a class="business-product" data-product="${id}" href="${businessStore}${path}">
+          <picture>${mobileImage?`<source media="(max-width:760px)" srcset="${mobileImage}">`:''}<img class="business-product-photo${mobileImage?'':' is-catalog-photo'}" src="${image}" alt=""></picture>
           ${discount?`<span class="business-product-badge">${discount}</span>`:''}
-          <picture><source media="(max-width:760px)" srcset="${businessAssets[logo+'-logo-mobile']}"><img class="business-product-logo" src="${businessAssets[logo+'-logo']}" alt=""></picture>
-          <span class="business-product-copy"><strong>${name}</strong><span>Vendido por: ${seller} · ${points}</span><span>Desde ${price}</span></span>
+          ${sellerLogo}
+          <span class="business-product-copy"><strong>${name}</strong><span>Vendido por: ${seller}${points?' · '+points:''}</span><span>${price||'Consulta Puntos + dinero en la tienda'}</span></span>
         </a>`;
       }).join('');
       businessProductGrid.scrollLeft=0;
     }
+    $$('a[href="#empresas-productos"]',businessPage).forEach(link=>{
+      const category=link.dataset.businessCategory;
+      if(businessCatalog.hidden||(category&&!businessAvailableCategories.has(category)))link.href=businessStore+'/';
+    });
     businessPage.addEventListener('click',event=>{
-      const category=event.target.closest('[data-business-category]');
-      if(category)setBusinessCategory(category.dataset.businessCategory);
+      const control=event.target.closest('[data-business-category]');
+      if(control)setBusinessCategory(control.dataset.businessCategory);
     });
     businessCategorySelect.addEventListener('change',()=>setBusinessCategory(businessCategorySelect.value));
-    setBusinessCategory('destacados');
+    if(!businessCatalog.hidden)setBusinessCategory(businessCategories[0][0]);
 
     const businessBrandNames={americanino:'Americanino',frisby:'Frisby',exito:'Éxito',sony:'Sony',carulla:'Carulla',primax:'Primax'};
     const businessBrandBadges={americanino:'Nuevo',sony:'Oferta'};
-    const businessDesktopBrands=['frisby','americanino','frisby','frisby','frisby','frisby','frisby','frisby','americanino','frisby'];
-    const businessMobileBrands=['americanino','exito','sony','carulla','frisby','primax'];
-    $$('.business-brand-track',businessPage).forEach(track=>{
-      const mobile=track.classList.contains('business-mobile');
-      track.innerHTML=(mobile?businessMobileBrands:businessDesktopBrands).map(id=>
-        `<a class="business-brand-tile" data-brand="${id}" href="#aliado/${id}"><img src="${businessAssets[id+(mobile?'-mobile':'')]}" alt="${businessBrandNames[id]}"><img class="business-brand-logo-active" src="${businessAssets[id+'-hover']}" alt="">${businessBrandBadges[id]?`<span>${businessBrandBadges[id]}</span>`:''}</a>`).join('');
+    const businessDesktopBrands=['frisby','frisby','frisby','americanino','frisby','frisby','frisby'];
+    const businessMobileBrands=['primax','americanino','exito','sony','carulla','frisby'];
+    $$('.business-brand-viewport',businessPage).forEach(viewport=>{
+      const mobile=viewport.classList.contains('business-mobile');
+      const track=document.createElement('div'),group=document.createElement('div');
+      track.className='business-brand-track';
+      group.className='business-brand-group';
+      const included=new Set();
+      group.innerHTML=(mobile?businessMobileBrands:businessDesktopBrands).map(id=>{
+        const repeated=included.has(id);
+        included.add(id);
+        return `<a class="business-brand-tile" href="#aliado/${id}"${repeated?' aria-hidden="true" tabindex="-1"':''}><img src="${businessAssets[id+(mobile?'-mobile':'')]}" alt="${businessBrandNames[id]}">${businessBrandBadges[id]?`<span>${businessBrandBadges[id]}</span>`:''}</a>`;
+      }).join('');
+      group.addEventListener('pointerdown',event=>{
+        if(event.pointerType==='mouse'&&event.target.closest('[aria-hidden=true]'))event.preventDefault();
+      });
+      track.append(group);
+      viewport.append(track);
+      loopRibbon(viewport,{track,group,copies:2,initialOffset:mobile?95:282});
     });
 
     const businessRegisterBenefits=[
-      ['coverage','Cobertura nacional','Acumula y Redime con tus Puntos en más del 90% del país','#marcas-aliadas'],
-      ['digital','Registro 100% digital','Registra tu empresa desde donde estés.','https://www.puntoscolombia.com/empresas/landing-registro'],
-      ['allies','+500 Marcas Aliadas','Encuentra opciones de compra para las necesidades de tu empresa.','#marcas-aliadas'],
-      ['redeem','Diferentes formas de redimir','Usa tus Puntos en productos, viajes, bonos y más.','#empresas-productos']
+      ['coverage','Cobertura nacional','Acumula y Redime con tus Puntos en más del 90% del país'],
+      ['digital','Registro 100% digital','Registra tu empresa desde donde estés.'],
+      ['allies','+500 Marcas Aliadas','Encuentra opciones de compra para las necesidades de tu empresa.'],
+      ['redeem','Diferentes formas de redimir','Usa tus Puntos en productos, viajes, bonos y más.']
     ];
     const businessPartnerBenefits=[
       ['members','+8M de usuarios registrados','Millones de clientes que usan sus Puntos Colombia en el día a día.'],
@@ -4783,7 +4877,7 @@
       ['coverage','Excelente cobertura','Acumula y Redime en más del 90% del país'],
       ['digital','Registro 100% digital','Desde la comodidad de tu casa u oficina'],
       ['allies','+500 Marcas Aliadas','Amplio repertorio para tu empresa'],
-      ['coverage','Excelente cobertura','Usa tus Puntos en +90% del país']
+      businessRegisterBenefits[3]
     ];
     const businessMobilePartnerBenefits=[
       ['members','+8M de usuarios registrados','Millones de clientes'],
@@ -4792,13 +4886,12 @@
       ['transactions','+94K transacciones diarias','físicas y digitales']
     ];
     function renderBusinessBenefits(grid,benefits,mobileBenefits){
-      grid.innerHTML=benefits.map(([icon,title,description,url='https://aliados.puntoscolombia.com/landing/index.html'],index)=>{
+      grid.innerHTML=benefits.map(([icon,title,description],index)=>{
         const [mobileIcon,mobileTitle,mobileDescription]=mobileBenefits[index];
         return `<article class="business-benefit">
           <picture><source media="(max-width:760px)" srcset="${businessAssets[mobileIcon+'-mobile']||businessAssets[mobileIcon]}"><img src="${businessAssets[icon]}" alt=""></picture>
           <h4><span class="business-desktop">${title}</span><span class="business-mobile">${mobileTitle}</span></h4>
           <p><span class="business-desktop">${description}</span><span class="business-mobile">${mobileDescription}</span></p>
-          <a class="business-text-link business-benefit-more" href="${url}" aria-label="Ver más sobre ${title}">Ver más<img src="assets/empresas-arrow-purple.abb7abb68dd4.svg" alt=""></a>
         </article>`;
       }).join('');
     }
@@ -4809,6 +4902,7 @@
     const businessIntro=$('.business-intro',businessPage);
     const businessHeroOptions=$$('.business-hero-option',businessHeroCards);
     const businessHeroDots=$$('.business-hero-dots button',businessIntro);
+    const businessHeroPagination=businessHeroDots[0].parentElement;
     const businessCarousel=$('.business-carousel',businessPage);
     const businessSlides=$$('.business-slide',businessCarousel);
     const businessSlideDots=$$('.business-slide-dots button',businessCarousel);
@@ -4825,8 +4919,17 @@
     businessSlides.slice(1).forEach(slide=>{
       $('.business-slide-copy',slide).before(...businessBannerContours.map(image=>image.cloneNode()));
     });
+    const businessMobileLayout=matchMedia('(max-width:760px)');
+    const businessHeroFeatures=$$('.business-hero-feature',businessHeroCards);
+    const businessHeroImages=$$('.business-feature-image',businessHeroCards);
     let businessHeroIndex=0,businessSlideIndex=0,businessHeroTimer,businessCarouselTimer;
-    function setBusinessHero(index,focus=false){
+    let businessHeroValid=businessHeroOptions.map((option,index)=>index);
+    const businessHeroImageErrors=new Map();
+    let businessHeroAutoStopped=false;
+    function setBusinessHero(index,{focus=false,direction=1,animate=true}={}){
+      if(!businessHeroValid.includes(index))return;
+      const previous=businessHeroFeatures[businessHeroIndex];
+      const changed=index!==businessHeroIndex;
       businessHeroIndex=index;
       const {heading,label,href,mobileHeading=heading,mobileLabel=label}=businessHeroStates[index];
       $('.business-desktop',businessTitle).textContent=heading;
@@ -4838,123 +4941,171 @@
       businessHeroOptions.forEach((option,i)=>{
         const active=i===index;
         option.classList.toggle('is-current',active);
-        option.style.setProperty('--business-card-inset',`${16*Math.abs(i-index)}px`);
+        const distance=businessHeroValid.indexOf(i)-businessHeroValid.indexOf(index);
+        option.style.setProperty('--business-card-inset',`${16*Math.abs(distance)}px`);
         $('.business-hero-selector',option).hidden=active;
-        $('.business-hero-feature',option).hidden=!active;
+        businessHeroFeatures[i].hidden=!active;
       });
-      const feature=$('.business-hero-feature',businessHeroOptions[index]);
+      const feature=businessHeroFeatures[index];
       if(focus)feature.focus({preventScroll:true});
-      alliesAnimate(feature,[{opacity:.55},{opacity:1}],{duration:300,easing:'ease-out'});
+      if(animate&&changed&&businessMobileLayout.matches){
+        animateBusinessSlide(businessHeroCards,previous,feature,direction,true);
+        [businessTitle,businessHeroAction].forEach(element=>
+          alliesAnimate(element,[{opacity:0},{opacity:1}],{duration:650}));
+      }else if(animate&&changed){
+        alliesAnimate(feature,[{opacity:.55},{opacity:1}],{duration:650});
+      }
     }
-    setBusinessHero(0);
-    function setBusinessSlide(index){
+    function animateBusinessSlide(viewport,previous,current,direction,mobile){
+      $('.is-leaving',viewport)?.remove();
+      current.getAnimations().forEach(animation=>animation.cancel());
+      if(motionPreference.matches||document.hidden)return;
+      const outgoing=previous.cloneNode(true);
+      outgoing.hidden=false;
+      outgoing.inert=true;
+      outgoing.classList.add('is-leaving');
+      viewport.prepend(outgoing);
+      if(mobile){
+        alliesAnimate(outgoing,[{translate:'0'},{translate:`${-direction*100}%`}],{duration:650}).then(()=>outgoing.remove());
+        alliesAnimate(current,[{translate:`${direction*100}%`},{translate:'0'}],{duration:650});
+      }else{
+        alliesAnimate(outgoing,[{opacity:1},{opacity:0}],{duration:300,easing:'ease-out'}).then(()=>outgoing.remove());
+        alliesAnimate(current,[{opacity:0},{opacity:1}],{duration:300,easing:'ease-out'});
+      }
+    }
+    function refreshBusinessHero(){
+      const hadFocus=businessIntro.contains(document.activeElement);
+      businessHeroValid=businessHeroOptions.flatMap((option,index)=>{
+        const image=businessHeroImages[index];
+        const failed=businessHeroImageErrors.get(image)===image.currentSrc||
+          (image.complete&&!image.naturalWidth);
+        option.hidden=failed;
+        businessHeroDots[index].hidden=failed;
+        return failed?[]:[index];
+      });
+      businessIntro.hidden=!businessHeroValid.length;
+      businessHeroPagination.hidden=businessHeroValid.length<2;
+      if(businessHeroValid.length){
+        const index=businessHeroValid.includes(businessHeroIndex)?businessHeroIndex:
+          businessHeroValid.find(index=>index>businessHeroIndex)??businessHeroValid[0];
+        setBusinessHero(index,{animate:false});
+        if(hadFocus&&!document.activeElement.closest('.business-intro'))businessHeroAction.focus({preventScroll:true});
+      }else if(hadFocus){
+        $('.business-brands .business-text-link',businessPage).focus({preventScroll:true});
+      }
+      scheduleBusinessHero();
+    }
+    function advanceBusinessHero(direction){
+      const position=businessHeroValid.indexOf(businessHeroIndex);
+      const count=businessHeroValid.length;
+      if(count>1)setBusinessHero(businessHeroValid[(position+direction+count)%count],{direction});
+    }
+    businessHeroImages.forEach(image=>{
+      image.addEventListener('error',()=>{businessHeroImageErrors.set(image,image.currentSrc);refreshBusinessHero();});
+      image.addEventListener('load',refreshBusinessHero);
+    });
+    refreshBusinessHero();
+    function setBusinessSlide(index,direction=1){
+      if(index===businessSlideIndex)return;
+      const previous=businessSlides[businessSlideIndex];
       businessSlideIndex=index;
       businessSlides.forEach((slide,i)=>{slide.hidden=i!==index;});
       businessSlideDots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===index)));
-      alliesAnimate(businessSlides[index],[{opacity:.65},{opacity:1}],{duration:300,easing:'ease-out'});
+      animateBusinessSlide($('.business-slides',businessCarousel),previous,businessSlides[index],direction,businessMobileLayout.matches);
     }
     function scheduleBusinessHero(){
       clearTimeout(businessHeroTimer);
+      if(businessHeroAutoStopped||businessHeroValid.length<2||businessPage.inert)return;
       businessHeroTimer=setTimeout(()=>{
-        if(businessCanAdvance(businessIntro))setBusinessHero((businessHeroIndex+1)%businessHeroOptions.length);
+        if(businessCanAdvance(businessIntro))advanceBusinessHero(1);
         scheduleBusinessHero();
-      },5000);
+      },6000);
+    }
+    function stopBusinessHeroAutoplay(){
+      businessHeroAutoStopped=true;
+      clearTimeout(businessHeroTimer);
     }
     function scheduleBusinessCarousel(){
       clearTimeout(businessCarouselTimer);
+      if(businessSlides.length<2)return;
       businessCarouselTimer=setTimeout(()=>{
-        if(businessCanAdvance(businessCarousel))setBusinessSlide((businessSlideIndex+1)%businessSlides.length);
+        if(!businessCarousel.matches(':focus-within')&&businessCanAdvance(businessCarousel))setBusinessSlide((businessSlideIndex+1)%businessSlides.length);
         scheduleBusinessCarousel();
-      },3000);
+      },6000);
     }
     function businessCanAdvance(element){
-      if(document.hidden||motionPreference.matches||element.matches(':hover,:focus-within'))return false;
+      if(document.hidden||motionPreference.matches||(matchMedia('(hover:hover)').matches&&element.matches(':hover')))return false;
       const {top,bottom,height}=element.getBoundingClientRect();
       return height>0&&top<innerHeight&&bottom>0;
     }
+    businessIntro.addEventListener('pointerdown',stopBusinessHeroAutoplay);
+    businessIntro.addEventListener('click',stopBusinessHeroAutoplay);
+    businessIntro.addEventListener('focusin',event=>{
+      if(event.target.matches('a,button'))stopBusinessHeroAutoplay();
+    });
     businessHeroOptions.forEach((option,index)=>{
       const selector=$('.business-hero-selector',option);
-      selector.addEventListener('click',()=>{setBusinessHero(index,true);scheduleBusinessHero();});
-      selector.addEventListener('pointermove',event=>{
-        if(event.pointerType!=='mouse'||businessHeroCards.contains(document.activeElement))return;
-        setBusinessHero(index);scheduleBusinessHero();
+      option.addEventListener('pointerenter',event=>{
+        if(event.pointerType==='mouse'||event.pointerType==='pen')stopBusinessHeroAutoplay();
       });
+      selector.addEventListener('pointermove',event=>{
+        if(event.pointerType==='mouse'&&!businessHeroCards.contains(document.activeElement)){
+          setBusinessHero(index,{direction:Math.sign(index-businessHeroIndex)});
+        }
+      });
+      selector.addEventListener('click',()=>setBusinessHero(index,{focus:true}));
     });
-    let businessHeroTouch=null;
-    businessHeroCards.addEventListener('touchstart',event=>{
-      const {clientX,clientY}=event.changedTouches[0];
-      businessHeroTouch={clientX,clientY};
-    },{passive:true});
-    businessHeroCards.addEventListener('touchcancel',()=>{businessHeroTouch=null;});
-    businessHeroCards.addEventListener('touchend',event=>{
-      if(!businessHeroTouch)return;
-      const {clientX,clientY}=event.changedTouches[0];
-      const distance=clientX-businessHeroTouch.clientX;
-      const vertical=clientY-businessHeroTouch.clientY;
-      businessHeroTouch=null;
-      if(Math.abs(distance)>Math.max(45,Math.abs(vertical)*1.25)){
-        setBusinessHero((businessHeroIndex+Math.sign(-distance)+businessHeroOptions.length)%businessHeroOptions.length);
-        scheduleBusinessHero();
-      }
-    },{passive:true});
-    function bindBusinessPagination(dots,select,schedule){
-      const activate=index=>{select(index);schedule();};
+    function bindBusinessSwipe(viewport,onSwipe){
+      let start;
+      viewport.addEventListener('touchstart',event=>{
+        if(businessMobileLayout.matches&&event.touches.length===1)start=event.changedTouches[0];
+      },{passive:true});
+      viewport.addEventListener('touchcancel',()=>{start=null;});
+      viewport.addEventListener('touchend',event=>{
+        if(!start)return;
+        const end=[...event.changedTouches].find(touch=>touch.identifier===start.identifier);
+        const {clientX,clientY}=start;
+        start=null;
+        if(!end)return;
+        const distance=end.clientX-clientX;
+        if(Math.abs(distance)>Math.max(45,Math.abs(end.clientY-clientY)))onSwipe(-Math.sign(distance));
+      },{passive:true});
+    }
+    function bindBusinessPagination(dots,activate){
       dots.forEach((dot,index)=>dot.addEventListener('click',()=>activate(index)));
       dots[0].parentElement.addEventListener('keydown',event=>{
         if(!dots.includes(event.target)||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
         event.preventDefault();
-        const current=dots.indexOf(event.target),last=dots.length-1;
+        const visible=dots.filter(dot=>!dot.hidden);
+        const current=visible.indexOf(event.target),last=visible.length-1;
         const next=event.key==='Home'?0:event.key==='End'?last:
-          (current+(event.key==='ArrowLeft'?-1:1)+dots.length)%dots.length;
-        activate(next);
-        dots[next].focus();
+          (current+(event.key==='ArrowLeft'?-1:1)+visible.length)%visible.length;
+        activate(dots.indexOf(visible[next]),event.key==='ArrowLeft'?-1:1);
+        visible[next].focus();
       });
     }
-    bindBusinessPagination(businessHeroDots,setBusinessHero,scheduleBusinessHero);
-    bindBusinessPagination(businessSlideDots,setBusinessSlide,scheduleBusinessCarousel);
-    const businessSlidesViewport=$('.business-slides',businessCarousel);
-    let businessSlideTouch;
-    businessSlidesViewport.addEventListener('touchstart',event=>{businessSlideTouch=event.changedTouches[0].clientX;},{passive:true});
-    businessSlidesViewport.addEventListener('touchend',event=>{
-      const distance=event.changedTouches[0].clientX-businessSlideTouch;
-      if(Math.abs(distance)>45){
-        setBusinessSlide((businessSlideIndex+Math.sign(-distance)+businessSlides.length)%businessSlides.length);
-        scheduleBusinessCarousel();
-      }
-    },{passive:true});
-
-    const businessShortcuts=$('.business-shortcuts',businessPage);
-    const businessShortcutEdit=$('.business-shortcut-edit',businessShortcuts);
-    const businessShortcutStatus=document.createElement('span');
-    businessShortcutStatus.className='sr-only';
-    businessShortcutStatus.setAttribute('role','status');
-    businessShortcuts.after(businessShortcutStatus);
-    let businessShortcutSelected=null;
-    businessShortcutEdit.addEventListener('click',()=>{
-      const editing=businessShortcutEdit.getAttribute('aria-pressed')==='false';
-      businessShortcutEdit.setAttribute('aria-pressed',String(editing));
-      businessShortcuts.classList.toggle('is-editing',editing);
-      businessShortcutSelected?.classList.remove('is-selected');
-      businessShortcutSelected=null;
-      businessShortcutStatus.textContent=editing?'Selecciona dos accesos para intercambiar sus posiciones.':'Orden de accesos actualizado.';
-      if(editing)$('.business-gifts',businessShortcuts).focus();
+    bindBusinessPagination(businessHeroDots,(index,direction=Math.sign(index-businessHeroIndex))=>{
+      stopBusinessHeroAutoplay();
+      setBusinessHero(index,{direction});
     });
-    businessShortcuts.addEventListener('click',event=>{
-      const shortcut=event.target.closest('.business-quick[href]');
-      if(!shortcut||businessShortcutEdit.getAttribute('aria-pressed')!=='true')return;
+    bindBusinessPagination(businessSlideDots,(index,direction=Math.sign(index-businessSlideIndex))=>{
+      setBusinessSlide(index,direction);
+      scheduleBusinessCarousel();
+    });
+    bindBusinessSwipe(businessHeroCards,direction=>{
+      stopBusinessHeroAutoplay();
+      advanceBusinessHero(direction);
+    });
+    const advanceBusinessSlide=direction=>{
+      setBusinessSlide((businessSlideIndex+direction+businessSlides.length)%businessSlides.length,direction);
+      scheduleBusinessCarousel();
+    };
+    bindBusinessSwipe($('.business-slides',businessCarousel),advanceBusinessSlide);
+    businessCarousel.addEventListener('keydown',event=>{
+      if(event.target.closest('.business-slide-dots')||!['ArrowLeft','ArrowRight'].includes(event.key))return;
       event.preventDefault();
-      if(!businessShortcutSelected){
-        businessShortcutSelected=shortcut;
-        shortcut.classList.add('is-selected');
-        businessShortcutStatus.textContent='Selecciona otro acceso para intercambiar su posición.';
-        return;
-      }
-      const order=getComputedStyle(shortcut).order;
-      shortcut.style.order=getComputedStyle(businessShortcutSelected).order;
-      businessShortcutSelected.style.order=order;
-      businessShortcutSelected.classList.remove('is-selected');
-      businessShortcutSelected=null;
-      businessShortcutStatus.textContent='Posiciones intercambiadas.';
+      advanceBusinessSlide(event.key==='ArrowLeft'?-1:1);
+      businessSlideDots[businessSlideIndex].focus({preventScroll:true});
     });
 
     const termsPage=$('#terminos-y-condiciones'),termsTitle=$('#terms-documents-title');
